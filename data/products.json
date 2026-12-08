@@ -1,0 +1,213 @@
+{
+  "site": {
+    "name": "hayoon.log",
+    "tagline": "하윤의 뷰티 & 데일리 로그",
+    "x": "https://x.com/hayoon_log",
+    "updated": "2026-12-09",
+    "affiliateDisclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  },
+  "categories": [
+    { "id": "lip", "label": "립·색조" },
+    { "id": "base", "label": "기초·베이스" },
+    { "id": "daily", "label": "데일리룩·소품" }
+  ],
+  "products": [
+    {
+      "id": "water-glow-tint-03",
+      "category": "lip",
+      "brand": "무어리프",
+      "name": "워터 글로우 틴트",
+      "subtitle": "03 로즈 밀크",
+      "price": "12,900원",
+      "rating": 4.5,
+      "image": "assets/review-lip-product.jpg",
+      "imageSrcset": "assets/review-lip-product-600.jpg 600w, assets/review-lip-product.jpg 900w",
+      "imageAlt": "무어리프 워터 글로우 틴트 03 로즈 밀크를 손에 들고 찍은 사진",
+      "imageWide": false,
+      "featured": true,
+      "date": "2026-12-09",
+      "summary": "물처럼 얇게 발리고 광은 진짜 예뻐요. 요즘 가방에 늘 들어 있는 틴트.",
+      "review": [
+        "입술이 건조한 편이라 틴트를 잘 못 쓰는데, 이건 바르자마자 편안한 수분감이 먼저 와요. 발색은 한 번에 또렷하게 올라오지 않고 두세 번 레이어링해야 '내 입술'처럼 자연스럽게 올라옵니다.",
+        "색은 이름 그대로 로즈 밀크. 쿨톤인 제 얼굴에서 붉게만 뜨지 않고 차분하게 정리돼서, 진한 입술이 부담스러운 날 데일리로 쓰기 딱 좋았어요."
+      ],
+      "pros": [
+        "바른 직후 수분감이 오래 남아요",
+        "입술 각질이 거의 부각되지 않아요",
+        "레이어링해도 뭉치지 않고 얇게 겹쳐져요"
+      ],
+      "cons": [
+        "2~3시간이 지나면 광이 먼저 사라져요",
+        "마스크 안쪽에 살짝 묻어나요"
+      ],
+      "tone": "쿨톤·뉴트럴",
+      "season": "봄·가을",
+      "tags": ["데일리", "글로우", "MLBB"],
+      "affiliateUrl": null
+    },
+    {
+      "id": "velvet-blur-tint-duo",
+      "category": "lip",
+      "brand": "소이블룸",
+      "name": "벨벳 블러 틴트",
+      "subtitle": "로즈 / 코랄 2색 비교",
+      "price": "9,900원",
+      "rating": 4.0,
+      "image": "assets/review-lip-swatch.jpg",
+      "imageSrcset": "assets/review-lip-swatch-640.jpg 640w, assets/review-lip-swatch.jpg 1000w",
+      "imageAlt": "손등에 로즈와 코랄 두 가지 색을 나란히 발라 비교한 사진",
+      "imageWide": true,
+      "featured": false,
+      "date": "2026-12-08",
+      "summary": "가성비는 확실해요. 발색 진하고 마무리는 보송, 대신 입술 컨디션을 좀 타요.",
+      "review": [
+        "두 색 다 한 번 바르면 경계가 뚜렷하게 올라와요. 블러 틴트답게 보송하게 마무리돼서 립스틱 바르기 귀찮은 날 손이 갑니다.",
+        "다만 입술이 유난히 건조한 날에는 각질이 도드라져서, 저는 세럼 한 겹 바르고 5분 뒤에 올리는 식으로 써요. 그렇게 쓰면 지속력도 훨씬 좋아집니다."
+      ],
+      "pros": [
+        "한 번에 또렷하게 발색돼요",
+        "보송한 블러 마무리가 예뻐요",
+        "가격 대비 색감이 좋아요"
+      ],
+      "cons": [
+        "입술 컨디션에 따라 각질이 부각돼요",
+        "시간이 지나면 안쪽부터 살짝 건조해져요"
+      ],
+      "tone": "웜톤·뉴트럴",
+      "season": "가을·겨울",
+      "tags": ["가성비", "벨벳", "2색비교"],
+      "affiliateUrl": null
+    },
+    {
+      "id": "glow-serum-cushion-21",
+      "category": "base",
+      "brand": "데이라이트",
+      "name": "글로우 세럼 쿠션",
+      "subtitle": "21호 내추럴 베이지",
+      "price": "24,000원",
+      "rating": 4.5,
+      "image": "assets/review-base-cushion.jpg",
+      "imageSrcset": "assets/review-base-cushion-600.jpg 600w, assets/review-base-cushion.jpg 900w",
+      "imageAlt": "화장대 위에 놓인 세럼, 쿠션, 아이 팔레트, 립 틴트 플랫레이 사진",
+      "imageWide": false,
+      "featured": false,
+      "date": "2026-12-08",
+      "summary": "얇게 밀착되고 광이 자연스러워요. 21호 쿨뉴트럴에게 무난한 선택.",
+      "review": [
+        "퍼프에 반만 덜어서 두드리면 모공이 큰 코 옆도 얇게 정리돼요. 커버력이 강한 쿠션은 아니어서 잡티는 따로 잡아야 하지만, 대신 답답하지 않습니다.",
+        "문제는 지속력이에요. 실내에서는 하루 종일 괜찮은데, 저녁에 밖에 오래 있으면 코 주변이 살짝 무너져요. 그래도 광이 예뻐서 저는 파우더를 최소로만 쓰고 있어요."
+      ],
+      "pros": [
+        "얇게 밀착되고 들뜸이 적어요",
+        "인위적이지 않은 자연스러운 광",
+        "촉촉해서 겨울철 건조한 날에도 편해요"
+      ],
+      "cons": [
+        "지속력은 보통 수준이에요",
+        "리필 판매처가 한정적이에요"
+      ],
+      "tone": "쿨톤·뉴트럴",
+      "season": "사계절",
+      "tags": ["광채", "21호", "데일리베이스"],
+      "affiliateUrl": null
+    },
+    {
+      "id": "calm-moisture-serum",
+      "category": "base",
+      "brand": "데이라이트",
+      "name": "카밍 모이스처 세럼",
+      "subtitle": "베이스 전 한 방울",
+      "price": "18,000원",
+      "rating": 4.0,
+      "image": "assets/review-base-serum.jpg",
+      "imageSrcset": "assets/review-base-serum-520.jpg 520w, assets/review-base-serum.jpg 640w",
+      "imageAlt": "투명한 스포이드 세럼 병과 쿠션을 클로즈업한 사진",
+      "imageWide": false,
+      "featured": false,
+      "date": "2026-12-07",
+      "summary": "메이크업 전에 한 방울. 쿠션 밀착이 확실히 달라져서 재구매할 것 같아요.",
+      "review": [
+        "향이 거의 없고 끈적임이 적어서 아침 루틴에 넣기 편해요. 세럼을 바르고 1~2분만 기다렸다가 쿠션을 올리면 들뜸이 확실히 줄어듭니다.",
+        "건조한 날엔 두 번 겹쳐도 부담이 없었어요. 다만 지성인 날에는 살짝 번들거려서, 저는 그런 날엔 반만 사용해요."
+      ],
+      "pros": [
+        "쿠션 밀착이 좋아져요",
+        "향·자극이 적어 아침에 쓰기 편해요",
+        "건조한 날 두 번 발라도 부담 없어요"
+      ],
+      "cons": [
+        "지성 피부에는 조금 번들거려요",
+        "용량 대비 가격이 아주 저렴하진 않아요"
+      ],
+      "tone": "건성·복합성",
+      "season": "겨울",
+      "tags": ["수분", "베이스전", "무향"],
+      "affiliateUrl": null
+    },
+    {
+      "id": "wool-coat-mini-bag",
+      "category": "daily",
+      "brand": "데일리핏",
+      "name": "울 블렌드 싱글 코트",
+      "subtitle": "차콜 · 미니 크로스백 함께",
+      "price": "89,000원",
+      "rating": 4.5,
+      "image": "assets/daily-coat.jpg",
+      "imageSrcset": "assets/daily-coat-600.jpg 600w, assets/daily-coat.jpg 900w",
+      "imageAlt": "거울 앞에서 차콜 코트와 아이보리 머플러, 미니 크로스백을 든 모습",
+      "imageWide": false,
+      "featured": false,
+      "date": "2026-12-07",
+      "summary": "출근길 5분 룩. 차콜 코트에 아이보리 머플러 하나면 정리가 돼요.",
+      "review": [
+        "어깨가 과하게 떨어지지 않는 핏이라 안에 니트를 겹쳐 입어도 부해 보이지 않아요. 무릎 아래로 떨어지는 기장이라 검은 부츠와 같이 신으면 다리가 길어 보입니다.",
+        "미니 크로스백은 지갑·폰·립 하나 넣으면 꽉 차요. 데일리로는 충분한데, 노트북 넣을 생각이라면 다른 가방을 추천해요."
+      ],
+      "pros": [
+        "핏이 깔끔하고 겹쳐 입기 좋아요",
+        "차콜 컬러가 어떤 색이랑도 어울려요",
+        "가격 대비 원단 두께가 괜찮아요"
+      ],
+      "cons": [
+        "미니백은 수납이 정말 작아요",
+        "보풀이 조금 생겨요"
+      ],
+      "tone": null,
+      "season": "겨울",
+      "tags": ["출근룩", "차콜", "오버핏"],
+      "affiliateUrl": null
+    },
+    {
+      "id": "rainy-day-commute-look",
+      "category": "daily",
+      "brand": "데일리핏",
+      "name": "비 오는 날 퇴근룩",
+      "subtitle": "검정 코트 · 스트라이프 니트",
+      "price": null,
+      "rating": 4.0,
+      "image": "assets/daily-rain.jpg",
+      "imageSrcset": "assets/daily-rain-600.jpg 600w, assets/daily-rain.jpg 900w",
+      "imageAlt": "비 내리는 밤 골목에서 투명 우산을 들고 찍은 검정 코트 룩",
+      "imageWide": false,
+      "featured": false,
+      "date": "2026-12-06",
+      "summary": "비 오는 날은 검정 코트 하나로 끝. 젖어도 티가 덜 나서 좋아요.",
+      "review": [
+        "비 오는 날엔 밝은 색이 부담스러워서 검정 코트를 자주 입어요. 물자국이 덜 보이고, 젖은 바닥 반사광이랑 색이 잘 어울려서 사진도 예쁘게 나왔어요.",
+        "부츠는 굽이 낮은 걸 신었어요. 젖은 골목은 미끄러워서, 비 오는 날엔 굽보다 바닥 재질을 먼저 보는 편이에요."
+      ],
+      "pros": [
+        "물자국이 잘 안 보여요",
+        "어두운 톤이라 코디가 편해요"
+      ],
+      "cons": [
+        "비 오는 날엔 관리가 번거로워요",
+        "사진이 어두운 편이라 밝은 소품이 필요해요"
+      ],
+      "tone": null,
+      "season": "장마·겨울",
+      "tags": ["비오는날", "퇴근룩", "올블랙"],
+      "affiliateUrl": null
+    }
+  ]
+}
