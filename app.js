@@ -103,6 +103,7 @@ function cardMarkup(p, index) {
         <span class="card__rating">★ ${Number(p.rating).toFixed(1)}</span>
       </div>
       <div class="card__body">
+        ${p.featured ? `<p class="card__pick">✳ 이번 주 픽</p>` : ""}
         <p class="card__brand">${esc(p.brand)}</p>
         <h3 class="card__title">${esc(p.name)}</h3>
         ${p.subtitle ? `<p class="card__sub">${esc(p.subtitle)}</p>` : ""}
