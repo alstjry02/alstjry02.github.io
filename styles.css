@@ -406,7 +406,7 @@ strong { font-weight: 650; }
 }
 
 /* ---------- reviews / filters ---------- */
-.reviews { padding: 56px 0 12px; }
+.reviews { padding: 48px 0 12px; }
 
 .filters {
   display: flex;
@@ -586,7 +586,13 @@ strong { font-weight: 650; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .card--featured { grid-column: span 2; display: grid; grid-template-columns: 1.02fr .98fr; }
   .card--featured .card__media { aspect-ratio: auto; height: 100%; min-height: 360px; }
-  .card--featured .card__body { padding: 26px 26px 22px; }
+  .card--featured .card__media img { object-position: 50% 42%; }
+  .card--featured .card__body {
+    padding: 26px 26px 24px;
+    justify-content: center;
+    gap: 8px;
+  }
+  .card--featured .card__foot { margin-top: 18px; }
   .card--featured .card__title { font-size: 1.22rem; }
   .card--featured .card__summary { font-size: .92rem; }
 }
