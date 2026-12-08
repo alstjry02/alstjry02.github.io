@@ -76,6 +76,9 @@ git push origin main
 
 푸시 후 30초~2분 안에 https://alstjry02.github.io/ 에 반영됩니다.
 
+`styles.css` 나 `app.js` 를 고쳤는데 화면이 그대로라면, GitHub Pages가 파일을 10분간 캐시하기 때문입니다.
+`index.html`(과 `404.html`)의 `styles.css?v=5`, `app.js?v=4` 숫자를 하나 올려서 함께 커밋하면 즉시 반영됩니다.
+
 ## 참고
 
 - 리뷰 카드의 브랜드·제품명은 예시 데이터입니다. 실제 구매/협찬 제품으로 교체하면서 링크를 붙이면 됩니다.
