@@ -84,7 +84,7 @@ function renderFilters() {
 function cardMarkup(p, index) {
   const wide = p.imageWide ? " card--wide" : "";
   const featured = p.featured ? " card--featured" : "";
-  const price = p.price ? esc(p.price) : "가격 미정";
+  const price = p.price ? esc(p.price) : "—";
   const tags = (p.tags || [])
     .slice(0, 3)
     .map((t) => `<span>#${esc(t)}</span>`)
@@ -157,7 +157,7 @@ function openReview(id) {
   document.getElementById("modalTitle").textContent = p.name;
   document.getElementById("modalSub").textContent = p.subtitle || "";
   document.getElementById("modalRating").textContent = `★ ${Number(p.rating).toFixed(1)}`;
-  document.getElementById("modalPrice").textContent = p.price || "가격 미정";
+  document.getElementById("modalPrice").textContent = p.price || "—";
   document.getElementById("modalDate").textContent = formatDate(p.date);
   document.getElementById("modalSummary").textContent = p.summary;
 
