@@ -1050,6 +1050,8 @@ strong { font-weight: 650; }
 @media (max-width: 480px) {
   .wrap { padding: 0 18px; }
   .brand__sub { display: none; }
+  .hero__socials { gap: 6px; }
+  .social-pill { padding: .42rem .7rem; font-size: .74rem; }
   .hero__sticker { font-size: .78rem; padding: 7px 12px; left: -6px; }
   .hero__badge { right: 0; bottom: 14px; padding: 10px 13px 11px; }
   .hero__stats > div { padding-right: 14px; margin-right: 14px; }
