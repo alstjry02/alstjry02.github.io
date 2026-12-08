@@ -5,6 +5,7 @@ GitHub Pages로 서비스되며, 빌드 과정 없이 HTML/CSS/JS/JSON만으로 
 
 - 라이브: https://alstjry02.github.io/
 - X: https://x.com/hayoon_log
+- 인스타그램: https://www.instagram.com/hayoon_log24/
 
 ## 파일 구조
 
@@ -77,7 +78,7 @@ git push origin main
 푸시 후 30초~2분 안에 https://alstjry02.github.io/ 에 반영됩니다.
 
 `styles.css` 나 `app.js` 를 고쳤는데 화면이 그대로라면, GitHub Pages가 파일을 10분간 캐시하기 때문입니다.
-`index.html`(과 `404.html`)의 `styles.css?v=5`, `app.js?v=4` 숫자를 하나 올려서 함께 커밋하면 즉시 반영됩니다.
+`index.html`(과 `404.html`)의 `styles.css?v=7`, `app.js?v=5` 숫자를 하나 올려서 함께 커밋하면 즉시 반영됩니다.
 
 ## 참고
 

@@ -317,7 +317,8 @@ function bindReveal() {
       els.grid.innerHTML = `
         <p class="noscript-note">
           리뷰를 불러오지 못했어요. 잠시 후 새로고침하거나
-          <a href="https://x.com/hayoon_log">X(@hayoon_log)</a>에서 확인해 주세요.
+          <a href="https://x.com/hayoon_log">X(@hayoon_log)</a>,
+          <a href="https://www.instagram.com/hayoon_log24/" target="_blank" rel="noopener me">인스타그램(@hayoon_log24)</a>에서 확인해 주세요.
         </p>`;
     }
   }
