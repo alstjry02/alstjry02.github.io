@@ -21,11 +21,11 @@
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
     background:radial-gradient(120% 80% at 50% 0%, #1B2B44 0%, var(--bg2) 38%, var(--bg1) 100%);
-    color:#fff; min-height:100%; display:flex; flex-direction:column; align-items:center;
+    color:#fff; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{width:100%;max-width:420px}
+  .wrap{width:100%;max-width:420px;margin:auto 0}
 
   /* 헤더 */
   .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -66,7 +66,7 @@
   .code-lab{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#98A3B3;margin-bottom:6px}
   .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:23px;font-weight:800;
     letter-spacing:.10em;color:#101B2D}
-  .code.dim{color:#C3CBD6;letter-spacing:.16em}
+  .code.dim{color:#C9D1DC;letter-spacing:0;font-size:15px;font-weight:700}
   .barcode{margin-top:12px;height:46px;display:flex;gap:2px;align-items:stretch;opacity:.92}
   .barcode i{display:block;background:#101B2D;border-radius:.5px}
   .valid{margin-top:10px;font-size:11.5px;color:#8A94A3;display:flex;justify-content:space-between;gap:8px}
@@ -266,9 +266,10 @@
   }
 
   // ── 바코드 모양 (코드에서 결정론적으로 생성) ──────────────────────────
-  function drawBarcode(code) {
+  function drawBarcode(code, dim) {
     var box = el('barcode');
     box.innerHTML = '';
+    box.style.opacity = dim ? '.22' : '.92';
     var seed = 0;
     for (var i = 0; i < code.length; i++) seed = (seed * 31 + code.charCodeAt(i)) % 100000;
     for (var k = 0; k < 46; k++) {
@@ -306,7 +307,7 @@
       body.dataset.state = 'used';
       el('code').textContent = state.code;
       el('code').classList.remove('dim');
-      drawBarcode(state.code);
+      drawBarcode(state.code, false);
       el('getBtn').style.display = 'none';
       el('staffBtn').style.display = 'none';
       el('chip').className = 'chip warn';
@@ -319,7 +320,7 @@
       body.dataset.state = 'issued';
       el('code').textContent = state.code;
       el('code').classList.remove('dim');
-      drawBarcode(state.code);
+      drawBarcode(state.code, false);
       el('getBtn').style.display = 'none';
       el('staffBtn').style.display = '';
       el('chip').className = 'chip ok';
@@ -330,7 +331,7 @@
       body.dataset.state = 'idle';
       el('code').textContent = '쿠폰 받기를 눌러주세요';
       el('code').classList.add('dim');
-      el('barcode').innerHTML = '';
+      drawBarcode('ST-0000-0000', true);
       el('getBtn').style.display = '';
       el('staffBtn').style.display = 'none';
       el('chip').className = 'chip';
