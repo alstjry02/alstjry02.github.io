@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<title>실전 매출 관제탑 v2.0 · ALL IN ONE</title>
+<style>
+  :root{--navy:#0B1F3A;--blue:#17395F;--ink:#1B2735;--muted:#5A6B7F;--line:#E3E9F1;--bg:#F6F8FB;--code:#0F1B2C;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .hero{background:linear-gradient(160deg,#0B1F3A,#17395F 60%,#1E4A7A);color:#fff;padding:34px 22px 26px}
+  .hero .eyebrow{font-size:11px;letter-spacing:.16em;color:#9FB6D2;font-weight:700}
+  .hero h1{font-size:25px;margin:8px 0 6px;letter-spacing:-.02em}
+  .hero p{margin:0;color:#C6D6E8;font-size:13px}
+  .hero .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .hero .pills span{font-size:11.5px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+    padding:3px 9px;border-radius:999px;color:#DCE8F6}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:-16px 0 22px;
+    box-shadow:0 12px 26px -20px rgba(11,31,58,.5)}
+  .toc b{font-size:11px;letter-spacing:.12em;color:var(--muted);display:block;margin-bottom:8px}
+  .toc a{display:block;font-size:13px;color:var(--blue);text-decoration:none;padding:3px 0;border-bottom:1px dashed #EDF1F6}
+  .toc a.toc-l2{padding-left:12px;font-size:12.5px;color:#3D5A80}
+  main{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px 34px}
+  h1,h2,h3,h4{line-height:1.35;letter-spacing:-.01em;color:var(--navy)}
+  h1{font-size:22px;margin:8px 0 14px}
+  h2{font-size:19px;margin:34px 0 12px;padding-top:16px;border-top:2px solid #EDF1F7}
+  h3{font-size:16px;margin:24px 0 8px}
+  h4{font-size:14px;margin:18px 0 6px;color:#2B4463}
+  p{margin:9px 0}
+  a{color:#1668C6}
+  ul,ol{margin:8px 0 8px 20px;padding:0}
+  li{margin:3px 0}
+  hr{border:0;border-top:1px dashed var(--line);margin:22px 0}
+  blockquote{margin:12px 0;padding:10px 14px;background:#F1F6FD;border-left:4px solid #7FA7D6;border-radius:0 10px 10px 0}
+  blockquote p{margin:4px 0;font-size:13.5px;color:#2B4463}
+  code{background:#EEF2F8;padding:1px 5px;border-radius:5px;font-size:12.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .tablewrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+  th,td{border-bottom:1px solid #EDF1F6;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#EFF4FA;color:var(--navy);font-weight:700;white-space:nowrap;font-size:12.5px}
+  tbody tr:nth-child(even){background:#FBFCFE}
+  .codeblock{margin:14px 0;border-radius:12px;overflow:hidden;border:1px solid #16273C;background:var(--code)}
+  .cb-head{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;
+    background:#0B1626;border-bottom:1px solid #1B2C42}
+  .cb-head .lang{font-size:10.5px;letter-spacing:.12em;color:#7E93AE;font-weight:700;text-transform:uppercase}
+  .copy{background:#1E3654;color:#D7E6F7;border:1px solid #2C4A6E;border-radius:7px;font-size:11px;
+    font-weight:700;padding:4px 10px;cursor:pointer;font-family:inherit}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12B886;border-color:#12B886;color:#04140E}
+  .codeblock pre{margin:0;padding:14px 14px 18px;overflow:auto;max-height:520px}
+  .codeblock code{background:none;color:#D6E4F5;font-size:11.5px;line-height:1.65;padding:0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+  .foot{text-align:center;font-size:11.5px;color:#8A99AC;margin-top:22px}
+  @media (max-width:560px){
+    .hero{padding:26px 16px 20px} .hero h1{font-size:21px} main{padding:18px 14px 28px;border-radius:12px}
+    .wrap{padding:0 12px 40px} h2{font-size:17px}
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="eyebrow">AUTOTOOLS LAB · SALES TOWER MVP</div>
+    <h1>📊 실전 매출 관제탑 v2.0 — ALL IN ONE</h1>
+    <p>시트 변경점 · Code.gs 전체 · 쿠폰 페이지 전체 · 3분 데모 시나리오를 한 문서에.</p>
+    <div class="pills">
+      <span>사장님 입력 30초 · 숫자 4칸</span><span>365일 누적형</span>
+      <span>쿠폰 발급/사용 +1</span><span>실시간 초 단위 시계</span><span>Gemini 리뷰 답글</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="toc"><b>목차</b><a class="toc-l1" href="#실전-매출-관제탑-v2-0-all-in-one-납품용-단일-파일">📊 실전 매출 관제탑 v2.0 — ALL IN ONE (납품용 단일 파일)</a><a class="toc-l2" href="#0-30초-요약">0. 30초 요약</a><a class="toc-l2" href="#1-시트-변경점-탭-1-365일-누적-모바일-우선">1. 시트 변경점 — 탭 1 (365일 누적 · 모바일 우선)</a><a class="toc-l2" href="#2-탭-1-일일-roas-대시보드-365일-누적형">2. 탭 1 — `일일 ROAS 대시보드` (365일 누적형)</a><a class="toc-l2" href="#2-code-gs-전체-그대로-붙여넣기">2. `Code.gs` — 전체 (그대로 붙여넣기)</a><a class="toc-l2" href="#3-secret-coupon-html-전체-단일-파일-서버-없이-열림">3. `secret-coupon.html` — 전체 (단일 파일, 서버 없이 열림)</a><a class="toc-l2" href="#4-demo-script-md-전체-3분-세일즈-데모-시나리오">4. `demo-script.md` — 전체 (3분 세일즈 데모 시나리오)</a><a class="toc-l1" href="#3분-세일즈-데모-시나리오-실전-매출-관제탑-v2-0">🎬 3분 세일즈 데모 시나리오 — 실전 매출 관제탑 v2.0</a><a class="toc-l2" href="#v2-0-한-줄-컨셉">🎯 v2.0 한 줄 컨셉</a><a class="toc-l2" href="#0-시작-전-5분-준비-매장-도착-전에">0. 시작 전 5분 준비 (매장 도착 전에)</a><a class="toc-l2" href="#1-0-60초-문제-공감-시크릿-쿠폰-1클릭-시연">1. 0~60초 — 문제 공감 + 시크릿 쿠폰 1클릭 시연</a><a class="toc-l2" href="#2-60-120초-발급-1-사용-1-사장님은-숫자-4칸">2. 60~120초 — 발급 +1 → 사용 +1 → “사장님은 숫자 4칸”</a><a class="toc-l2" href="#3-120-180초-경쟁사-리뷰도-떠먹여-드립니다-가격">3. 120~180초 — “경쟁사·리뷰도 떠먹여 드립니다” + 가격</a><a class="toc-l2" href="#4-30초-초압축-버전-바쁜-매장-대기-손님-많을-때">4. 30초 초압축 버전 (바쁜 매장, 대기 손님 많을 때)</a><a class="toc-l2" href="#5-반론-대응-실제로-나오는-말-6개">5. 반론 대응 (실제로 나오는 말 6개)</a><a class="toc-l2" href="#6-데모가-실패했을-때-플랜-b">6. 데모가 실패했을 때 (플랜 B)</a><a class="toc-l2" href="#7-데모-중-절대-하지-말-것">7. 데모 중 절대 하지 말 것</a><a class="toc-l2" href="#8-데모-후-24시간-이게-매출을-만든다">8. 데모 후 24시간 (이게 매출을 만든다)</a><a class="toc-l2" href="#9-문자-템플릿-복붙용">9. 문자 템플릿 (복붙용)</a><a class="toc-l2" href="#10-부록-탭별-한-줄-세일즈-문장">10. 부록 — 탭별 “한 줄 세일즈 문장”</a><a class="toc-l2" href="#11-데모-리허설-체크-3분-타이머-재고-2번">11. 데모 리허설 체크 (3분 타이머 재고 2번)</a><a class="toc-l2" href="#5-부록">5. 부록</a></nav>
+    <main><h1 id="실전-매출-관제탑-v2-0-all-in-one-납품용-단일-파일">📊 실전 매출 관제탑 v2.0 — ALL IN ONE (납품용 단일 파일)</h1>
+<blockquote><p>이 파일 <strong>하나</strong>에 전부 들어 있습니다. 사장님(또는 작업자)에게 이 파일만 보내면 됩니다.</p><p>웹에서 바로 보고 복사하려면 → <strong>https://alstjry02.github.io/coupon-demo/guide.html</strong></p><p>작성: AutoTools Lab · 2026-12-14 · 대상: 소상공인·프랜차이즈 매장 (B2B 납품용)</p></blockquote>
+<hr/>
+<h2 id="0-30초-요약">0. 30초 요약</h2>
+<div class="tablewrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>무엇</td><td>구글시트 4탭 + Apps Script + 손님용 쿠폰 페이지 = <strong>매출·광고·리뷰·순위 통합 관제</strong></td></tr><tr><td>사장님이 하는 일</td><td><strong>매일 마감 때 숫자 4칸(매출·네이버·인스타·당근), 30초</strong></td></tr><tr><td>시스템이 하는 일</td><td>ROAS·전주 대비·이달 누적 계산, 매일 08:00 브리핑 메일, ROAS 경고, 쿠폰 발급/사용 카운트, <strong>경쟁사 순위·리뷰 답글 초안(Gemini)</strong></td></tr><tr><td>기간</td><td><strong>365일 누적형</strong> — 매달 탭 복제 없음</td></tr><tr><td>세팅가</td><td>9만 9천 원 (착수금 5만 / 잔액 4.9만)</td></tr><tr><td>월 구독</td><td>4만 9천 원 (안) — 브리핑·리뷰 답글 초안·경쟁사 리포트</td></tr></tbody></table></div>
+<h3 id="v2-0에서-바뀐-것">v2.0에서 바뀐 것</h3>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>지시</th><th>반영 결과</th></tr></thead><tbody><tr><td>1</td><td>쿠폰 페이지 ↔ Code.gs 연동</td><td><code>쿠폰 받기</code> → <code>action:'issue'</code> → <strong>탭1 M열(쿠폰 발급) +1</strong> / <code>사용 처리</code> → <code>action:'use'</code> → <strong>G열(쿠폰 사용) +1</strong>. 같은 코드는 각 1회만 집계, <code>쿠폰 로그</code> 탭에 구분(발급/사용)까지 기록</td></tr><tr><td>1-1</td><td>캡처 악용 방지</td><td>쿠폰 카드 하단에 <strong>초 단위 실시간 디지털 시계</strong> <code>YYYY.MM.DD HH:MM:SS</code> (LIVE TIME) + 직원 확인 창에도 현재 시각 표시</td></tr><tr><td>2</td><td>탭1 구조 개편</td><td>14일 고정·하단 합계행 <strong>폐기</strong> → <strong>365일 누적형(13~377행)</strong>. 합계는 상단 KPI 카드가 <code>SUMIFS</code> 로 대체</td></tr><tr><td>2-1</td><td>모바일 최적화</td><td><strong>A~G = 날짜·요일·매장 매출·총 광고비·ROAS·전주 대비·쿠폰 사용</strong>, <strong>H~N = 네이버·인스타·당근·전화·길찾기·쿠폰 발급·사용률</strong></td></tr><tr><td>2-2</td><td>KPI 자동 집계</td><td><code>SUMIFS</code> 로 <strong>이달 누적 / 최근 7일 / 전주 대비</strong> — 기준일(E2) 기준이라 주말 몰아 입력도 안 흔들림</td></tr><tr><td>2-3</td><td>Code.gs 동기화</td><td>열 인덱스 상수(<code>REVENUE_COL=3</code>, <code>AD_TOTAL_COL=4</code>, <code>ROAS_COL=5</code>, <code>COUPON_USED_COL=7</code>, <code>AD_COLS=[8,9,10]</code>, <code>COUPON_ISSUED_COL=13</code> …) + <code>sendMorningBriefing</code>·<code>checkRoasAlert</code>·<code>doPost</code> 전면 수정. 오늘 행이 없으면 <strong>365일 표에 자동 생성</strong></td></tr><tr><td>3</td><td>탭3 Gemini 자동 답글</td><td>리뷰 내용·별점만 넣으면 <code>UrlFetchApp</code> → <code>generativelanguage.googleapis.com</code> 호출해 <strong>E열(AI 추천 사장님 답글)</strong> 자동 작성. onEdit 자동 + 메뉴 ⑥ 일괄 생성 + 모델 폴백 + <code>CFG.GEMINI_API_KEY</code> 안내</td></tr><tr><td>4</td><td>스크립트·운영 리듬</td><td><code>demo-script.md</code>·<code>sheets-design.md</code> 를 <strong>"사장님 4칸(30초) / 경쟁사·리뷰는 시스템이 떠먹여 줌"</strong> 구조로 통일</td></tr></tbody></table></div>
+<h3 id="검증-결과-2026-12-14">검증 결과 (2026-12-14)</h3>
+<div class="tablewrap"><table><thead><tr><th>검증</th><th>결과</th></tr></thead><tbody><tr><td><code>verify_xlsx.py</code> (수식 재계산)</td><td><strong>오류값 0건</strong> · 수식 1,965칸 · KPI 33개 값 전부 일치</td></tr><tr><td><code>test_gas.py</code> (QuickJS 실행)</td><td><strong>30개 테스트 전체 통과</strong> — issue/use +1, 중복 차단, 365일 SUMIFS 집계, onEdit, Gemini 생성·폴백·일괄</td></tr><tr><td>쿠폰 페이지 실측</td><td>390×844 렌더링 → <code>screenshots/v2-coupon-clock.png</code> (초 단위 시계 + 발급 완료)</td></tr></tbody></table></div>
+<h3 id="5분-설치-순서">5분 설치 순서</h3>
+<ol>
+<li>드라이브에 <code>sales-tower-mvp.xlsx</code> 업로드 → <strong>Google 스프레드시트로 열기</strong></li>
+<li><code>[파일] → 사본 만들기</code> → <code>B2</code> 매장명만 수정</li>
+<li><code>[확장 프로그램] → Apps Script</code> → 아래 <strong>2번 Code.gs 전체</strong> 붙여넣기 → <code>CFG</code> 수정 (<code>MAIL_TO</code>, <code>SECRET</code>, <strong><code>GEMINI_API_KEY</code></strong>)</li>
+<li>시트 새로고침 → <strong>📊 관제탑</strong> 메뉴 → ③ 트리거 설치 (08:00 브리핑 / 22:00 점검 / 셀 수정 시 경고·AI 답글)</li>
+<li><code>[배포] → 새 배포 → 웹 앱</code> · 실행 <code>나</code> / 액세스 <strong>모든 사용자</strong> → <code>/exec</code> URL 복사</li>
+<li>쿠폰 페이지 <code>?gas=웹앱URL&amp;token=보안키</code> 로 열기 → 손님 1터치 → 시트 +1 확인</li>
+<li>메뉴 ⑦ <strong>Gemini 연결 테스트</strong> → "Gemini 연결 OK" 확인</li>
+</ol>
+<blockquote><p>API 키는 이 문서에 넣지 않았습니다. <code>CFG.GEMINI_API_KEY</code> 자리에 본인 키를 직접 넣으세요.</p></blockquote>
+<hr/>
+<h2 id="1-시트-변경점-탭-1-365일-누적-모바일-우선">1. 시트 변경점 — 탭 1 (365일 누적 · 모바일 우선)</h2>
+<h2 id="2-탭-1-일일-roas-대시보드-365일-누적형">2. 탭 1 — <code>일일 ROAS 대시보드</code> (365일 누적형)</h2>
+<h3 id="2-1-배치">2-1. 배치</h3>
+<div class="tablewrap"><table><thead><tr><th>셀/범위</th><th>내용</th><th>서식</th></tr></thead><tbody><tr><td><code>A1:N1</code> (병합)</td><td><code>📊 실전 매출 관제탑 · 일일 ROAS 대시보드</code></td><td>타이틀 바</td></tr><tr><td><code>A2</code></td><td><code>매장명</code></td><td>회색 9pt, 오른쪽</td></tr><tr><td><code>B2:C2</code> (병합)</td><td><code>청주 우암동 · 샘플카페</code> ← <strong>입력</strong></td><td>입력칸</td></tr><tr><td><code>D2</code></td><td><code>기준일</code></td><td>회색 9pt, 오른쪽</td></tr><tr><td><code>E2</code></td><td><code>=IFERROR(MAX($A$13:$A$377),"")</code></td><td>날짜 서식 <code>mm-dd</code></td></tr><tr><td><code>F2</code></td><td><code>ROAS 기준</code></td><td>회색 8.5pt, 오른쪽</td></tr><tr><td><code>G2</code></td><td><code>300</code> ← <strong>입력 (기준값)</strong></td><td>입력칸, Bold</td></tr><tr><td><code>H2:N2</code></td><td><code>노란 칸 4개만 입력 · 회색 칸 자동 계산 · 365일 누적</code></td><td>회색 8pt, 오른쪽</td></tr><tr><td><code>A3</code> / <code>B3:C3</code></td><td><code>이달 매출</code> / <code>=SUMIFS(…이달…)</code></td><td>카드, <code>#,##0</code></td></tr><tr><td><code>A4</code> / <code>B4:C4</code></td><td><code>7일 매출</code> / <code>=SUMIFS($C, $A, "&gt;="&amp;($E$2-6), $A, "&lt;="&amp;$E$2)</code></td><td>카드, <code>#,##0</code></td></tr><tr><td><code>A5</code> / <code>B5:C5</code></td><td><code>이달 광고비</code> / <code>=SUMIFS($D,…이달…)</code></td><td>카드, <code>#,##0</code></td></tr><tr><td><code>A6</code> / <code>B6:C6</code></td><td><code>이달 ROAS</code> / <code>=IFERROR(SUMIFS($C,…)/SUMIFS($D,…)*100,"")</code></td><td>카드, <code>0"%"</code></td></tr><tr><td><code>A7</code> / <code>B7:C7</code></td><td><code>이달 쿠폰</code> / <code>=SUMIFS($G,…이달…)</code></td><td>카드, <code>0"명"</code></td></tr><tr><td><code>A8</code> / <code>B8:C8</code></td><td><code>전주 대비</code> / <code>=IFERROR($B$4/SUMIFS($C,$A,"&gt;="&amp;($E$2-13),$A,"&lt;="&amp;($E$2-7))-1,"")</code></td><td>카드, <code>+0.0%;-0.0%;0.0%</code></td></tr><tr><td><code>A9</code> / <code>B9:C9</code></td><td><code>기준 미달</code> / <code>=COUNTIFS(…이달…, $E, "&lt;"&amp;$G$2)</code></td><td>카드, <code>0"일"</code></td></tr><tr><td><code>D3:N9</code> (병합)</td><td>오늘의 알림 패널 (아래 2-4)</td><td>연한 배경, 줄바꿈, 위쪽 정렬</td></tr><tr><td><code>A11:N11</code> (병합)</td><td><code>📅 일일 실적 · 365일 누적 — 날짜 + 매출·광고비 4칸만 채우면 …자동 계산됩니다</code></td><td>섹션 바</td></tr><tr><td><code>A12:N12</code></td><td>표 헤더 (아래)</td><td>표 헤더</td></tr><tr><td><code>A13:N377</code></td><td><strong>365일 데이터</strong> (샘플 14줄 내장, 27행부터 빈 줄)</td><td>입력칸 + 자동칸</td></tr><tr><td><code>B378:N378</code></td><td><code>※ 365일 누적형입니다 …</code> <strong>A378은 반드시 비워 둘 것</strong></td><td>회색 8pt</td></tr></tbody></table></div>
+<blockquote><p><strong>합계 행은 없습니다</strong> (v2.0에서 폐기). 합계는 위 KPI 카드가 <code>SUMIFS</code> 로 대신합니다.</p><p>누적형이므로 데이터가 아무리 쌓여도 같은 표를 계속 씁니다 — 매달 탭을 복제할 필요가 없습니다.</p></blockquote>
+<h3 id="2-2-표-헤더와-수식-13행-기준-377행까지-그대로-채우기">2-2. 표 헤더와 수식 (13행 기준, 377행까지 그대로 채우기)</h3>
+<div class="tablewrap"><table><thead><tr><th>열</th><th>헤더</th><th>입력/수식</th><th>서식</th></tr></thead><tbody><tr><td><strong>A</strong></td><td><code>날짜</code></td><td>날짜 입력 (비워두면 스크립트가 오늘 날짜를 채움)</td><td><code>yyyy-mm-dd</code></td></tr><tr><td><strong>B</strong></td><td><code>요일</code></td><td><code>=IF($A13="","",TEXT($A13,"ddd"))</code></td><td>자동</td></tr><tr><td><strong>C</strong></td><td><code>매장 매출(원)</code></td><td>금액 입력 ← <strong>핵심 입력 1</strong></td><td><code>#,##0</code> Bold</td></tr><tr><td><strong>D</strong></td><td><code>총 광고비</code></td><td><code>=IF(COUNT($H13:$J13)=0,"",SUM($H13:$J13))</code></td><td><code>#,##0</code> Bold</td></tr><tr><td><strong>E</strong></td><td><code>ROAS</code></td><td><code>=IF(OR($C13="",$D13=""),"",IFERROR($C13/$D13*100,""))</code></td><td><code>0"%"</code> Bold</td></tr><tr><td><strong>F</strong></td><td><code>전주 대비 매출</code></td><td><code>=IF(OR($C13="",$C6=""),"",IFERROR($C13/$C6-1,""))</code> — 13~19행은 <code>-</code></td><td><code>+0.0%;-0.0%;0.0%</code></td></tr><tr><td><strong>G</strong></td><td><code>쿠폰 사용</code></td><td>명 입력 (<strong>쿠폰 페이지 <code>use</code> 가 자동 +1</strong>)</td><td><code>#,##0</code> Bold</td></tr><tr><td><strong>H</strong></td><td><code>네이버 광고비</code></td><td>금액 입력 ← <strong>핵심 입력 2</strong></td><td><code>#,##0</code></td></tr><tr><td><strong>I</strong></td><td><code>인스타 광고비</code></td><td>금액 입력 ← <strong>핵심 입력 3</strong></td><td><code>#,##0</code></td></tr><tr><td><strong>J</strong></td><td><code>당근 광고비</code></td><td>금액 입력 ← <strong>핵심 입력 4</strong></td><td><code>#,##0</code></td></tr><tr><td><strong>K</strong></td><td><code>전화 문의</code></td><td>건수 입력 (선택)</td><td><code>#,##0</code></td></tr><tr><td><strong>L</strong></td><td><code>길찾기</code></td><td>건수 입력 (선택)</td><td><code>#,##0</code></td></tr><tr><td><strong>M</strong></td><td><code>쿠폰 발급</code></td><td>명 입력 (<strong>쿠폰 페이지 <code>issue</code> 가 자동 +1</strong>)</td><td><code>#,##0</code></td></tr><tr><td><strong>N</strong></td><td><code>쿠폰 사용률</code></td><td><code>=IF($M13="","",IFERROR($G13/$M13,""))</code></td><td><code>0.0%</code></td></tr></tbody></table></div>
+<ul>
+<li><strong>F열 주의</strong>: 7일 전 같은 요일과 비교하므로 <strong>8번째 줄(20행)부터</strong> 수식이 들어갑니다. 13~19행은 <code>-</code>.</li>
+<li><strong>D열 주의</strong>: 광고비 3칸이 모두 비면 <code>""</code> → E(ROAS)도 빈칸이 됩니다(0으로 나누기 방지).</li>
+<li>빈 줄(27~377행)은 A만 비어 있고 B·D·E·F·N 수식이 미리 깔려 있어, 날짜와 숫자만 넣으면 바로 계산됩니다.</li>
+</ul>
+<h3 id="2-3-kpi-sumifs-수식-전문-이달-기준일이-속한-달">2-3. KPI <code>SUMIFS</code> 수식 전문 (<code>이달</code> = 기준일이 속한 달)</h3>
+<div class="codeblock"><div class="cb-head"><span class="lang">text</span><button class="copy" type="button">복사</button></div><pre><code>이달 시작:  DATE(YEAR($E$2),MONTH($E$2),1)
+이달 끝:    DATE(YEAR($E$2),MONTH($E$2)+1,1)     ← "&lt;" 로 비교
+
+B3 =SUMIFS($C$13:$C$377,$A$13:$A$377,"&gt;="&amp;DATE(YEAR($E$2),MONTH($E$2),1),$A$13:$A$377,"&lt;"&amp;DATE(YEAR($E$2),MONTH($E$2)+1,1))
+B4 =SUMIFS($C$13:$C$377,$A$13:$A$377,"&gt;="&amp;($E$2-6),$A$13:$A$377,"&lt;="&amp;$E$2)
+B5 =SUMIFS($D$13:$D$377,$A$13:$A$377,"&gt;="&amp;DATE(YEAR($E$2),MONTH($E$2),1),$A$13:$A$377,"&lt;"&amp;DATE(YEAR($E$2),MONTH($E$2)+1,1))
+B6 =IFERROR(SUMIFS($C$13:$C$377,…이달…) / SUMIFS($D$13:$D$377,…이달…) * 100, "")
+B7 =SUMIFS($G$13:$G$377,…이달…)
+B8 =IFERROR($B$4 / SUMIFS($C$13:$C$377,$A$13:$A$377,"&gt;="&amp;($E$2-13),$A$13:$A$377,"&lt;="&amp;($E$2-7)) - 1, "")
+B9 =COUNTIFS($A$13:$A$377,"&gt;="&amp;DATE(YEAR($E$2),MONTH($E$2),1),$A$13:$A$377,"&lt;"&amp;DATE(YEAR($E$2),MONTH($E$2)+1,1),$E$13:$E$377,"&lt;"&amp;$G$2)</code></pre></div>
+<blockquote><p><code>TODAY()</code> 대신 <strong>기준일 <code>$E$2</code>(= 마지막으로 매출을 입력한 날)</strong> 을 기준으로 잡았습니다.</p><p>그래서 어제 마감치를 오늘 아침에 넣어도, 주말에 몰아서 넣어도 숫자가 흔들리지 않습니다.</p></blockquote>
+<h3 id="2-4-오늘의-알림-패널-d3-한-셀에-전부">2-4. 오늘의 알림 패널 (<code>D3</code>, 한 셀에 전부)</h3>
+<div class="codeblock"><div class="cb-head"><span class="lang">text</span><button class="copy" type="button">복사</button></div><pre><code>="🚨 오늘의 알림   "&amp;TEXT($E$2,"yyyy-mm-dd")&amp;CHAR(10)&amp;CHAR(10)
+&amp;"· 최근 7일 매출 "&amp;IF($B$8&gt;=0,"▲ +","▼ ")&amp;IFERROR(ROUND($B$8*100,1),0)&amp;"% (전주 대비) · "&amp;IFERROR(TEXT($B$4,"#,##0"),"-")&amp;"원"&amp;CHAR(10)
+&amp;"· 이달 ROAS "&amp;IFERROR(TEXT($B$6,"0"),"-")&amp;"% → "&amp;IF($B$6&gt;=$G$2,"기준 달성 ✅","기준 미달 ⚠️")&amp;CHAR(10)
+&amp;"· 이달 기준 미달 "&amp;$B$9&amp;"일 · 쿠폰 사용 "&amp;$B$7&amp;"명"&amp;CHAR(10)
+&amp;"· 3점 이하 리뷰 "&amp;COUNTIFS('리뷰 방어 &amp; CS 대장'!$C$13:$C$350,"&lt;=3")&amp;"건 · 미답변 "&amp;COUNTIFS('리뷰 방어 &amp; CS 대장'!$F$13:$F$350,"미답변")&amp;"건"&amp;CHAR(10)
+&amp;"· 오늘 할 일: "&amp;IF($B$9&gt;0,"광고 소재·입찰가 점검 → ","")&amp;"리뷰 답글 "&amp;COUNTIFS('리뷰 방어 &amp; CS 대장'!$F$13:$F$350,"미답변")&amp;"건 · 릴스 1편"</code></pre></div>
+<h3 id="2-5-조건부-서식">2-5. 조건부 서식</h3>
+<div class="tablewrap"><table><thead><tr><th>범위</th><th>규칙</th><th>서식</th></tr></thead><tbody><tr><td><code>E13:E377</code></td><td>셀 값 <strong>&lt; <code>$G$2</code></strong></td><td>배경 <code>#FFCDD2</code>, 글자 <code>#9C1C1C</code> Bold</td></tr><tr><td><code>E13:E377</code></td><td>셀 값 <strong>≥ 400</strong></td><td>배경 <code>#E5F3E8</code>, 글자 <code>#14603F</code> Bold</td></tr><tr><td><code>F13:F377</code></td><td><strong>&lt; 0</strong></td><td>글자 빨강 Bold</td></tr><tr><td><code>F13:F377</code></td><td><strong>&gt; 0</strong></td><td>글자 초록 Bold</td></tr><tr><td><code>B6</code></td><td><strong>&lt; <code>$G$2</code></strong></td><td>배경 <code>#FFCDD2</code>, 글자 <code>#9C1C1C</code></td></tr><tr><td><code>B8</code></td><td><strong>&lt; 0</strong> / <strong>&gt; 0</strong></td><td>글자 빨강 / 초록</td></tr><tr><td><code>B9</code></td><td><strong>&gt; 0</strong></td><td>배경 <code>#FFF0D6</code>, 글자 <code>#8A5300</code></td></tr><tr><td><code>A13:N377</code></td><td>수식 <code>=WEEKDAY($A13,2)&gt;5</code></td><td>배경 <code>#F3F6FA</code> (주말 줄 음영)</td></tr></tbody></table></div>
+<hr/>
+<h3 id="1-1-탭-3-ai-답글-규칙">1-1. 탭 3 AI 답글 규칙</h3>
+<h3 id="4-3-ai-답글-자동-생성-규칙-code-gs">4-3. AI 답글 자동 생성 규칙 (<code>Code.gs</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>호출 시점</td><td>① 탭3의 <strong>별점(C) 또는 리뷰 내용(D)을 수정하면 즉시</strong> (설치형 onEdit) ② 메뉴 <strong>⑥ AI 답글 일괄 생성</strong> ③ 함수 <code>generateAiRepliesBatch()</code></td></tr><tr><td>덮어쓰기</td><td>E열에 이미 초안이 있으면 <strong>덮어쓰지 않습니다</strong>. 다시 만들려면 E열을 지우고 메뉴 ⑥</td></tr><tr><td>모델</td><td><code>CFG.GEMINI_MODEL</code>(기본 <code>gemini-3.8-flash</code>) → 실패 시 <code>GEMINI_MODEL_FALLBACKS</code> 순서로 재시도, 성공한 모델명은 스크립트 속성에 저장</td></tr><tr><td>키 설정</td><td><code>CFG.GEMINI_API_KEY</code> 또는 [프로젝트 설정] → 스크립트 속성 <code>GEMINI_API_KEY</code>(우선)</td></tr><tr><td>톤</td><td>4~5점 = 감사+구체적 칭찬 / 3점 = 공감→원인 인정→개선 약속 / 1~2점·악성 = 사실관계 확인 요청 + 연락 채널</td></tr><tr><td>금지</td><td>감정적 반박 · 손님 개인정보 · 확인되지 않은 단정 · 배상액 약속 · "법적 대응" (역효과)</td></tr><tr><td>호출</td><td><code>POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key=…</code> (<code>systemInstruction</code> + <code>contents</code>, <code>temperature 0.6</code>, <code>maxOutputTokens 512</code>)</td></tr></tbody></table></div>
+<blockquote><p>AI 초안은 <strong>초안</strong>입니다. 매장 상황(실제 보상·정책)에 맞는 한 문장은 사장님이 고쳐 쓰세요.</p><p>리뷰가 하루에 몰릴 때는 메뉴 ⑥ 을 여러 번 실행하면 5건씩 생성됩니다(<code>CFG.GEMINI_BATCH_LIMIT</code>).</p><p>전체 설계표(탭2·탭3·탭4·드롭다운·흔한 문제)는 <code>sheets-design.md</code> 에 있습니다.</p></blockquote>
+<hr/>
+<h2 id="2-code-gs-전체-그대로-붙여넣기">2. <code>Code.gs</code> — 전체 (그대로 붙여넣기)</h2>
+<div class="codeblock"><div class="cb-head"><span class="lang">javascript</span><button class="copy" type="button">복사</button></div><pre><code>/**
+ * ============================================================================
+ *  📊 실전 매출 관제탑 · Google Apps Script  (v2.0)
+ *  AutoTools Lab  ·  소상공인 매출·광고·리뷰·순위 통합 관제
+ * ----------------------------------------------------------------------------
+ *  붙이는 곳: [구글시트] → 확장 프로그램 → Apps Script → 이 파일 전체를 Code.gs 에 붙여넣기
+ *  설정:     아래 CFG 값만 바꾸면 됩니다. (MAIL_TO, SECRET, GEMINI_API_KEY)
+ *  준비:     [관제탑] 메뉴 → ③ 트리거 설치  (또는 setupTriggers() 실행)
+ *
+ *  v2.0 변경
+ *   · 탭1 열 구조 — A~G: 날짜·요일·매장 매출·총 광고비·ROAS·전주 대비·쿠폰 사용
+ *                   H~N: 네이버·인스타·당근 광고비 / 전화·길찾기 / 쿠폰 발급·사용률
+ *   · 탭1 365일 누적형 (13~377행) — 오늘 행이 없으면 자동으로 새 날짜 행 생성
+ *   · 쿠폰 페이지: action 'issue'(발급 +1) / 'use'(사용 +1) 둘 다 기록, 코드 중복 방지
+ *   · 탭3: 리뷰가 들어오면 Gemini API 로 'AI 추천 사장님 답글' 자동 작성
+ *
+ *  기능
+ *   ① sendMorningBriefing()  매일 08:00 — 전일 실적 + 이달 누적 + 리뷰 요약 → 메일/슬랙/디스코드/텔레그램
+ *   ② onEditDispatch()       셀 수정 시 — 탭1 ROAS 경고 / 탭3 Gemini 답글 자동 생성
+ *      dailyRoasCheck()      하루 1회 전체 점검(22:00)
+ *   ③ doPost() / doGet()     쿠폰 페이지의 발급(issue)·사용(use)을 받아 시트 +1
+ *   ④ generateAiRepliesBatch()  메뉴에서 미작성 리뷰 답글 일괄 생성
+ * ============================================================================
+ */
+
+// ── ① 설정값 ────────────────────────────────────────────────────────────────
+var CFG = {
+  // 스프레드시트 ID — 비워두면 '바인딩된 시트'를 자동 사용합니다.
+  ID_OVERRIDE: '',
+
+  // 시트 이름 (xlsx 템플릿과 동일해야 합니다)
+  DASH_SHEET: '일일 ROAS 대시보드',
+  REVIEW_SHEET: '리뷰 방어 &amp; CS 대장',
+  LOG_SHEET: '쿠폰 로그',
+
+  // ── 탭1 · 365일 누적형 열 구조 ──
+  FIRST_ROW: 13,            // 데이터 시작 행
+  LAST_ROW: 377,            // 365일 (13 + 365 - 1)
+  DATE_COL: 1,              // A 날짜
+  DAY_COL: 2,               // B 요일 (자동)
+  REVENUE_COL: 3,           // C 매장 매출          ← 입력
+  AD_TOTAL_COL: 4,          // D 총 광고비 (자동 = H+I+J)
+  ROAS_COL: 5,              // E ROAS (자동)
+  WOW_COL: 6,               // F 전주 대비 (자동)
+  COUPON_USED_COL: 7,       // G 쿠폰 사용 (자동 +1)
+  AD_COLS: [8, 9, 10],      // H 네이버 / I 인스타 / J 당근   ← 입력
+  PHONE_COL: 11,            // K 전화 문의          ← 입력(선택)
+  MAP_COL: 12,              // L 길찾기             ← 입력(선택)
+  COUPON_ISSUED_COL: 13,    // M 쿠폰 발급 (자동 +1)
+  COUPON_RATE_COL: 14,      // N 쿠폰 사용률 (자동)
+  READ_COLS: 14,
+  THRESHOLD_CELL: 'G2',     // ROAS 기준값(기본 300)
+
+  // ── 탭3 · 리뷰 ──
+  REVIEW_FIRST_ROW: 13,
+  REVIEW_LAST_ROW: 350,
+  R_DATE: 1, R_PLATFORM: 2, R_STAR: 3, R_TEXT: 4, R_AI: 5, R_STATE: 6, R_BLIND: 7, R_RISK: 8,
+
+  // 알림
+  MAIL_TO: 'me@example.com',      // ← 받을 메일 주소 (여러 개는 콤마)
+  MAIL_FROM_NAME: '실전 매출 관제탑',
+  SLACK_WEBHOOK: '',              // https://hooks.slack.com/services/...
+  DISCORD_WEBHOOK: '',            // https://discord.com/api/webhooks/...
+  TELEGRAM_TOKEN: '',             // 123456:AA...
+  TELEGRAM_CHAT: '',              // 123456789
+
+  // 쿠폰 웹앱 보안키 — 쿠폰 페이지의 token 과 반드시 같아야 합니다
+  SECRET: 'CHANGE_ME_2026',
+
+  // ── Gemini (탭3 AI 답글) ──
+  // ① https://aistudio.google.com/apikey 에서 키를 만들고 아래에 붙여넣습니다.
+  // ② 시트 → [프로젝트 설정] → 스크립트 속성에 GEMINI_API_KEY 로 넣어도 됩니다(이 칸보다 우선).
+  GEMINI_API_KEY: '',
+  GEMINI_MODEL: 'gemini-3.8-flash',                 // ← 기본 모델
+  GEMINI_MODEL_FALLBACKS: ['gemini-3.1-flash-lite', 'gemini-2.5-flash'],  // 404/지원중단 시 순서대로 재시도
+  GEMINI_TEMPERATURE: 0.6,
+  GEMINI_MAX_OUTPUT_TOKENS: 512,
+  GEMINI_BATCH_LIMIT: 5,                            // 메뉴 일괄 생성 시 1회 최대 건수
+  GEMINI_SYSTEM: '너는 한국 소상공인 매장의 사장님이다. 손님 리뷰에 다는 공식 답글을 쓴다. ' +
+                 '항상 정중한 존댓말을 쓰고, 사실만 다루며, 감정적 반박이나 법적 대응 협박은 하지 않는다. ' +
+                 '손님의 개인정보를 추측하거나 노출하지 않고, 확인되지 않은 내용을 단정하지 않는다.',
+
+  ALERT_BG: '#FFCDD2',        // 기준 미달 셀 배경
+  RESET_BG: '#F4F6F9',        // 정상으로 돌아왔을 때 배경(자동계산 칸 색)
+  TZ: 'Asia/Seoul'
+};
+
+// ── ② 메뉴 ──────────────────────────────────────────────────────────────────
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu('📊 관제탑')
+      .addItem('① 아침 브리핑 미리보기', 'previewMorningBriefing')
+      .addItem('② ROAS 전체 점검 (지금)', 'dailyRoasCheck')
+      .addItem('③ 트리거 설치 (매일 08:00 / 22:00)', 'setupTriggers')
+      .addItem('④ 웹앱 URL 확인 (쿠폰 연결용)', 'showWebAppUrl')
+      .addSeparator()
+      .addItem('⑤ 오늘 날짜 줄 추가', 'addTodayRow')
+      .addItem('⑥ AI 답글 일괄 생성 (미작성 건)', 'generateAiRepliesBatch')
+      .addItem('⑦ Gemini 연결 테스트', 'testGemini')
+      .addToUi();
+  } catch (err) {
+    // 스프레드시트에 붙지 않은 스크립트에서는 메뉴를 만들 수 없습니다.
+  }
+}
+
+// ── ③ 아침 브리핑 ───────────────────────────────────────────────────────────
+/**
+ * 매일 08:00 트리거용.
+ * 탭1에서 '매출이 입력된 가장 최근 행'(보통 전일) + 이달 누적 + 최근 7일·전주 대비
+ * + 탭3의 별점 3점 이하 리뷰를 모아 발송합니다.
+ */
+function sendMorningBriefing() {
+  var d = collectBriefingData_();
+  var text = buildBriefingText_(d);
+  var html = buildBriefingHtml_(d);
+
+  var result = { mail: 'skip', slack: 'skip', discord: 'skip', telegram: 'skip' };
+
+  try {
+    if (CFG.MAIL_TO &amp;&amp; CFG.MAIL_TO.indexOf('@') &gt; 0) {
+      MailApp.sendEmail({
+        to: CFG.MAIL_TO,
+        subject: '[관제탑] ' + d.dateText + ' 매출 ' + fmtWon_(d.revenue) +
+                 ' · ROAS ' + d.roasText + (d.riskCount &gt; 0 ? ' · ⚠️ 리뷰 ' + d.riskCount + '건' : ''),
+        body: text,
+        htmlBody: html,
+        name: CFG.MAIL_FROM_NAME
+      });
+      result.mail = 'ok';
+    } else {
+      result.mail = 'MAIL_TO 미설정';
+    }
+  } catch (err) {
+    result.mail = 'fail: ' + err;
+  }
+
+  result.slack = postSlack_(CFG.SLACK_WEBHOOK, text);
+  result.discord = postDiscord_(CFG.DISCORD_WEBHOOK, text);
+  result.telegram = postTelegram_(CFG.TELEGRAM_TOKEN, CFG.TELEGRAM_CHAT, text);
+
+  console.log(JSON.stringify(result));
+  return result;
+}
+
+/** 메뉴용: 보내지 않고 화면에만 미리보기 */
+function previewMorningBriefing() {
+  var d = collectBriefingData_();
+  var html = HtmlService.createHtmlOutput(
+    '&lt;div style="font:13px/1.7 -apple-system,Malgun Gothic,sans-serif;padding:8px"&gt;' +
+    '&lt;pre style="white-space:pre-wrap"&gt;' + buildBriefingText_(d).replace(/&lt;/g, '&amp;lt;') + '&lt;/pre&gt;' +
+    '&lt;/div&gt;').setWidth(540).setHeight(520);
+  SpreadsheetApp.getUi().showModalDialog(html, '아침 브리핑 미리보기');
+}
+
+/** 탭1·탭3에서 브리핑에 필요한 값만 읽어 옵니다. */
+function collectBriefingData_() {
+  var ss = getSs_();
+  var dash = ss.getSheetByName(CFG.DASH_SHEET);
+  if (!dash) throw new Error('시트를 찾을 수 없습니다: ' + CFG.DASH_SHEET);
+
+  var last = lastDataRow_(dash, CFG.DATE_COL);
+  var rows = readDash_(dash, last);
+  var threshold = num_(dash.getRange(CFG.THRESHOLD_CELL).getValue()) || 300;
+
+  // 매출이 입력된 '가장 최근 행' (보통 전일). 오늘 빈 행이 미리 있어도 어제 실적을 보냅니다.
+  var pick = null;
+  for (var i = rows.length - 1; i &gt;= 0; i--) {
+    if (rows[i].date &amp;&amp; rows[i].revenue &gt; 0) { pick = rows[i]; break; }
+  }
+  if (!pick) pick = rows.length ? rows[rows.length - 1] : emptyDay_();
+
+  // 기준일 = 매출이 입력된 마지막 날 (없으면 오늘)
+  var anchor = pick.date || new Date();
+  var mStart = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+  var mEnd = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 1);
+  var d7 = addDays_(anchor, -6);
+  var p7Start = addDays_(anchor, -13);
+  var p7End = addDays_(anchor, -7);
+
+  var month = { revenue: 0, ad: 0, used: 0, issued: 0, below: 0, days: 0 };
+  var last7 = { revenue: 0, ad: 0, used: 0 };
+  var prev7 = { revenue: 0, ad: 0 };
+
+  for (var k = 0; k &lt; rows.length; k++) {
+    var r = rows[k];
+    if (!r.date) continue;
+    var t = r.date.getTime();
+    if (t &gt;= mStart.getTime() &amp;&amp; t &lt; mEnd.getTime()) {
+      month.revenue += r.revenue; month.ad += r.adTotal;
+      month.used += r.couponUsed; month.issued += r.couponIssued;
+      if (r.adTotal &gt; 0) { month.days++; if (r.revenue / r.adTotal * 100 &lt; threshold) month.below++; }
+    }
+    if (t &gt;= d7.getTime() &amp;&amp; t &lt;= anchor.getTime()) {
+      last7.revenue += r.revenue; last7.ad += r.adTotal; last7.used += r.couponUsed;
+    }
+    if (t &gt;= p7Start.getTime() &amp;&amp; t &lt;= p7End.getTime()) {
+      prev7.revenue += r.revenue; prev7.ad += r.adTotal;
+    }
+  }
+
+  var risks = collectReviewRisks_(ss);
+
+  return {
+    dateText: fmtDate_(pick.date),
+    store: String(dash.getRange('B2').getValue() || ''),
+    revenue: pick.revenue,
+    adNaver: pick.adNaver, adInsta: pick.adInsta, adDanggeun: pick.adDanggeun,
+    adTotal: pick.adTotal,
+    roas: pick.roas,
+    roasText: pick.adTotal &gt; 0 ? Math.round(pick.roas) + '%' : '-',
+    roasOk: pick.roas &gt;= threshold,
+    threshold: threshold,
+    couponIssued: pick.couponIssued,
+    couponUsed: pick.couponUsed,
+    couponRate: pick.couponIssued &gt; 0 ? pick.couponUsed / pick.couponIssued : 0,
+    phone: pick.phone, map: pick.map,
+
+    monthLabel: (anchor.getMonth() + 1) + '월',
+    monthRevenue: month.revenue,
+    monthAd: month.ad,
+    monthUsed: month.used,
+    monthIssued: month.issued,
+    monthDays: month.days,
+    monthBelow: month.below,
+    monthRoas: month.ad &gt; 0 ? month.revenue / month.ad * 100 : 0,
+    monthRoasText: month.ad &gt; 0 ? Math.round(month.revenue / month.ad * 100) + '%' : '-',
+
+    last7Revenue: last7.revenue,
+    last7Ad: last7.ad,
+    prev7Revenue: prev7.revenue,
+    wow: prev7.revenue &gt; 0 ? last7.revenue / prev7.revenue - 1 : 0,
+    wowText: prev7.revenue &gt; 0 ? (last7.revenue / prev7.revenue - 1) : 0,
+
+    riskCount: risks.length,
+    risks: risks
+  };
+}
+
+/** 탭1 데이터(13행~마지막 날짜행)를 한 번에 읽어 옵니다. */
+function readDash_(dash, lastRow) {
+  var out = [];
+  var last = Math.max(lastRow || 0, CFG.FIRST_ROW);
+  var n = last - CFG.FIRST_ROW + 1;
+  if (n &lt;= 0) return out;
+  var vals = dash.getRange(CFG.FIRST_ROW, 1, n, CFG.READ_COLS).getValues();
+  for (var i = 0; i &lt; vals.length; i++) out.push(rowToDay_(vals[i]));
+  return out;
+}
+
+function rowToDay_(v) {
+  var date = isDateVal_(v[CFG.DATE_COL - 1]) ? toDate_(v[CFG.DATE_COL - 1]) : null;
+  var revenue = num_(v[CFG.REVENUE_COL - 1]);
+  var adTotal = num_(v[CFG.AD_TOTAL_COL - 1]);
+  var adNaver = num_(v[CFG.AD_COLS[0] - 1]), adInsta = num_(v[CFG.AD_COLS[1] - 1]),
+      adDanggeun = num_(v[CFG.AD_COLS[2] - 1]);
+  if (!adTotal) adTotal = adNaver + adInsta + adDanggeun;
+  var roas = num_(v[CFG.ROAS_COL - 1]);
+  if (!roas &amp;&amp; adTotal &gt; 0) roas = revenue / adTotal * 100;
+  return {
+    date: date,
+    revenue: revenue,
+    adTotal: adTotal,
+    adNaver: adNaver, adInsta: adInsta, adDanggeun: adDanggeun,
+    roas: roas,
+    wow: num_(v[CFG.WOW_COL - 1]),
+    couponUsed: num_(v[CFG.COUPON_USED_COL - 1]),
+    couponIssued: num_(v[CFG.COUPON_ISSUED_COL - 1]),
+    phone: num_(v[CFG.PHONE_COL - 1]),
+    map: num_(v[CFG.MAP_COL - 1])
+  };
+}
+
+function emptyDay_() {
+  return { date: null, revenue: 0, adTotal: 0, adNaver: 0, adInsta: 0, adDanggeun: 0,
+           roas: 0, wow: 0, couponUsed: 0, couponIssued: 0, phone: 0, map: 0 };
+}
+
+/** 탭3에서 별점 3점 이하 또는 '즉시대응' 리뷰를 모읍니다. */
+function collectReviewRisks_(ss) {
+  var ws = ss.getSheetByName(CFG.REVIEW_SHEET);
+  if (!ws) return [];
+  var last = lastDataRow_(ws, CFG.R_DATE);
+  if (last &lt; CFG.REVIEW_FIRST_ROW) return [];
+
+  var vals = ws.getRange(CFG.REVIEW_FIRST_ROW, 1,
+                         last - CFG.REVIEW_FIRST_ROW + 1, CFG.R_RISK).getValues();
+  var out = [];
+  for (var i = 0; i &lt; vals.length; i++) {
+    var v = vals[i];
+    if (!v[0] &amp;&amp; !v[CFG.R_STAR - 1]) continue;
+    var star = num_(v[CFG.R_STAR - 1]);
+    var level = String(v[CFG.R_RISK - 1] || '');
+    if (star &lt;= 3 || level.indexOf('즉시') === 0) {
+      out.push({
+        date: fmtDate_(v[0]),
+        platform: String(v[CFG.R_PLATFORM - 1] || ''),
+        star: star,
+        text: short_(String(v[CFG.R_TEXT - 1] || ''), 42),
+        state: String(v[CFG.R_STATE - 1] || ''),
+        blind: String(v[CFG.R_BLIND - 1] || '')
+      });
+    }
+  }
+  return out;
+}
+
+function buildBriefingText_(d) {
+  var L = [];
+  L.push('📊 실전 매출 관제탑 · ' + d.dateText + ' 아침 브리핑');
+  if (d.store) L.push('매장: ' + d.store);
+  L.push('');
+  L.push('■ 전일 실적');
+  L.push('· 매출 ' + fmtWon_(d.revenue) + (d.monthRoas ? '  (' + d.monthLabel + ' 평균 ROAS ' + d.monthRoasText + ')' : ''));
+  L.push('· 광고비 ' + fmtWon_(d.adTotal) +
+         ' (네이버 ' + fmtWon_(d.adNaver) + ' / 인스타 ' + fmtWon_(d.adInsta) + ' / 당근 ' + fmtWon_(d.adDanggeun) + ')');
+  L.push('· ROAS ' + d.roasText + ' → ' + (d.roasOk ? '기준(' + d.threshold + '%) 달성 ✅' : '기준(' + d.threshold + '%) 미달 ⚠️'));
+  L.push('· 쿠폰 발급 ' + d.couponIssued + '명 · 사용 ' + d.couponUsed + '명 (사용률 ' +
+         Math.round(d.couponRate * 100) + '%)');
+  L.push('');
+  L.push('■ ' + d.monthLabel + ' 누적');
+  L.push('· 매출 ' + fmtWon_(d.monthRevenue) + ' · 광고비 ' + fmtWon_(d.monthAd) + ' · ROAS ' + d.monthRoasText);
+  L.push('· 최근 7일 매출 ' + fmtWon_(d.last7Revenue) + ' (전주 대비 ' +
+         (d.wow &gt;= 0 ? '+' : '') + Math.round(d.wow * 1000) / 10 + '%)');
+  L.push('· 기준 미달 ' + d.monthBelow + '일');
+  L.push('');
+  if (d.riskCount &gt; 0) {
+    L.push('■ 대응 필요 리뷰 ' + d.riskCount + '건 (AI 답글 초안은 탭3 E열에 있습니다)');
+    for (var i = 0; i &lt; d.risks.length; i++) {
+      var r = d.risks[i];
+      L.push('· [' + r.platform + ' ' + r.star + '점] ' + r.text + '  (' + r.state + ')');
+    }
+    L.push('');
+  } else {
+    L.push('■ 대응 필요 리뷰 없음 — 오늘 리뷰 요청 문자 발송만 챙기세요.');
+    L.push('');
+  }
+  L.push('오늘 할 일: ' + (d.monthBelow &gt; 0 ? '광고 소재·입찰가 1건 점검, ' : '') +
+         '리뷰 답글 ' + d.riskCount + '건, 릴스 1편');
+  return L.join('\n');
+}
+
+function buildBriefingHtml_(d) {
+  var color = d.roasOk ? '#14603F' : '#9C1C1C';
+  var bg = d.roasOk ? '#E5F3E8' : '#FFCDD2';
+  var rows = d.risks.map(function (r) {
+    return '&lt;tr&gt;&lt;td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;font-size:12px"&gt;' +
+           esc_(r.platform) + '&lt;/td&gt;' +
+           '&lt;td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;font-size:12px;color:#C2410C;font-weight:700"&gt;' +
+           r.star + '점&lt;/td&gt;' +
+           '&lt;td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;font-size:12px"&gt;' + esc_(r.text) + '&lt;/td&gt;' +
+           '&lt;td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;font-size:12px;color:#5A6B7F"&gt;' + esc_(r.state) + '&lt;/td&gt;&lt;/tr&gt;';
+  }).join('');
+
+  return '' +
+  '&lt;div style="max-width:560px;margin:0 auto;font-family:-apple-system,Malgun Gothic,sans-serif;color:#243449"&gt;' +
+    '&lt;div style="background:#0B1F3A;color:#fff;padding:16px 18px;border-radius:12px 12px 0 0"&gt;' +
+      '&lt;div style="font-size:12px;opacity:.75"&gt;' + esc_(d.store) + '&lt;/div&gt;' +
+      '&lt;div style="font-size:17px;font-weight:700;margin-top:2px"&gt;📊 ' + d.dateText + ' 아침 브리핑&lt;/div&gt;' +
+    '&lt;/div&gt;' +
+    '&lt;div style="border:1px solid #E3E9F1;border-top:0;border-radius:0 0 12px 12px;padding:16px 18px"&gt;' +
+      '&lt;table style="width:100%;border-collapse:collapse;margin-bottom:12px"&gt;' +
+        '&lt;tr&gt;' +
+          '&lt;td style="width:50%;padding:10px;background:#F4F6F9;border-radius:8px"&gt;' +
+            '&lt;div style="font-size:11px;color:#5A6B7F"&gt;전일 매출&lt;/div&gt;' +
+            '&lt;div style="font-size:19px;font-weight:700"&gt;' + fmtWon_(d.revenue) + '&lt;/div&gt;&lt;/td&gt;' +
+          '&lt;td style="width:8px"&gt;&lt;/td&gt;' +
+          '&lt;td style="width:50%;padding:10px;background:' + bg + ';border-radius:8px"&gt;' +
+            '&lt;div style="font-size:11px;color:#5A6B7F"&gt;ROAS (기준 ' + d.threshold + '%)&lt;/div&gt;' +
+            '&lt;div style="font-size:19px;font-weight:700;color:' + color + '"&gt;' + d.roasText + '&lt;/div&gt;&lt;/td&gt;' +
+        '&lt;/tr&gt;' +
+        '&lt;tr&gt;' +
+          '&lt;td style="padding:10px;background:#F4F6F9;border-radius:8px"&gt;' +
+            '&lt;div style="font-size:11px;color:#5A6B7F"&gt;' + d.monthLabel + ' 누적 매출&lt;/div&gt;' +
+            '&lt;div style="font-size:16px;font-weight:700"&gt;' + fmtWon_(d.monthRevenue) + '&lt;/div&gt;&lt;/td&gt;' +
+          '&lt;td style="width:8px"&gt;&lt;/td&gt;' +
+          '&lt;td style="padding:10px;background:#F4F6F9;border-radius:8px"&gt;' +
+            '&lt;div style="font-size:11px;color:#5A6B7F"&gt;최근 7일 (전주 대비)&lt;/div&gt;' +
+            '&lt;div style="font-size:16px;font-weight:700"&gt;' + fmtWon_(d.last7Revenue) + ' &lt;span style="font-size:12px;color:' +
+            (d.wow &gt;= 0 ? '#14603F' : '#9C1C1C') + '"&gt;' + (d.wow &gt;= 0 ? '▲ +' : '▼ ') +
+            Math.round(d.wow * 1000) / 10 + '%&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;' +
+        '&lt;/tr&gt;' +
+      '&lt;/table&gt;' +
+      '&lt;div style="font-size:13px;line-height:1.9"&gt;' +
+        '광고비 &lt;b&gt;' + fmtWon_(d.adTotal) + '&lt;/b&gt; ' +
+        '&lt;span style="color:#5A6B7F"&gt;(네이버 ' + fmtWon_(d.adNaver) + ' · 인스타 ' + fmtWon_(d.adInsta) + ' · 당근 ' + fmtWon_(d.adDanggeun) + ')&lt;/span&gt;&lt;br&gt;' +
+        '쿠폰 발급 &lt;b&gt;' + d.couponIssued + '명&lt;/b&gt; · 사용 &lt;b&gt;' + d.couponUsed + '명&lt;/b&gt; (사용률 ' + Math.round(d.couponRate * 100) + '%)&lt;br&gt;' +
+        d.monthLabel + ' 평균 ROAS &lt;b&gt;' + d.monthRoasText + '&lt;/b&gt; · 기준 미달 &lt;b&gt;' + d.monthBelow + '일&lt;/b&gt;' +
+      '&lt;/div&gt;' +
+      (d.riskCount &gt; 0 ?
+        '&lt;div style="margin-top:14px;font-size:13px;font-weight:700"&gt;대응 필요 리뷰 ' + d.riskCount + '건 ' +
+        '&lt;span style="font-weight:400;color:#5A6B7F;font-size:11px"&gt;— 탭3에 AI 답글 초안이 준비되어 있습니다&lt;/span&gt;&lt;/div&gt;' +
+        '&lt;table style="width:100%;border-collapse:collapse;margin-top:6px"&gt;' + rows + '&lt;/table&gt;'
+        : '&lt;div style="margin-top:14px;font-size:13px;color:#14603F"&gt;대응 필요 리뷰 없음 ✅&lt;/div&gt;') +
+      '&lt;div style="margin-top:16px;padding:10px 12px;background:#F4F6F9;border-radius:8px;font-size:12px;line-height:1.7"&gt;' +
+        '&lt;b&gt;오늘 할 일&lt;/b&gt; — ' + (d.monthBelow &gt; 0 ? '광고 소재·입찰가 1건 점검 · ' : '') +
+        '리뷰 답글 ' + d.riskCount + '건 · 릴스 1편' +
+      '&lt;/div&gt;' +
+    '&lt;/div&gt;' +
+    '&lt;div style="text-align:center;font-size:11px;color:#9AA7B6;margin-top:10px"&gt;AutoTools Lab · 실전 매출 관제탑 v2.0&lt;/div&gt;' +
+  '&lt;/div&gt;';
+}
+
+// ── ④ 셀 수정 처리 (ROAS 경고 + Gemini 답글) ────────────────────────────────
+/**
+ * 설치형 onEdit 트리거 (setupTriggers 가 설치).
+ *  · 탭1: 매출·광고비가 바뀌면 ROAS 재판정 → 기준 미만이면 E셀 붉게 + 1회 알림
+ *  · 탭3: 별점·리뷰 내용이 바뀌면 Gemini 로 'AI 추천 사장님 답글' 자동 작성
+ */
+function onEditDispatch(e) {
+  if (!e || !e.range) return;
+  try {
+    var sh = e.range.getSheet();
+    var row = e.range.getRow();
+    var col = e.range.getColumn();
+    if (sh.getName() === CFG.DASH_SHEET) {
+      handleDashEdit_(sh, row, col);
+    } else if (sh.getName() === CFG.REVIEW_SHEET) {
+      handleReviewEdit_(sh, row, col);
+    }
+  } catch (err) {
+    console.error('onEditDispatch: ' + err);
+  }
+}
+
+function handleDashEdit_(sh, row, col) {
+  if (row &lt; CFG.FIRST_ROW || row &gt; CFG.LAST_ROW) return;
+  var inputCols = [CFG.DATE_COL, CFG.REVENUE_COL, CFG.PHONE_COL, CFG.MAP_COL]
+    .concat(CFG.AD_COLS);
+  if (inputCols.indexOf(col) &lt; 0) return;
+
+  // ① 날짜 없이 숫자만 넣으면 오늘 날짜를 자동으로 채웁니다. (사장님은 숫자만 입력)
+  var dateCell = sh.getRange(row, CFG.DATE_COL);
+  if (col !== CFG.DATE_COL &amp;&amp; !isDateVal_(dateCell.getValue())) {
+    dateCell.setValue(new Date());
+    dateCell.setNumberFormat('yyyy-mm-dd');
+  }
+  ensureRowFormulas_(sh, row);
+  checkRowRoas_(sh, row, true);
+}
+
+/** 그 행의 ROAS를 다시 계산해 기준 미만이면 붉게 칠하고 1회 알림합니다. */
+function checkRowRoas_(sh, row, notify) {
+  var values = sh.getRange(row, 1, 1, CFG.READ_COLS).getValues()[0];
+  if (!isDateVal_(values[CFG.DATE_COL - 1])) return;
+  var d = rowToDay_(values);
+  if (d.adTotal &lt;= 0) return;
+
+  var threshold = num_(sh.getRange(CFG.THRESHOLD_CELL).getValue()) || 300;
+  var cell = sh.getRange(row, CFG.ROAS_COL);
+  if (d.revenue / d.adTotal * 100 &lt; threshold) {
+    cell.setBackground(CFG.ALERT_BG);
+    if (!notify) return;
+    var key = 'roas_alert_' + fmtDate_(values[0]) + '_' + row;
+    var props = PropertiesService.getScriptProperties();
+    if (props.getProperty(key)) return;           // 그 날 그 행은 이미 알림 보냄
+    props.setProperty(key, String(new Date()));
+    var msg = '🚨 ROAS 경고 · ' + fmtDate_(values[0]) + '\n' +
+              '· 매출 ' + fmtWon_(d.revenue) + ' / 광고비 ' + fmtWon_(d.adTotal) + '\n' +
+              '· ROAS ' + Math.round(d.revenue / d.adTotal * 100) + '% (기준 ' + threshold + '%)\n' +
+              '→ 오늘 광고 소재·입찰가를 바로 점검하세요.';
+    notifyAll_(msg, '🚨 ROAS 경고');
+  } else {
+    cell.setBackground(CFG.RESET_BG);
+  }
+}
+
+/** v1.0 함수명 호환 (기존 설치형 트리거가 남아 있어도 동작) */
+function checkRoasAlertOnEdit(e) {
+  if (!e || !e.range) return;
+  var sh = e.range.getSheet();
+  if (sh.getName() !== CFG.DASH_SHEET) return;
+  var row = e.range.getRow();
+  if (row &lt; CFG.FIRST_ROW) return;
+  checkRowRoas_(sh, row, true);
+}
+
+/** 하루 1회 전체 점검 (기본 22:00). 기준 미달 행을 모두 표시하고 한 번에 알림합니다. */
+function dailyRoasCheck() {
+  var dash = getSs_().getSheetByName(CFG.DASH_SHEET);
+  var threshold = num_(dash.getRange(CFG.THRESHOLD_CELL).getValue()) || 300;
+  var last = lastDataRow_(dash, CFG.DATE_COL);
+  var bad = [];
+
+  if (last &gt;= CFG.FIRST_ROW) {
+    var n = last - CFG.FIRST_ROW + 1;
+    var vals = dash.getRange(CFG.FIRST_ROW, 1, n, CFG.READ_COLS).getValues();
+    var bgs = dash.getRange(CFG.FIRST_ROW, CFG.ROAS_COL, n, 1).getBackgrounds();
+    var changed = false;
+    for (var i = 0; i &lt; vals.length; i++) {
+      var d = rowToDay_(vals[i]);
+      var want = CFG.RESET_BG;
+      if (d.date &amp;&amp; d.adTotal &gt; 0 &amp;&amp; d.revenue / d.adTotal * 100 &lt; threshold) {
+        want = CFG.ALERT_BG;
+        bad.push({ date: fmtDate_(d.date), roas: d.revenue / d.adTotal * 100,
+                   rev: d.revenue, ad: d.adTotal });
+      }
+      if (String(bgs[i][0]).toUpperCase() !== String(want).toUpperCase()) changed = true;
+      bgs[i][0] = want;
+    }
+    if (changed) dash.getRange(CFG.FIRST_ROW, CFG.ROAS_COL, n, 1).setBackgrounds(bgs);
+  }
+
+  if (bad.length) {
+    var msg = '🚨 ROAS 기준(' + threshold + '%) 미달 ' + bad.length + '일\n' +
+      bad.map(function (b) {
+        return '· ' + b.date + ' → ' + Math.round(b.roas) + '% (매출 ' + fmtWon_(b.rev) +
+               ' / 광고 ' + fmtWon_(b.ad) + ')';
+      }).join('\n') + '\n→ 광고 소재를 바꾸거나 예산을 줄이세요.';
+    notifyAll_(msg, '🚨 ROAS 일일 점검');
+  }
+  console.log('기준 미달 ' + bad.length + '건');
+  return bad.length;
+}
+
+// ── ⑤ 쿠폰 웹앱 (issue / use) ──────────────────────────────────────────────
+/**
+ * 쿠폰 페이지가 호출하는 엔드포인트.
+ * body(JSON 또는 form): { token, action:'issue'|'use'|'stats', code, store, staff, ts }
+ *   issue → 탭1 M열(쿠폰 발급) +1,  use → 탭1 G열(쿠폰 사용) +1
+ *   같은 코드는 각각 1회만 집계하고 '쿠폰 로그' 탭에 기록합니다.
+ *
+ * ※ 브라우저 CORS: Apps Script 는 응답 헤더를 직접 못 붙입니다.
+ *   쿠폰 페이지는 Content-Type: text/plain 으로 POST 해 preflight 를 피하고,
+ *   실패 시 no-cors 로 한 번 더 쏩니다. (배포는 '액세스 권한: 모든 사용자')
+ */
+function doPost(e) {
+  try {
+    var p = parsePayload_(e);
+    if (!p.token || p.token !== CFG.SECRET) {
+      return jsonOut_({ ok: false, error: 'invalid_token', message: '보안키가 올바르지 않습니다.' });
+    }
+    var action = String(p.action || 'use').toLowerCase();
+    if (action === 'stats') return jsonOut_(stats_());
+    if (action === 'issue') return jsonOut_(recordCoupon_(p, 'issue'));
+    if (action === 'use' || action === 'redeem') return jsonOut_(recordCoupon_(p, 'use'));
+    return jsonOut_({ ok: false, error: 'unknown_action', message: '알 수 없는 요청입니다.' });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err), message: '서버 오류가 발생했습니다.' });
+  }
+}
+
+function doGet(arg) {
+  var p = (arg &amp;&amp; arg.parameter) || {};
+  if (p.action === 'stats' &amp;&amp; p.token === CFG.SECRET) return jsonOut_(stats_());
+  if (p.action === 'health') {
+    return jsonOut_({ ok: true, service: 'sales-tower', version: '2.0',
+                      time: fmtDateTime_(new Date()), sheet: getSs_().getName() });
+  }
+  return jsonOut_({
+    ok: true,
+    service: 'sales-tower',
+    version: '2.0',
+    message: '실전 매출 관제탑 쿠폰 엔드포인트입니다. POST 로 발급(issue)·사용(use)을 기록합니다.',
+    usage: { method: 'POST',
+             body: { token: '***', action: 'issue', code: 'ST-XXXX-XXXX', store: '매장명' } }
+  });
+}
+
+/**
+ * 발급(issue) / 사용(use) 기록.
+ *  · 같은 코드 + 같은 action 은 1회만 집계 (손님 새로고침·직원 2번 터치 방지)
+ *  · 오늘 날짜 행이 없으면 365일 표의 다음 빈 줄에 오늘 날짜를 만들어 기록합니다.
+ */
+function recordCoupon_(p, action) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return { ok: false, error: 'busy', message: '잠시 후 다시 시도해 주세요.' };
+  }
+  try {
+    var ss = getSs_();
+    var dash = ss.getSheetByName(CFG.DASH_SHEET);
+    if (!dash) throw new Error('시트를 찾을 수 없습니다: ' + CFG.DASH_SHEET);
+
+    var code = String(p.code || '').trim().toUpperCase();
+    if (!code) return { ok: false, error: 'code_required', message: '쿠폰 코드가 없습니다.' };
+
+    var log = ensureLogSheet_(ss);
+    var hit = findLogRow_(log, code, action);
+    if (hit) {
+      // 중복 요청 — 시트는 건드리지 않고 현재 숫자만 돌려줍니다.
+      var t0 = findTodayRow_(dash) || Math.max(lastDataRow_(dash, CFG.DATE_COL), CFG.FIRST_ROW);
+      var c0 = readCouponCounts_(dash, t0);
+      return { ok: true, already: true, action: action, code: code,
+               date: fmtDate_(dash.getRange(t0, CFG.DATE_COL).getValue()),
+               row: t0, issued: c0.issued, used: c0.used,
+               count: action === 'issue' ? c0.issued : c0.used,
+               message: action === 'issue' ? '이미 발급된 쿠폰입니다.'
+                                           : '이미 사용 처리된 쿠폰입니다.' };
+    }
+
+    var target = ensureTodayRow_(dash);
+    var row = target.row;
+    var col = action === 'issue' ? CFG.COUPON_ISSUED_COL : CFG.COUPON_USED_COL;
+    var label = action === 'issue' ? '쿠폰 발급' : '쿠폰 사용';
+    var counts = readCouponCounts_(dash, row);
+
+    var cell = dash.getRange(row, col);
+    var cur = num_(cell.getValue());
+    cell.setValue(cur + 1);
+    var rowDate = fmtDate_(dash.getRange(row, CFG.DATE_COL).getValue());
+    counts = readCouponCounts_(dash, row);
+
+    log.appendRow([new Date(), code, String(p.store || ''), row,
+                   action === 'issue' ? counts.issued : counts.used,
+                   String(p.staff || ''), action === 'issue' ? '발급' : '사용',
+                   target.created ? '오늘 날짜 행 자동 생성' : '']);
+
+    return {
+      ok: true,
+      already: false,
+      action: action,
+      code: code,
+      date: rowDate,
+      row: row,
+      created: target.created,
+      issued: counts.issued,
+      used: counts.used,
+      count: action === 'issue' ? counts.issued : counts.used,
+      message: label + ' +1 반영 완료 (' + rowDate + ' 발급 ' + counts.issued +
+               '명 / 사용 ' + counts.used + '명)'
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function readCouponCounts_(dash, row) {
+  return {
+    issued: num_(dash.getRange(row, CFG.COUPON_ISSUED_COL).getValue()),
+    used: num_(dash.getRange(row, CFG.COUPON_USED_COL).getValue())
+  };
+}
+
+/** 로그에서 같은 코드 + 같은 구분(발급/사용)이 이미 있는지 찾습니다. */
+function findLogRow_(log, code, action) {
+  var last = log.getLastRow();
+  if (last &lt; 2) return null;
+  var want = action === 'issue' ? '발급' : '사용';
+  var vals = log.getRange(2, 2, last - 1, 6).getValues();  // B쿠폰코드 ~ G구분
+  for (var i = 0; i &lt; vals.length; i++) {
+    if (String(vals[i][0]).trim().toUpperCase() === code &amp;&amp;
+        String(vals[i][5]).trim() === want) {
+      return i + 2;
+    }
+  }
+  return null;
+}
+
+/** 오늘 날짜 행. 없으면 365일 표의 다음 빈 줄에 오늘 날짜를 만들어 씁니다. */
+function findTodayRow_(dash) {
+  var today = fmtDate_(new Date());
+  var last = lastDataRow_(dash, CFG.DATE_COL);
+  if (last &lt; CFG.FIRST_ROW) return 0;
+  var vals = dash.getRange(CFG.FIRST_ROW, CFG.DATE_COL, last - CFG.FIRST_ROW + 1, 1).getValues();
+  for (var i = 0; i &lt; vals.length; i++) {
+    if (isDateVal_(vals[i][0]) &amp;&amp; fmtDate_(vals[i][0]) === today) return CFG.FIRST_ROW + i;
+  }
+  return 0;
+}
+
+function ensureTodayRow_(dash) {
+  var found = findTodayRow_(dash);
+  if (found) return { row: found, exact: true, created: false };
+
+  var last = lastDataRow_(dash, CFG.DATE_COL);
+  var next = firstEmptyDashRow_(dash, last);
+  if (!next) {
+    return { row: Math.max(last, CFG.FIRST_ROW), exact: false, created: false };
+  }
+  var cell = dash.getRange(next, CFG.DATE_COL);
+  cell.setValue(new Date());
+  cell.setNumberFormat('yyyy-mm-dd');
+  ensureRowFormulas_(dash, next);
+  return { row: next, exact: true, created: true };
+}
+
+/** 365일 표에서 A열이 비어 있는 첫 줄 (마지막 날짜행 다음 줄부터) */
+function firstEmptyDashRow_(dash, lastDateRow) {
+  var from = Math.max((lastDateRow || 0) + 1, CFG.FIRST_ROW);
+  if (from &gt; CFG.LAST_ROW) return 0;
+  var n = CFG.LAST_ROW - from + 1;
+  var vals = dash.getRange(from, CFG.DATE_COL, n, 1).getValues();
+  for (var i = 0; i &lt; vals.length; i++) {
+    var v = vals[i][0];
+    if (v === '' || v === null || v === undefined) return from + i;
+  }
+  return 0;
+}
+
+/** 메뉴 ⑤ — 오늘 날짜 줄을 직접 추가합니다. */
+function addTodayRow() {
+  var dash = getSs_().getSheetByName(CFG.DASH_SHEET);
+  var r = ensureTodayRow_(dash);
+  var msg = '오늘 날짜 줄: ' + r.row + '행' + (r.created ? ' (새로 만들었습니다)' : ' (이미 있었습니다)') +
+            '\n· 매장 매출 · 네이버 · 인스타 · 당근 4칸만 채우세요.';
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { console.log(msg); }
+  return r.row;
+}
+
+/** 그 행에 자동계산 수식이 비어 있으면 채워 넣습니다(구글시트로 옮기며 수식이 지워진 경우 대비). */
+function ensureRowFormulas_(dash, row) {
+  var map = {};
+  map[CFG.DAY_COL] = '=IF($A{r}="","",TEXT($A{r},"ddd"))';
+  map[CFG.AD_TOTAL_COL] = '=IF(COUNT($H{r}:$J{r})=0,"",SUM($H{r}:$J{r}))';
+  map[CFG.ROAS_COL] = '=IF(OR($C{r}="",$D{r}=""),"",IFERROR($C{r}/$D{r}*100,""))';
+  map[CFG.COUPON_RATE_COL] = '=IF($M{r}="","",IFERROR($G{r}/$M{r},""))';
+  if (row &gt;= CFG.FIRST_ROW + 7) {
+    map[CFG.WOW_COL] = '=IF(OR($C{r}="",$C{q}=""),"",IFERROR($C{r}/$C{q}-1,""))';
+  }
+  for (var colKey in map) {
+    var col = Number(colKey);
+    var cell = dash.getRange(row, col);
+    var v = cell.getValue();
+    if (v === '' || v === null) {
+      cell.setValue(map[colKey].replace(/\{r\}/g, row).replace(/\{q\}/g, row - 7));
+    }
+  }
+}
+
+/** 오늘 현황 JSON (쿠폰 페이지 '시트 연결' 표시용) */
+function stats_() {
+  var ss = getSs_();
+  var dash = ss.getSheetByName(CFG.DASH_SHEET);
+  var last = lastDataRow_(dash, CFG.DATE_COL);
+  var row = Math.max(last, CFG.FIRST_ROW);
+  var v = dash.getRange(row, 1, 1, CFG.READ_COLS).getValues()[0];
+  var d = rowToDay_(v);
+  var c = readCouponCounts_(dash, row);
+  return {
+    ok: true,
+    store: String(dash.getRange('B2').getValue() || ''),
+    date: fmtDate_(v[0]),
+    revenue: d.revenue,
+    adTotal: d.adTotal,
+    roas: Math.round(d.roas),
+    couponIssued: c.issued,
+    couponUsed: c.used,
+    couponRate: c.issued &gt; 0 ? c.used / c.issued : 0,
+    time: fmtDateTime_(new Date())
+  };
+}
+
+/** 쿠폰 로그 시트가 없으면 만들고, 헤더가 비면 채웁니다. */
+function ensureLogSheet_(ss) {
+  var log = ss.getSheetByName(CFG.LOG_SHEET);
+  if (!log) {
+    log = ss.insertSheet(CFG.LOG_SHEET);
+    log.appendRow(['시각', '쿠폰코드', '매장', '시트행', '누적', '직원', '구분', '비고']);
+    log.getRange('A1:H1').setFontWeight('bold').setBackground('#DDE5EF');
+    log.setColumnWidth(1, 150);
+    log.setColumnWidth(2, 130);
+    return log;
+  }
+  // v1.0 로그(7열)로 만들어져 있으면 8번째 헤더만 추가
+  var h = log.getRange(1, 1, 1, 8).getValues()[0];
+  if (!String(h[6] || '').trim()) log.getRange(1, 7).setValue('구분');
+  if (!String(h[7] || '').trim()) log.getRange(1, 8).setValue('비고');
+  return log;
+}
+
+// ── ⑥ Gemini AI 답글 (탭3) ────────────────────────────────────────────────
+/**
+ * 탭3 한 행의 'AI 추천 사장님 답글'을 Gemini 로 생성합니다.
+ *  · onEdit 트리거(별점·리뷰 내용 수정)에서 자동 호출
+ *  · 메뉴 ⑥ 에서 미작성 건 일괄 생성
+ *  · E열을 지우면 다음에 다시 만들 수 있습니다(이미 초안이 있으면 덮어쓰지 않음)
+ */
+function generateReviewReply_(row) {
+  var ws = getSs_().getSheetByName(CFG.REVIEW_SHEET);
+  if (!ws) throw new Error('시트를 찾을 수 없습니다: ' + CFG.REVIEW_SHEET);
+  if (row &lt; CFG.REVIEW_FIRST_ROW || row &gt; CFG.REVIEW_LAST_ROW) return { skipped: 'out_of_range' };
+
+  var v = ws.getRange(row, 1, 1, CFG.R_RISK).getValues()[0];
+  var text = String(v[CFG.R_TEXT - 1] || '').trim();
+  if (!text) return { skipped: 'no_text' };
+
+  var existing = String(v[CFG.R_AI - 1] || '').trim();
+  if (existing) return { skipped: 'already', row: row };
+
+  var star = num_(v[CFG.R_STAR - 1]);
+  var platform = String(v[CFG.R_PLATFORM - 1] || '');
+  var draft = callGemini_(buildReviewPrompt_(star, platform, text));
+  var cell = ws.getRange(row, CFG.R_AI);
+  cell.setValue(draft);
+  if (typeof cell.setWrap === 'function') {
+    cell.setWrap(true);
+    cell.setVerticalAlignment('top');
+  }
+  console.log('AI 답글 생성 · ' + row + '행 (' + star + '점, ' + draft.length + '자)');
+  return { ok: true, row: row, star: star, length: draft.length, draft: draft };
+}
+
+/** 메뉴 ⑥ — 아직 답글이 없는 리뷰를 최대 N건까지 생성합니다. */
+function generateAiRepliesBatch(limit) {
+  var ws = getSs_().getSheetByName(CFG.REVIEW_SHEET);
+  var last = lastDataRow_(ws, CFG.R_DATE);
+  var max = Math.max(1, Number(limit) || CFG.GEMINI_BATCH_LIMIT);
+  var made = 0, failed = [];
+
+  if (last &gt;= CFG.REVIEW_FIRST_ROW) {
+    var vals = ws.getRange(CFG.REVIEW_FIRST_ROW, 1,
+                           last - CFG.REVIEW_FIRST_ROW + 1, CFG.R_RISK).getValues();
+    for (var i = 0; i &lt; vals.length &amp;&amp; made &lt; max; i++) {
+      if (!String(vals[i][CFG.R_TEXT - 1] || '').trim()) continue;
+      if (String(vals[i][CFG.R_AI - 1] || '').trim()) continue;
+      try {
+        generateReviewReply_(CFG.REVIEW_FIRST_ROW + i);
+        made++;
+      } catch (err) {
+        failed.push((CFG.REVIEW_FIRST_ROW + i) + '행: ' + String(err).slice(0, 120));
+        break;      // 키·쿼터 문제면 반복해도 같은 결과 → 중단
+      }
+    }
+  }
+
+  var msg = 'AI 답글 ' + made + '건 생성' +
+            (failed.length ? '\n· 실패: ' + failed.join(' / ') : '') +
+            (made &gt;= max ? '\n· 남은 건은 메뉴 ⑥ 을 한 번 더 실행하세요.' : '') +
+            '\n· 설정: CFG.GEMINI_API_KEY (또는 스크립트 속성 GEMINI_API_KEY)';
+  console.log(msg);
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
+  return { made: made, failed: failed };
+}
+
+function handleReviewEdit_(sh, row, col) {
+  if (row &lt; CFG.REVIEW_FIRST_ROW || row &gt; CFG.REVIEW_LAST_ROW) return;
+  if (col !== CFG.R_TEXT &amp;&amp; col !== CFG.R_STAR) return;
+  var text = String(sh.getRange(row, CFG.R_TEXT).getValue() || '').trim();
+  if (!text) return;
+  var ai = String(sh.getRange(row, CFG.R_AI).getValue() || '').trim();
+  if (ai) return;                      // 이미 초안이 있으면 건드리지 않음
+  try {
+    generateReviewReply_(row);
+  } catch (err) {
+    console.error('AI 답글 자동 생성 실패(' + row + '행): ' + err);
+  }
+}
+
+/** 매장명·별점·리뷰로 Gemini 프롬프트를 만듭니다. */
+function buildReviewPrompt_(star, platform, text) {
+  var store = '';
+  try { store = String(getSs_().getSheetByName(CFG.DASH_SHEET).getRange('B2').getValue() || ''); } catch (e) {}
+  var L = [];
+  L.push('아래는 우리 매장에 올라온 손님 리뷰다. 여기에 달 사장님 답글을 쓴다.');
+  L.push('');
+  if (store) L.push('매장: ' + store);
+  L.push('플랫폼: ' + (platform || '기타') + ' / 별점: ' + (star || '-') + '점');
+  L.push('리뷰 내용: """' + text + '"""');
+  L.push('');
+  L.push('작성 규칙');
+  L.push('1) 한국어 존댓말, 3~5문장, 이모지는 최대 1개. 마케팅 문구처럼 과장하지 않는다.');
+  L.push('2) 4~5점: 진심 어린 감사 → 리뷰에서 언급한 구체적인 내용 1가지를 되돌려주기 → 짧은 재방문 안내.');
+  L.push('3) 3점: 먼저 공감("불편하셨겠습니다") → 우리 쪽 원인 인정 → 구체적인 개선 약속 → 재방문 제안.');
+  L.push('4) 1~2점·악성: 감정적 반박 금지. 사실관계 확인을 정중히 요청하고 연락 채널(매장 전화·카카오채널)을 안내한 뒤 정중히 마무리.');
+  L.push('5) 손님 개인정보 추측·노출, 확인되지 않은 단정, 배상·환불 금액 약속, "법적 대응" 언급은 금지.');
+  L.push('6) 인사말·설명·머리말 없이 답글 본문만 출력한다. 따옴표로 감싸지 않는다.');
+  return L.join('\n');
+}
+
+/**
+ * Gemini REST 호출 (generativelanguage.googleapis.com).
+ * 모델이 404/지원중단이면 CFG.GEMINI_MODEL_FALLBACKS 순서로 다시 시도하고,
+ * 성공한 모델명을 스크립트 속성에 저장해 다음부터 바로 씁니다.
+ */
+function callGemini_(prompt) {
+  var key = geminiKey_();
+  if (!key) {
+    throw new Error('GEMINI_API_KEY 가 없습니다. CFG.GEMINI_API_KEY 또는 스크립트 속성 GEMINI_API_KEY 를 채우세요.');
+  }
+  var props = PropertiesService.getScriptProperties();
+  var models = [];
+  var cached = props.getProperty('GEMINI_MODEL_OK');
+  if (cached) models.push(cached);
+  models.push(CFG.GEMINI_MODEL);
+  models = models.concat(CFG.GEMINI_MODEL_FALLBACKS || []);
+  models = models.filter(function (m, i) { return m &amp;&amp; models.indexOf(m) === i; });
+
+  var payload = {
+    systemInstruction: { parts: [{ text: CFG.GEMINI_SYSTEM }] },
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: CFG.GEMINI_TEMPERATURE,
+      maxOutputTokens: CFG.GEMINI_MAX_OUTPUT_TOKENS
+    }
+  };
+
+  var lastErr = '';
+  for (var i = 0; i &lt; models.length; i++) {
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+              encodeURIComponent(models[i]) + ':generateContent?key=' + encodeURIComponent(key);
+    var res = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+    var code = typeof res.getResponseCode === 'function' ? res.getResponseCode() : 200;
+    var body = res.getContentText();
+    if (code === 200) {
+      props.setProperty('GEMINI_MODEL_OK', models[i]);
+      return parseGeminiText_(body);
+    }
+    lastErr = 'HTTP ' + code + ' · ' + short_(body, 200);
+    // 모델 이름 문제(404 / NOT_FOUND)면 다음 후보로, 그 외(키·쿼터·요청 오류)는 즉시 중단
+    if (code === 404 || /NOT_FOUND|not found|is not supported|deprecated/i.test(body)) continue;
+    break;
+  }
+  throw new Error('Gemini 호출 실패: ' + lastErr);
+}
+
+function parseGeminiText_(body) {
+  var j;
+  try { j = JSON.parse(body); } catch (e) { throw new Error('Gemini 응답 해석 실패: ' + short_(body, 160)); }
+  if (j.promptFeedback &amp;&amp; j.promptFeedback.blockReason) {
+    throw new Error('Gemini가 요청을 차단했습니다: ' + j.promptFeedback.blockReason);
+  }
+  var cand = (j.candidates || [])[0] || {};
+  var parts = (cand.content &amp;&amp; cand.content.parts) || [];
+  var txt = '';
+  for (var i = 0; i &lt; parts.length; i++) txt += (parts[i].text || '');
+  txt = String(txt || '').trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').trim();
+  if (!txt) throw new Error('Gemini 응답이 비어 있습니다: ' + short_(body, 160));
+  return txt;
+}
+
+function geminiKey_() {
+  var k = String(CFG.GEMINI_API_KEY || '').trim();
+  if (k) return k;
+  try {
+    return String(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+/** 메뉴 ⑦ — Gemini 키·모델이 실제로 동작하는지 1회 확인합니다. */
+function testGemini() {
+  var msg;
+  try {
+    var out = callGemini_('다음 문장을 정중한 사장님 답글 한 문장으로 바꿔줘: "주차가 불편해요". 답글 본문만.');
+    msg = 'Gemini 연결 OK ✅\n· 모델: ' +
+          (PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL_OK') || CFG.GEMINI_MODEL) +
+          '\n· 샘플: ' + short_(out, 120);
+  } catch (err) {
+    msg = 'Gemini 연결 실패 ❌\n· ' + err;
+  }
+  console.log(msg);
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
+  return msg;
+}
+
+// ── ⑦ 트리거 · 유틸 ─────────────────────────────────────────────────────────
+/** 매일 08:00 브리핑 + 매일 22:00 ROAS 점검 + onEdit(ROAS·AI 답글) 트리거를 설치합니다. */
+function setupTriggers() {
+  var ss = getSs_();
+  var me = Session.getEffectiveUser().getEmail();
+  var existing = ScriptApp.getProjectTriggers();
+  var removed = 0;
+  var handles = ['sendMorningBriefing', 'dailyRoasCheck', 'checkRoasAlertOnEdit', 'onEditDispatch'];
+  for (var i = 0; i &lt; existing.length; i++) {
+    var fn = existing[i].getHandlerFunction();
+    if (handles.indexOf(fn) &gt;= 0) {
+      ScriptApp.deleteTrigger(existing[i]);
+      removed++;
+    }
+  }
+
+  ScriptApp.newTrigger('sendMorningBriefing')
+    .timeBased().atHour(8).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
+  ScriptApp.newTrigger('dailyRoasCheck')
+    .timeBased().atHour(22).nearMinute(0).everyDays(1).inTimezone(CFG.TZ).create();
+  ScriptApp.newTrigger('onEditDispatch')
+    .forSpreadsheet(ss).onEdit().create();
+
+  var msg = '트리거 설치 완료 (' + me + ')\n· 매일 08:00 sendMorningBriefing\n' +
+            '· 매일 22:00 dailyRoasCheck\n· onEdit onEditDispatch (ROAS 경고 + AI 답글)\n' +
+            '· 기존 트리거 ' + removed + '개 정리';
+  console.log(msg);
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
+  return msg;
+}
+
+/** 배포된 웹앱 URL을 띄웁니다 (쿠폰 페이지 ?gas= 에 붙여넣기). */
+function showWebAppUrl() {
+  var url = ScriptApp.getService().getUrl() || '(아직 배포 안 됨 — 배포 → 새 배포 → 웹 앱)';
+  try {
+    SpreadsheetApp.getUi().alert('쿠폰 페이지에 붙일 주소\n\n' + url +
+      '\n\n예: https://alstjry02.github.io/coupon-demo/?gas=' + encodeURIComponent(url) + '&amp;token=보안키');
+  } catch (e) { console.log(url); }
+  return url;
+}
+
+/**
+ * 스프레드시트를 찾습니다.
+ * 시트에 바인딩된 스크립트는 편집기에서는 '활성 시트'가 잡히지만,
+ * 웹앱(doPost)에서는 활성 시트가 없어 null 이 됩니다.
+ * 그래서 처음 잡았을 때 ID를 스크립트 속성에 저장해 두고 웹앱에서는 그 ID로 엽니다.
+ */
+function getSs_() {
+  if (CFG.ID_OVERRIDE) return SpreadsheetApp.openById(CFG.ID_OVERRIDE);
+  var active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) {
+    PropertiesService.getScriptProperties().setProperty('SS_ID', active.getId());
+    return active;
+  }
+  var id = PropertiesService.getScriptProperties().getProperty('SS_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  throw new Error('스프레드시트를 찾지 못했습니다. CFG.ID_OVERRIDE 에 시트 ID를 넣으세요.');
+}
+
+/** 날짜가 들어 있는 마지막 데이터 행 (안내 문구는 제외) */
+function lastDataRow_(ws, dateCol) {
+  var last = ws.getLastRow();
+  if (last &lt; 1) return 0;
+  var vals = ws.getRange(1, dateCol, last, 1).getValues();
+  for (var i = vals.length - 1; i &gt;= 0; i--) {
+    if (isDateVal_(vals[i][0])) return i + 1;
+  }
+  return 0;
+}
+
+/** 셀 값이 '날짜'인지 판별 — 안내 문구를 데이터로 세지 않기 위함 */
+function isDateVal_(v) {
+  if (v instanceof Date) return !isNaN(v.getTime());
+  if (typeof v === 'string') return /^\d{4}[-./]\d{1,2}[-./]\d{1,2}/.test(v.trim());
+  return false;
+}
+
+function toDate_(v) {
+  if (v instanceof Date) return v;
+  var d = new Date(String(v).replace(/[./]/g, '-'));
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function addDays_(d, n) {
+  var x = new Date(d.getTime());
+  x.setDate(x.getDate() + n);
+  return x;
+}
+
+function parsePayload_(e) {
+  var p = {};
+  if (e &amp;&amp; e.parameter) { for (var k in e.parameter) p[k] = e.parameter[k]; }
+  if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
+    var raw = e.postData.contents;
+    try {
+      var j = JSON.parse(raw);
+      for (var k2 in j) p[k2] = j[k2];
+    } catch (err) {
+      // form-urlencoded 로 왔을 때
+      raw.split('&amp;').forEach(function (pair) {
+        var kv = pair.split('=');
+        if (kv[0]) p[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
+      });
+    }
+  }
+  return p;
+}
+
+function notifyAll_(text, subject) {
+  try {
+    if (CFG.MAIL_TO &amp;&amp; CFG.MAIL_TO.indexOf('@') &gt; 0) {
+      MailApp.sendEmail(CFG.MAIL_TO, subject || '관제탑 알림', text);
+    }
+  } catch (e) { console.error('mail: ' + e); }
+  postSlack_(CFG.SLACK_WEBHOOK, text);
+  postDiscord_(CFG.DISCORD_WEBHOOK, text);
+  postTelegram_(CFG.TELEGRAM_TOKEN, CFG.TELEGRAM_CHAT, text);
+}
+
+function postSlack_(url, text) {
+  if (!url) return 'skip';
+  try {
+    UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json',
+      payload: JSON.stringify({ text: text }), muteHttpExceptions: true });
+    return 'ok';
+  } catch (e) { return 'fail'; }
+}
+
+function postDiscord_(url, text) {
+  if (!url) return 'skip';
+  try {
+    UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json',
+      payload: JSON.stringify({ content: text.slice(0, 1900) }), muteHttpExceptions: true });
+    return 'ok';
+  } catch (e) { return 'fail'; }
+}
+
+function postTelegram_(token, chat, text) {
+  if (!token || !chat) return 'skip';
+  try {
+    UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+      method: 'post', muteHttpExceptions: true,
+      payload: { chat_id: chat, text: text, disable_web_page_preview: 'true' }
+    });
+    return 'ok';
+  } catch (e) { return 'fail'; }
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function num_(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  if (typeof v === 'number') return v;
+  var n = Number(String(v).replace(/[^\d.-]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+
+function fmtWon_(n) {
+  n = Math.round(Number(n) || 0);
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+}
+
+function fmtDate_(d) {
+  if (!d) return '-';
+  var dt = (d instanceof Date) ? d : new Date(d);
+  if (isNaN(dt.getTime())) return String(d);
+  return Utilities.formatDate(dt, CFG.TZ, 'yyyy-MM-dd');
+}
+
+function fmtDateTime_(d) {
+  return Utilities.formatDate(d, CFG.TZ, 'yyyy-MM-dd HH:mm:ss');
+}
+
+function short_(s, n) {
+  s = String(s || '').replace(/\s+/g, ' ');
+  return s.length &gt; n ? s.slice(0, n) + '…' : s;
+}
+
+function esc_(s) {
+  return String(s || '').replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;');
+}
+
+/** 에디터에서 한 번 실행해 전체 동작을 확인하는 테스트 */
+function testAll() {
+  console.log('--- 브리핑 ---');
+  console.log(buildBriefingText_(collectBriefingData_()));
+  console.log('--- ROAS 점검 ---');
+  console.log('미달 ' + dailyRoasCheck() + '건');
+  console.log('--- 웹앱 URL ---');
+  console.log(showWebAppUrl());
+  console.log('--- Gemini ---');
+  console.log(testGemini());
+}</code></pre></div>
+<hr/>
+<h2 id="3-secret-coupon-html-전체-단일-파일-서버-없이-열림">3. <code>secret-coupon.html</code> — 전체 (단일 파일, 서버 없이 열림)</h2>
+<div class="codeblock"><div class="cb-head"><span class="lang">html</span><button class="copy" type="button">복사</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;
+&lt;meta name="theme-color" content="#0A1220"&gt;
+&lt;meta name="robots" content="noindex, nofollow"&gt;
+&lt;title&gt;첫 방문 시크릿 쿠폰 · 실전 매출 관제탑&lt;/title&gt;
+&lt;style&gt;
+  /* ─────────────────────────────────────────────
+     실전 매출 관제탑 · 시크릿 쿠폰 v2.0 (단일 파일)
+     인스타/당근 광고 → 이 페이지 → [발급 +1] → 직원 확인 [사용 +1] → 구글시트
+     ───────────────────────────────────────────── */
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg1:#0A1220; --bg2:#16233A; --ink:#101B2D; --muted:#7A8798;
+    --line:#E7EBF1; --accent:#12B886; --accent2:#0CA678;
+    --money:#F5B301; --paper:#FFFFFF; --paper2:#FBFCFE;
+  }
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:radial-gradient(120% 80% at 50% 0%, #1B2B44 0%, var(--bg2) 38%, var(--bg1) 100%);
+    color:#fff; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:420px;margin:auto 0}
+
+  /* 헤더 */
+  .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .brand .lab{font-size:11px;letter-spacing:.14em;color:#8FA2BC;font-weight:600}
+  .brand .live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:#8FA2BC;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);padding:4px 9px;border-radius:999px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(18,184,134,.7);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,184,134,.55)}70%{box-shadow:0 0 0 7px rgba(18,184,134,0)}100%{box-shadow:0 0 0 0 rgba(18,184,134,0)}}
+
+  .store{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
+  .store-sub{font-size:12.5px;color:#93A4BC;margin-bottom:16px}
+
+  /* 쿠폰 카드 */
+  .coupon{
+    position:relative;background:var(--paper);color:var(--ink);border-radius:22px;
+    box-shadow:0 24px 50px -18px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.7) inset;
+    overflow:hidden;
+  }
+  .coupon::before,.coupon::after{
+    content:"";position:absolute;top:calc(50% - 2px);width:26px;height:26px;border-radius:50%;
+    background:var(--bg1);z-index:2;
+  }
+  .coupon::before{left:-13px}
+  .coupon::after{right:-13px}
+
+  .cp-top{padding:20px 22px 12px;background:linear-gradient(180deg,#FFF8E8 0%,#FFFFFF 75%)}
+  .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#8A6A00;
+    background:#FFE9A8;padding:4px 9px;border-radius:6px;margin-bottom:9px}
+  .cp-title{font-size:15px;font-weight:700;color:#5B6675;letter-spacing:-.01em}
+  .cp-benefit{font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:6px 0 6px;color:#101B2D}
+  .cp-sub{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  .dash{position:relative;height:0;border-top:2px dashed var(--line);margin:2px 0}
+  .dash span{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;
+    padding:0 8px;font-size:12px;color:#C7CFDA}
+
+  .cp-bottom{padding:14px 22px 16px;background:var(--paper2)}
+  .code-lab{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#98A3B3;margin-bottom:5px}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:23px;font-weight:800;
+    letter-spacing:.10em;color:#101B2D}
+  .code.dim{color:#C9D1DC;letter-spacing:0;font-size:15px;font-weight:700}
+  .barcode{margin-top:10px;height:42px;display:flex;gap:2px;align-items:stretch;opacity:.92}
+  .barcode i{display:block;background:#101B2D;border-radius:.5px}
+  .valid{margin-top:9px;font-size:11.5px;color:#8A94A3;display:flex;justify-content:space-between;gap:8px}
+  .valid b{color:#5C6878}
+
+  /* 실시간 디지털 시계 — 캡처 화면 판별용 */
+  .clock{
+    margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#0F1B2C;border:1px solid #1E2E45;border-radius:10px;padding:8px 11px;
+  }
+  .clock .clk-lab{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.10em;color:#7E93AE;font-weight:700}
+  .clock .clk-lab .d{width:5px;height:5px;border-radius:50%;background:#2FE0A4;animation:pulse 1.4s infinite}
+  .clock .clk-val{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;font-weight:800;color:#DFF7EE;letter-spacing:.04em;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+  }
+  .clock .clk-val .sec{color:#2FE0A4}
+
+  /* 상태 칩 */
+  .chip{display:none;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px;margin-top:13px}
+  .chip.ok{display:flex;background:rgba(18,184,134,.12);color:#7BE3BE;border:1px solid rgba(18,184,134,.35)}
+  .chip.warn{display:flex;background:rgba(245,179,1,.12);color:#FFD576;border:1px solid rgba(245,179,1,.35)}
+
+  /* 버튼 */
+  .btn{
+    width:100%;border:0;border-radius:16px;padding:17px 18px;font-size:16px;font-weight:800;letter-spacing:-.01em;
+    color:#04140E;background:linear-gradient(180deg,#2FE0A4,#12B886);
+    box-shadow:0 14px 26px -12px rgba(18,184,134,.85);cursor:pointer;transition:transform .12s ease, filter .12s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px) scale(.995);filter:brightness(.97)}
+  .btn[disabled]{opacity:.45;box-shadow:none}
+  .btn.ghost{
+    background:transparent;color:#B9C6D8;border:1.5px dashed rgba(255,255,255,.22);box-shadow:none;
+    font-size:13.5px;font-weight:700;padding:13px;
+  }
+  .btn.ghost:active{background:rgba(255,255,255,.04)}
+  .stack{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+
+  /* 사용 완료 스탬프 */
+  .stamp{display:none;margin-top:13px;align-items:center;gap:10px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px 14px}
+  .stamp.on{display:flex;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .stamp .ic{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:0 0 auto}
+  .stamp .t{font-size:13px;font-weight:800;color:#DFF7EE}
+  .stamp .d{font-size:11px;color:#8FA2BC;margin-top:2px}
+
+  /* 동기화 패널 */
+  .sync{display:none;margin-top:11px;background:rgba(8,17,30,.72);border:1px solid rgba(255,255,255,.10);
+    border-radius:16px;padding:13px 14px;backdrop-filter:blur(6px)}
+  .sync.on{display:block}
+  .sync h4{font-size:11px;letter-spacing:.1em;color:#8FA2BC;font-weight:700;margin-bottom:9px}
+  .step{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#7E8EA6;padding:4px 0;opacity:.35;transition:.3s}
+  .step.on{opacity:1;color:#D6E2F2}
+  .step .b{width:16px;height:16px;border-radius:50%;border:1.5px solid #3A4B66;display:grid;place-items:center;flex:0 0 auto}
+  .step.on .b{border-color:var(--accent);background:var(--accent)}
+  .step.on .b::after{content:"✓";font-size:10px;color:#052018;font-weight:900}
+  .row-blink{animation:blink 1.1s ease 2}
+  @keyframes blink{0%,100%{background:transparent}50%{background:rgba(18,184,134,.20)}}
+
+  /* 확인 시트 */
+  .sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;z-index:50;
+    background:rgba(4,9,17,.62);backdrop-filter:blur(3px)}
+  .sheet.on{display:flex}
+  .sheet-card{width:100%;max-width:420px;background:#131E30;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(255,255,255,.10);animation:up .28s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .sheet-card h3{font-size:16px;font-weight:800;margin-bottom:6px}
+  .sheet-card p{font-size:12.5px;color:#93A4BC;line-height:1.6;margin-bottom:14px}
+  .sheet-card .who{font-size:12px;color:#C9D6E6;background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+  .sheet-card .who .t{font-size:11px;color:#8FA2BC;margin-top:6px}
+  .sheet-actions{display:flex;gap:10px}
+  .sheet-actions .btn{flex:1}
+  .cancel{background:rgba(255,255,255,.08);color:#C9D6E6;box-shadow:none}
+  .danger{background:linear-gradient(180deg,#FF9A8B,#F06A5A);color:#2A0A05;box-shadow:0 12px 24px -14px rgba(240,106,90,.9)}
+
+  /* 토스트 */
+  .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:#0C1727;border:1px solid rgba(255,255,255,.14);color:#E6EEF8;font-size:12.5px;font-weight:600;
+    padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;z-index:60;max-width:86vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 푸터 */
+  .foot{margin-top:16px;text-align:center;font-size:10.5px;color:#5E6E86;line-height:1.9}
+  .foot a{color:#7D8CA3;text-decoration:none;border-bottom:1px solid rgba(125,140,163,.4)}
+  .demo-badge{display:none;margin:10px auto 0;width:fit-content;font-size:10.5px;color:#FFCF6B;
+    background:rgba(245,179,1,.10);border:1px solid rgba(245,179,1,.32);padding:5px 10px;border-radius:999px}
+  .demo-badge.on{display:block}
+
+  body[data-state="used"] .coupon{filter:saturate(.85)}
+  body[data-state="used"] .cp-benefit{color:#98A3B3}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body data-state="idle"&gt;
+&lt;div class="wrap"&gt;
+
+  &lt;div class="brand"&gt;
+    &lt;div class="lab"&gt;AUTOTOOLS LAB · 매출 관제탑&lt;/div&gt;
+    &lt;div class="live"&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;span id="liveText"&gt;시트 연결&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="store" id="storeName"&gt;청주 우암동 · 샘플카페&lt;/div&gt;
+  &lt;div class="store-sub" id="storeSub"&gt;인스타·당근 보고 오셨다면, 이 화면을 직원에게 보여주세요.&lt;/div&gt;
+
+  &lt;!-- 쿠폰 --&gt;
+  &lt;div class="coupon"&gt;
+    &lt;div class="cp-top"&gt;
+      &lt;div class="badge"&gt;FIRST VISIT&lt;/div&gt;
+      &lt;div class="cp-title"&gt;첫 방문 시크릿 쿠폰&lt;/div&gt;
+      &lt;div class="cp-benefit" id="benefit"&gt;아메리카노 1잔 무료&lt;/div&gt;
+      &lt;div class="cp-sub" id="benefitSub"&gt;3,000원 상당 · 1인 1회 · 테이크아웃 포함&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="dash"&gt;&lt;span&gt;✂&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="cp-bottom"&gt;
+      &lt;div class="code-lab"&gt;쿠폰 코드&lt;/div&gt;
+      &lt;div class="code dim" id="code"&gt;쿠폰 받기를 눌러주세요&lt;/div&gt;
+      &lt;div class="barcode" id="barcode"&gt;&lt;/div&gt;
+      &lt;div class="valid"&gt;
+        &lt;span id="validText"&gt;유효기간 &lt;b&gt;발급 후 7일&lt;/b&gt;&lt;/span&gt;
+        &lt;span id="issueText"&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="clock"&gt;
+        &lt;span class="clk-lab"&gt;&lt;span class="d"&gt;&lt;/span&gt;LIVE TIME&lt;/span&gt;
+        &lt;span class="clk-val" id="clock"&gt;0000.00.00 00:00:00&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="chip" id="chip"&gt;&lt;/div&gt;
+
+  &lt;div class="stack"&gt;
+    &lt;button class="btn" id="getBtn"&gt;쿠폰 받기&lt;/button&gt;
+    &lt;button class="btn ghost" id="staffBtn" style="display:none"&gt;직원 확인 : 쿠폰 사용 완료&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class="stamp" id="stamp"&gt;
+    &lt;div class="ic"&gt;✓&lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class="t"&gt;사용 완료&lt;/div&gt;
+      &lt;div class="d" id="stampDesc"&gt;쿠폰이 사용 처리되었습니다.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- 동기화 --&gt;
+  &lt;div class="sync" id="sync"&gt;
+    &lt;h4&gt;관제탑 반영&lt;/h4&gt;
+    &lt;div class="step" id="s1"&gt;&lt;span class="b"&gt;&lt;/span&gt;&lt;span id="s1text"&gt;쿠폰 코드 확인 · 발급 기록&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="step" id="s2"&gt;&lt;span class="b"&gt;&lt;/span&gt;&lt;span&gt;사용 처리 (직원 확인)&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="step" id="s3"&gt;&lt;span class="b"&gt;&lt;/span&gt;&lt;span id="s3text"&gt;일일 ROAS 대시보드 · 쿠폰 사용 +1&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="demo-badge" id="demoBadge"&gt;데모 모드 — 실제 구글시트에는 기록되지 않습니다&lt;/div&gt;
+
+  &lt;div class="foot"&gt;
+    &lt;div&gt;본 쿠폰은 1인 1회, 다른 할인과 중복 사용할 수 없습니다.&lt;/div&gt;
+    &lt;div&gt;위 시계가 멈춰 있으면 캡처한 화면입니다. 직원이 현재 시각과 맞는지 확인합니다.&lt;/div&gt;
+    &lt;div id="resetWrap" style="display:none"&gt;&lt;a href="#" id="resetLink"&gt;데모 초기화 (처음부터 다시)&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 직원 확인 시트 --&gt;
+&lt;div class="sheet" id="sheet"&gt;
+  &lt;div class="sheet-card"&gt;
+    &lt;h3&gt;직원 확인 : 쿠폰 사용 완료&lt;/h3&gt;
+    &lt;p&gt;손님 화면의 쿠폰 코드와 &lt;b&gt;아래 시계가 실제 시각과 같은지&lt;/b&gt; 확인한 뒤 눌러주세요.&lt;br&gt;누르면 &lt;b&gt;되돌릴 수 없습니다.&lt;/b&gt;&lt;/p&gt;
+    &lt;div class="who"&gt;
+      쿠폰 코드 · &lt;b id="sheetCode"&gt;-&lt;/b&gt;
+      &lt;div class="t"&gt;현재 시각 · &lt;span id="sheetClock"&gt;-&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="sheet-actions"&gt;
+      &lt;button class="btn cancel" id="cancelBtn"&gt;취소&lt;/button&gt;
+      &lt;button class="btn danger" id="confirmBtn"&gt;사용 처리&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="toast" id="toast"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  'use strict';
+
+  // ── 설정 (URL 파라미터로 매장별 커스터마이즈) ──────────────────────────
+  var q = new URLSearchParams(location.search);
+  var CONFIG = {
+    store:    q.get('store')    || '청주 우암동 · 샘플카페',
+    benefit:  q.get('benefit')  || '아메리카노 1잔 무료',
+    sub:      q.get('sub')      || '3,000원 상당 · 1인 1회 · 테이크아웃 포함',
+    gas:      q.get('gas')      || '',          // Apps Script 웹앱 /exec 주소
+    token:    q.get('token')    || '',          // CFG.SECRET 과 같은 값
+    demo:     q.get('demo') === '1' || !q.get('gas'),
+    days:     parseInt(q.get('days') || '7', 10)
+  };
+
+  var KEY = 'st_coupon_v2';
+  var el = function (id) { return document.getElementById(id); };
+  var body = document.body;
+  var state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false,
+                issued: 0, usedCount: 0, synced: false, row: 0 };
+
+  // ── 저장/복원 ─────────────────────────────────────────────────────────
+  function load() {
+    try { var raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ── 실시간 디지털 시계 (초 단위) ──────────────────────────────────────
+  var lastSec = '';
+  function pad(n) { return (n &lt; 10 ? '0' : '') + n; }
+  function nowText(d) {
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' +
+           pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function tickClock() {
+    var d = new Date();
+    var txt = nowText(d);
+    if (txt !== lastSec) {
+      lastSec = txt;
+      var head = txt.slice(0, 19 - 2);
+      el('clock').innerHTML = head + '&lt;span class="sec"&gt;' + pad(d.getSeconds()) + '&lt;/span&gt;';
+      var sc = el('sheetClock');
+      if (sc) sc.textContent = txt;
+    }
+  }
+  tickClock();
+  setInterval(tickClock, 250);
+
+  // ── 쿠폰 코드 생성 (혼동 문자 제외) ───────────────────────────────────
+  function makeCode() {
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var buf = new Uint8Array(8);
+    if (window.crypto &amp;&amp; crypto.getRandomValues) crypto.getRandomValues(buf);
+    else for (var i = 0; i &lt; 8; i++) buf[i] = Math.floor(Math.random() * 256);
+    var s = '';
+    for (var j = 0; j &lt; 8; j++) { s += abc[buf[j] % abc.length]; if (j === 3) s += '-'; }
+    return 'ST-' + s;
+  }
+
+  // ── 바코드 모양 (코드에서 결정론적으로 생성) ──────────────────────────
+  function drawBarcode(code, dim) {
+    var box = el('barcode');
+    box.innerHTML = '';
+    box.style.opacity = dim ? '.22' : '.92';
+    var seed = 0;
+    for (var i = 0; i &lt; code.length; i++) seed = (seed * 31 + code.charCodeAt(i)) % 100000;
+    for (var k = 0; k &lt; 46; k++) {
+      seed = (seed * 1103515245 + 12345) % 2147483647;
+      var w = 1 + (seed % 3);
+      var bar = document.createElement('i');
+      bar.style.width = (w * 1.6) + 'px';
+      bar.style.opacity = (seed % 5 === 0) ? '.35' : '1';
+      box.appendChild(bar);
+    }
+  }
+
+  function daysLeft() {
+    if (!state.issuedAt) return CONFIG.days;
+    var ms = state.issuedAt + CONFIG.days * 86400000 - Date.now();
+    return Math.max(0, Math.ceil(ms / 86400000));
+  }
+
+  function toast(msg) {
+    var t = el('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  // ── 화면 상태 ─────────────────────────────────────────────────────────
+  function render() {
+    el('storeName').textContent = CONFIG.store;
+    el('benefit').textContent = CONFIG.benefit;
+    el('benefitSub').textContent = CONFIG.sub;
+    el('demoBadge').classList.toggle('on', CONFIG.demo);
+
+    if (state.used) {
+      body.dataset.state = 'used';
+      el('code').textContent = state.code;
+      el('code').classList.remove('dim');
+      drawBarcode(state.code, false);
+      el('getBtn').style.display = 'none';
+      el('staffBtn').style.display = 'none';
+      el('chip').className = 'chip warn';
+      el('chip').textContent = '사용 완료된 쿠폰입니다 · 재사용 불가';
+      el('stamp').classList.add('on');
+      el('stampDesc').textContent = '관제탑에 기록되었습니다 · ' + fmtTime(state.usedAt);
+      el('validText').innerHTML = '사용 완료 &lt;b&gt;' + fmtDate(state.usedAt) + '&lt;/b&gt;';
+      el('issueText').textContent = state.usedCount ? '오늘 사용 ' + state.usedCount + '명' : '';
+    } else if (state.code) {
+      body.dataset.state = 'issued';
+      el('code').textContent = state.code;
+      el('code').classList.remove('dim');
+      drawBarcode(state.code, false);
+      el('getBtn').style.display = 'none';
+      el('staffBtn').style.display = '';
+      el('chip').className = 'chip ok';
+      el('chip').textContent = state.synced
+        ? '발급 완료 · 관제탑에 기록되었습니다 (오늘 ' + (state.issued || 1) + '번째)'
+        : '발급 완료 · 직원에게 이 화면을 보여주세요';
+      el('validText').innerHTML = '유효기간 &lt;b&gt;D-' + daysLeft() + '&lt;/b&gt;';
+      el('issueText').textContent = fmtTime(state.issuedAt) + ' 발급';
+    } else {
+      body.dataset.state = 'idle';
+      el('code').textContent = '쿠폰 받기를 눌러주세요';
+      el('code').classList.add('dim');
+      drawBarcode('ST-0000-0000', true);
+      el('getBtn').style.display = '';
+      el('staffBtn').style.display = 'none';
+      el('chip').className = 'chip';
+      el('validText').innerHTML = '유효기간 &lt;b&gt;발급 후 ' + CONFIG.days + '일&lt;/b&gt;';
+      el('issueText').textContent = '';
+    }
+    el('resetWrap').style.display = CONFIG.demo ? '' : 'none';
+  }
+
+  function fmtDate(ts) {
+    if (!ts) return '-';
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  // ── 쿠폰 받기 = 발급 기록 (M열 +1) ────────────────────────────────────
+  el('getBtn').addEventListener('click', function () {
+    if (state.busy) return;
+    state.busy = true;
+    state.code = makeCode();
+    state.issuedAt = Date.now();
+    state.used = false;
+    state.synced = false;
+    el('getBtn').disabled = true;
+    el('getBtn').textContent = '발급 중…';
+    save();
+    render();
+
+    var job = CONFIG.demo ? demoIssue() : sendGAS('issue', { code: state.code, store: CONFIG.store });
+
+    job.then(function (res) {
+      state.busy = false;
+      el('getBtn').disabled = false;
+      el('getBtn').textContent = '쿠폰 받기';
+      state.row = (res &amp;&amp; res.row) || 0;
+      if (res &amp;&amp; res.ok !== false) {
+        state.synced = true;
+        state.issued = res.count || 1;
+        save();
+        render();
+        syncSteps([1]);
+        toast('쿠폰 발급 완료 · 관제탑 발급 ' + state.issued + '명');
+      } else {
+        save();
+        render();
+        var why = (res &amp;&amp; res.message) ? res.message : '전송 실패';
+        toast(why + ' — 직원에게 코드를 보여주세요');
+      }
+      if (navigator.vibrate) navigator.vibrate(12);
+    }).catch(function () {
+      state.busy = false;
+      el('getBtn').disabled = false;
+      el('getBtn').textContent = '쿠폰 받기';
+      save();
+      render();
+      toast('발급 기록 실패 — 직원에게 코드를 보여주세요');
+    });
+  });
+
+  // ── 직원 확인 (2중 터치 방지) ─────────────────────────────────────────
+  el('staffBtn').addEventListener('click', function () {
+    if (state.used || state.busy) { toast('이미 사용 처리된 쿠폰입니다'); return; }
+    el('sheetCode').textContent = state.code;
+    el('sheetClock').textContent = nowText(new Date());
+    el('sheet').classList.add('on');
+  });
+  el('cancelBtn').addEventListener('click', function () { el('sheet').classList.remove('on'); });
+  el('sheet').addEventListener('click', function (e) { if (e.target === el('sheet')) el('sheet').classList.remove('on'); });
+
+  el('confirmBtn').addEventListener('click', function () {
+    if (state.used || state.busy) { el('sheet').classList.remove('on'); toast('이미 사용 처리된 쿠폰입니다'); return; }
+    el('sheet').classList.remove('on');
+    redeem();
+  });
+
+  // ── 사용 처리 = 사용 기록 (G열 +1) ────────────────────────────────────
+  function redeem() {
+    state.busy = true;
+    el('staffBtn').disabled = true;
+    el('staffBtn').textContent = '반영 중…';
+    syncSteps([1, 2]);
+
+    var job = CONFIG.demo ? demoUse() : sendGAS('use', { code: state.code, store: CONFIG.store });
+
+    job.then(function (res) {
+      if (!res || res.ok === false) {
+        state.busy = false;
+        el('staffBtn').disabled = false;
+        el('staffBtn').textContent = '직원 확인 : 쿠폰 사용 완료';
+        el('sync').classList.remove('on');
+        var msg = (res &amp;&amp; res.message) ? res.message : '전송에 실패했습니다. 다시 시도해 주세요.';
+        if (res &amp;&amp; res.already) { markUsed(res.used || 0, res); toast(msg); }
+        else toast(msg + ' (재시도 가능)');
+        return;
+      }
+      if (res.already) { markUsed(res.used || 0, res); toast('이미 사용 처리된 쿠폰입니다'); return; }
+      markUsed(res.used || 0, res);
+    }).catch(function () {
+      state.busy = false;
+      el('staffBtn').disabled = false;
+      el('staffBtn').textContent = '직원 확인 : 쿠폰 사용 완료';
+      toast('전송 오류 · 직원이 시트에 직접 +1 해주세요');
+    });
+  }
+
+  function syncSteps(list) {
+    el('sync').classList.add('on');
+    list.forEach(function (n, i) {
+      setTimeout(function () { el('s' + n).classList.add('on'); }, i * 240);
+    });
+  }
+
+  function markUsed(count, res) {
+    state.used = true;
+    state.usedAt = Date.now();
+    state.usedCount = count || state.usedCount;
+    state.busy = false;
+    save();
+    el('sync').classList.add('on');
+    if (res &amp;&amp; res.row) {
+      el('s3text').textContent = '일일 ROAS 대시보드 ' + res.row + '행 · 쿠폰 사용 G +1';
+    }
+    el('s1').classList.add('on');
+    el('s2').classList.add('on');
+    el('s3').classList.add('on');
+    setTimeout(function () {
+      el('s3').classList.add('row-blink');
+      render();
+      if (navigator.vibrate) navigator.vibrate([9, 40, 9]);
+    }, 420);
+    toast('사용 처리 완료 · 관제탑 반영');
+  }
+
+  // ── 데모: 서버 없이 같은 흐름을 시뮬레이션 ────────────────────────────
+  function demoIssue() {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ ok: true, demo: true, action: 'issue', count: 34, row: 27, date: '2026-12-14' });
+      }, 700);
+    });
+  }
+  function demoUse() {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        var n = 18 + (parseInt(state.code.slice(-2), 36) % 7);
+        resolve({ ok: true, demo: true, action: 'use', used: n, issued: 34, count: n,
+                  row: 27, date: '2026-12-14' });
+      }, 850);
+    });
+  }
+
+  // 실제 전송: Apps Script 는 CORS 헤더를 직접 못 붙이므로
+  // ① text/plain 으로 preflight 회피 → ② 실패 시 no-cors 로 한 번 더
+  function sendGAS(action, extra) {
+    var payload = JSON.stringify(Object.assign({
+      token: CONFIG.token, action: action, ts: new Date().toISOString()
+    }, extra || {}));
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: payload,
+      redirect: 'follow'
+    };
+    return fetch(CONFIG.gas, opts).then(function (r) {
+      return r.text();
+    }).then(function (txt) {
+      try { return JSON.parse(txt); }
+      catch (e) { return { ok: true, unverified: true, message: '전송됨 (응답 확인 불가)' }; }
+    }).catch(function () {
+      return fetch(CONFIG.gas, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload
+      }).then(function () {
+        return { ok: true, unverified: true, message: '전송됨 (결과는 시트에서 확인)' };
+      });
+    });
+  }
+
+  // ── 데모 초기화 ───────────────────────────────────────────────────────
+  el('resetLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false,
+              issued: 0, usedCount: 0, synced: false, row: 0 };
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    el('sync').classList.remove('on');
+    ['s1', 's2', 's3'].forEach(function (id) { el(id).classList.remove('on', 'row-blink'); });
+    el('stamp').classList.remove('on');
+    el('chip').className = 'chip';
+    el('getBtn').disabled = false;
+    el('getBtn').textContent = '쿠폰 받기';
+    el('staffBtn').disabled = false;
+    el('staffBtn').textContent = '직원 확인 : 쿠폰 사용 완료';
+    render();
+    toast('데모를 처음 상태로 되돌렸습니다');
+  });
+
+  // ── 시작 ──────────────────────────────────────────────────────────────
+  load();
+  // 7일 지나면 자동 만료
+  if (state.code &amp;&amp; !state.used &amp;&amp; state.issuedAt &amp;&amp; daysLeft() &lt;= 0) {
+    state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false,
+              issued: 0, usedCount: 0, synced: false, row: 0 };
+    save();
+  }
+  render();
+  el('liveText').textContent = CONFIG.demo ? '데모' : '시트 연결';
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<hr/>
+<h2 id="4-demo-script-md-전체-3분-세일즈-데모-시나리오">4. <code>demo-script.md</code> — 전체 (3분 세일즈 데모 시나리오)</h2>
+<h1 id="3분-세일즈-데모-시나리오-실전-매출-관제탑-v2-0">🎬 3분 세일즈 데모 시나리오 — 실전 매출 관제탑 v2.0</h1>
+<blockquote><p>대상: 소상공인 사장님 (카페·베이커리·미용실·필라테스·프랜차이즈 본사)</p><p>목표: <strong>3분 안에 “우리 가게에도 필요하다”를 느끼게 하고, 그 자리에서 9.9만 원 세팅을 받는다.</strong></p><p>판매자는 폰 1대 + (있으면) 노트북/태블릿 1대로 진행합니다.</p></blockquote>
+<h2 id="v2-0-한-줄-컨셉">🎯 v2.0 한 줄 컨셉</h2>
+<blockquote><p>**“사장님이 매일 하시는 일은 딱 30초, 숫자 4칸입니다.</p><p>경쟁사가 뭘 하는지, 손님 리뷰에 뭐라고 답할지는 저희 시스템이 떠먹여 드립니다.”**</p></blockquote>
+<div class="tablewrap"><table><thead><tr><th>역할</th><th>누가</th><th>무엇을</th></tr></thead><tbody><tr><td>숫자 4칸</td><td><strong>사장님 (30초)</strong></td><td>매출 · 네이버 광고비 · 인스타 광고비 · 당근 광고비</td></tr><tr><td>나머지 계산</td><td>시스템</td><td>요일·총 광고비·ROAS·전주 대비·쿠폰 사용률·이달 누적</td></tr><tr><td>경쟁사 모니터링</td><td><strong>시스템</strong></td><td>순위·경쟁사 리뷰 수·리뷰 격차·"며칠이면 따라잡는지"까지 계산</td></tr><tr><td>리뷰 답글</td><td><strong>시스템 (Gemini)</strong></td><td>리뷰만 붙여넣으면 정중한 사장님 답글 <strong>초안</strong> 완성 → 복사만</td></tr></tbody></table></div>
+<hr/>
+<h2 id="0-시작-전-5분-준비-매장-도착-전에">0. 시작 전 5분 준비 (매장 도착 전에)</h2>
+<div class="tablewrap"><table><thead><tr><th>✅</th><th>준비물</th><th>체크</th></tr></thead><tbody><tr><td>1</td><td><strong>시트 링크</strong> — 매장명만 바꾼 사본. 즐겨찾기/홈화면에 추가</td><td>☐</td></tr><tr><td>2</td><td><strong>쿠폰 페이지 QR</strong> — <code>coupon-demo/?store=매장명</code> 을 QR로 만들어 폰에 저장</td><td>☐</td></tr><tr><td>3</td><td><strong>데모 초기화</strong> — 쿠폰 페이지에서 <code>데모 초기화</code> 를 눌러 발급 전 상태로</td><td>☐</td></tr><tr><td>4</td><td><strong>시트 폰 화면</strong> — 1탭이 열린 상태, 글자 크기 100%</td><td>☐</td></tr><tr><td>5</td><td><strong>스크린샷</strong> (<code>screenshots/</code>) — 인터넷 안 터질 때 플랜B. v2는 <code>v2-coupon-clock.png</code>(시계·발급), <code>01~04</code></td><td>☐</td></tr><tr><td>5-1</td><td>노트북 시연이면 <strong>폰 크기 미리보기</strong> 주소 열어두기: <code>alstjry02.github.io/coupon-demo/qa.html</code></td><td>☐</td></tr><tr><td>6</td><td><strong>AI 답글 1건 미리 생성</strong> — 탭3 빈 줄에 리뷰 한 줄 넣어 초안이 뜨는지 확인 (Gemini 키 세팅 확인)</td><td>☐</td></tr><tr><td>7</td><td><strong>명함 QR</strong> + 문자 템플릿 (아래 9번)</td><td>☐</td></tr></tbody></table></div>
+<blockquote><p><strong>주의</strong>: 매장 와이파이가 느릴 수 있습니다. 시트는 <strong>미리 열어 캐시</strong>해 두고, 쿠폰 페이지는 <strong>데모 모드</strong>(<code>&amp;demo=1</code>)로 띄웁니다.</p><p>실제 연동 화면은 “나중에 이렇게 연결된다”로 한 번만 보여주면 충분합니다.</p></blockquote>
+<hr/>
+<h2 id="1-0-60초-문제-공감-시크릿-쿠폰-1클릭-시연">1. 0~60초 — 문제 공감 + 시크릿 쿠폰 1클릭 시연</h2>
+<p><strong>[0:00] 앉자마자 질문형으로 시작 (설명 금지)</strong></p>
+<blockquote><p>“사장님, 인스타·당근에 광고 내보내시죠? <strong>그 광고 보고 온 손님이 몇 명인지, 지금 바로 아실 수 있어요?</strong>”</p></blockquote>
+<p>(대부분 “모르죠” 또는 “대충요” — 고개 끄덕이면 바로 다음)</p>
+<blockquote><p>“네, 거의 다 그러세요. 광고비는 나가는데 <strong>손님은 어디로 들어왔는지, 그 손님이 얼마를 쓰고 갔는지</strong>가 안 보여서</p><p>계속 ‘느낌’으로 광고를 켜고 끄시는 거예요. 저는 그거 딱 3분 안에 보이게 만들어드립니다.</p><p><strong>사장님 일은 늘리지 않습니다. 하루 30초예요.</strong>”</p></blockquote>
+<p><strong>[0:20] 폰을 사장님 쪽으로 돌리며 — 쿠폰 화면</strong></p>
+<blockquote><p>“먼저 이거 한 번만 눌러보세요.”</p></blockquote>
+<ul>
+<li>폰에 띄운 <strong>첫 방문 시크릿 쿠폰</strong> 화면에서 <code>쿠폰 받기</code> 를 <strong>사장님이 직접</strong> 누르게 함</li>
+<li>쿠폰 코드·바코드가 생기고 “발급 완료” 칩이 뜨는 걸 보여주며:</li>
+</ul>
+<blockquote><p>“이게 인스타 보고 온 손님 화면이에요. 쿠폰 코드에 바코드까지 있어서,</p><p>손님이 이 화면을 <strong>캡처해서 친구한테 보내도</strong> 소용이 없습니다.”</p></blockquote>
+<p><strong>[0:40] 카드 맨 아래 </strong>움직이는 시계<strong>를 손가락으로 짚으며 (v2 핵심 장면)</strong></p>
+<blockquote><p>“여기 보세요. <strong>초 단위로 계속 움직이는 시계</strong>가 쿠폰 안에 들어 있습니다.</p><p>캡처한 화면은 시계가 멈춰 있잖아요? 직원은 이 시계만 보면 <strong>지금 찍은 화면인지, 어제 캡처한 건지</strong> 바로 압니다.</p><p>쿠폰을 복사해서 돌려 쓰는 걸 이 한 줄로 막는 거예요.”</p></blockquote>
+<p>(시계가 실제로 1초마다 바뀌는 걸 <strong>5초만 조용히 같이 보세요</strong>. 설명보다 이 5초가 강합니다.)</p>
+<blockquote><p><strong>여기서 하지 말 것</strong>: 기능 목록 설명, “AI가요” 같은 기술 이야기, 가격 언급.</p></blockquote>
+<hr/>
+<h2 id="2-60-120초-발급-1-사용-1-사장님은-숫자-4칸">2. 60~120초 — 발급 +1 → 사용 +1 → “사장님은 숫자 4칸”</h2>
+<p><strong>[1:00] 방금 누른 게 어디로 갔는지 — 발급 카운트</strong></p>
+<blockquote><p>“지금 누르신 이 한 번이 <strong>이미 관제탑에 기록됐습니다.</strong> 쿠폰 발급 34명째예요.</p><p>손님 한 명이 쿠폰을 받으면 <strong>발급</strong>, 쓰면 <strong>사용</strong> — 둘을 따로 셉니다.</p><p>‘쿠폰 뿌렸는데 몇 명이 실제로 썼나’가 이 두 칸으로 바로 보입니다.”</p></blockquote>
+<p><strong>[1:10] 직원 확인 → 사용 처리 (2중 확인 시트까지)</strong></p>
+<blockquote><p>“직원은 여기서 ‘사용 처리’만 누릅니다. 한 번 더 물어보죠? 손님 쿠폰을 두 번 쓰는 걸 막으려고요.</p><p>확인 창에도 <strong>현재 시각</strong>이 같이 떠서, 위조 캡처를 그 자리에서 걸러냅니다.”</p></blockquote>
+<p><code>직원 확인 : 쿠폰 사용 완료</code> → <code>사용 처리</code> 클릭 → 관제탑 반영 3단계가 뜸 (“발급 기록 → 사용 처리 → <strong>일일 ROAS 대시보드 27행 · 쿠폰 사용 G +1</strong>”)</p>
+<p><strong>[1:25] 바로 시트로 전환 — 숫자가 바뀐 걸 보여줌</strong></p>
+<blockquote><p>“자, 방금 누른 게 <strong>여기 숫자로 들어왔습니다.</strong> 쿠폰 사용 17명 → 18명.”</p></blockquote>
+<p><strong>[1:35] 표에 숫자 4칸만 넣어 보여줌 (30초 입력 시연)</strong></p>
+<blockquote><p>“그리고 이게 사장님이 매일 하실 일의 전부입니다. 마감하고 <strong>4칸만</strong> 넣으세요.</p><p>매출 164만 원, 네이버 20만, 인스타 17만, 당근 4만 — <strong>끝입니다. 30초.</strong></p></blockquote>
+<p>(엔터 치는 순간 총 광고비·ROAS·전주 대비가 채워지는 걸 보여줌)</p>
+<blockquote><p>“<strong>ROAS 390%.</strong> 옆에 빨간 칸이 보이시죠? <strong>12월 8일 — 237%.</strong> 이날은 광고비만 40만 원 나가고 매출은 95만 원이었어요.</p><p>이런 날을 잡아내는 겁니다. 사장님은 4칸만 넣었을 뿐인데요.”</p></blockquote>
+<p><strong>[1:50] 화면 맨 위 — 이달 누적 / 최근 7일</strong></p>
+<blockquote><p>“위에 두 줄만 보시면 됩니다. <strong>이달 매출 1,684만 원 · 이달 ROAS 356% · 최근 7일 매출 940만 원, 전주 대비 +12.2%.</strong></p><p>이게 매일 아침 8시에 메일로 옵니다. 사장님이 커피 마시면서 이 네 줄만 보면 오늘 뭘 해야 하는지 정해집니다.”</p><p><strong>여기서 하지 말 것</strong>: 탭4(프랜차이즈)는 <strong>본사·다점포일 때만</strong>. 개인 매장엔 2탭·3탭까지만.</p></blockquote>
+<hr/>
+<h2 id="3-120-180초-경쟁사-리뷰도-떠먹여-드립니다-가격">3. 120~180초 — “경쟁사·리뷰도 떠먹여 드립니다” + 가격</h2>
+<p><strong>[2:00] 경쟁사 — 사장님이 안 해도 되는 일</strong></p>
+<blockquote><p>“경쟁사는 사장님이 뒤져보실 필요 없습니다. ‘우암동 카페’에서 우리가 2위, 1위는 리뷰 1,274개, 우리는 437개.</p><p><strong>하루 3건씩 받으면 279일</strong> — 여기까지 시스템이 계산해서 매주 보여드립니다.</p><p>사장님은 딱 하나만 하세요. ‘저 집이 이벤트 하네’ 하고 <strong>메모 한 줄</strong>. 그게 다음 주 전략이 됩니다.”</p></blockquote>
+<p><strong>[2:15] 리뷰 — Gemini가 답글 초안을 쓰는 장면 (v2의 결정적 장면)</strong></p>
+<blockquote><p>“리뷰는 이게 핵심입니다. 손님이 1점에 ‘환불’이라고 올렸다고 해보죠.</p><p>이 칸에 <strong>리뷰 내용과 별점만</strong> 넣습니다 —”</p></blockquote>
+<p>(리뷰 내용 붙여넣기 → 3초 뒤 <code>AI 추천 사장님 답글</code> 칸이 채워짐)</p>
+<blockquote><p>“<strong>답글 초안이 이미 써 있습니다.</strong> 사과로 시작해서, 사실관계 확인을 요청하고, 연락 채널을 안내하는 문장이요.</p><p>사장님은 복사해서 붙여넣기만 하면 됩니다. <strong>악성 리뷰 하나 방치하면 손님 10명이 돌아서니까요.</strong></p><p>하루에 리뷰 5개가 와도 5개 다 이렇게 초안이 나옵니다. <strong>이게 월 4.9만 원의 핵심입니다.</strong>”</p><p><strong>주의</strong>: “AI가 알아서 완벽하게 답합니다”는 말은 금지. <strong>초안</strong>이고, 매장 정책(환불·보상) 한 줄은 사장님이 고친다고 말합니다.</p></blockquote>
+<p><strong>[2:35] 가격과 클로징</strong></p>
+<blockquote><p>“정리하면, 지금 사장님은 <strong>① 광고비가 어디로 새는지 ② 경쟁사가 뭘 하는지 ③ 악성 리뷰에 뭐라고 답할지</strong>를</p><p>매일 직접 확인해야 합니다. 이걸 <strong>매일 아침 자동으로 보내드리는 시스템</strong>이에요.</p><p>사장님이 하시는 일은 <strong>하루 30초, 숫자 4칸</strong>뿐입니다.”</p><p>“<strong>세팅 9만 9천 원, 한 번만</strong> 내시면 됩니다.</p><p>시트 4개 + 쿠폰 페이지 + 매일 아침 브리핑 연결 + 첫 1주일 A/S까지 다 들어갑니다.</p><p>계속 쓰시려면 <strong>월 4만 9천 원</strong>인데, 그건 ① 매일 브리핑 ② <strong>리뷰 답글 초안 무제한 생성</strong> ③ 주 1회 경쟁사 리포트를</p><p>제가 계속 돌려드리는 값입니다. <strong>첫 달은 세팅비에 포함</strong>해서 드립니다.”</p><p>❗<strong>가격 확정 필요</strong>: 9.9만 원은 확정, <strong>월 4.9만 원은 제안가</strong>입니다. 다른 금액으로 정하시면 이 문단만 바꿔 쓰세요.</p></blockquote>
+<p><strong>[2:50] 결제 조건 — 작게 시작하게</strong></p>
+<blockquote><p>“오늘 결정하시면 <strong>착수금 5만 원</strong>만 보내주세요. 데이터 세팅은 오늘 저녁에 제가 하고,</p><p><strong>내일 아침 8시에 첫 브리핑 메일</strong>이 사장님 메일로 도착합니다. 나머지 4만 9천 원은 내일 브리핑 받으시고 보내주세요.”</p></blockquote>
+<p><strong>[2:55] 마지막 한마디 (선택권을 주는 질문)</strong></p>
+<blockquote><p>“지금 바로 시작할까요, 아니면 내일 아침 브리핑을 한 번 받아보시고 결정하실까요?</p><p>어느 쪽이든 <strong>내일 8시 메일은 똑같이 보내드릴 수 있어요.</strong>”</p></blockquote>
+<ul>
+<li>“브리핑부터 보자” → <strong>거절이 아니라 다음 단계</strong>입니다. 그 자리에서 매장명·메일·광고비 3개만 받고 세팅 시작.</li>
+<li>“할게요” → 그 자리에서 ① 시트 사본 ② 메일 주소 ③ 광고비 3종 ④ 쿠폰 혜택 문구 확인 → 착수금 링크 발송.</li>
+</ul>
+<hr/>
+<h2 id="4-30초-초압축-버전-바쁜-매장-대기-손님-많을-때">4. 30초 초압축 버전 (바쁜 매장, 대기 손님 많을 때)</h2>
+<blockquote><p>“사장님 30초만요. 인스타 보고 온 손님이 쿠폰 받으면 <strong>이 시계 보고</strong> 직원이 한 번만 눌러요 —</p><p>(쿠폰 사용 처리) 지금 <strong>구글시트에 숫자로 들어옵니다.</strong></p><p>사장님은 마감할 때 <strong>매출·광고비 4칸, 30초</strong>만 넣으세요. 나머지는 다 자동이고,</p><p><strong>경쟁사 순위랑 리뷰 답글 초안은 저희가 만들어서</strong> 매일 아침 보내드립니다.</p><p><strong>세팅 9만 9천 원 한 번</strong>, 유지 월 4만 9천. 명함 여기 두고 갈게요, 문자 한 통만 주세요.”</p></blockquote>
+<hr/>
+<h2 id="5-반론-대응-실제로-나오는-말-6개">5. 반론 대응 (실제로 나오는 말 6개)</h2>
+<div class="tablewrap"><table><thead><tr><th>사장님 말</th><th>바로 나올 대답</th></tr></thead><tbody><tr><td>“구글시트는 나도 만들 수 있는데요”</td><td>“맞습니다, 표는 만들 수 있죠. 그런데 <strong>매일 아침 8시에 알아서 계산해서 메일로 오는 것</strong>, <strong>리뷰 답글 초안이 자동으로 뜨는 것</strong>, <strong>쿠폰 캡처를 막는 시계</strong>는 시트가 아니라 그 뒤에 붙은 프로그램이 하는 일입니다. 그걸 붙여드리는 거예요.”</td></tr><tr><td>“바빠서 입력 못 해요”</td><td>“<strong>하루 30초, 숫자 4칸</strong>입니다. 매출·네이버·인스타·당근, 그게 끝이에요. 요일·ROAS·전주 대비·사용률은 제가 다 계산해 둡니다. 2주만 하시면 30초가 아깝지 않으실 겁니다. 안 되면 제가 매주 정리해서 넣어드립니다.”</td></tr><tr><td>“직원이 안 쓸 텐데요”</td><td>“직원은 <strong>버튼 하나</strong>만 누릅니다. 손님 앞에서 ‘사용 처리’ 누르는 게 전부예요. 오히려 ‘쿠폰 몇 명 왔어요?’를 안 물어봐도 되고, <strong>캡처 위조를 시계로 걸러주니까</strong> 직원이 편해합니다.”</td></tr><tr><td>“리뷰 답글은 내가 쓰면 되죠”</td><td>“쓰실 수 있죠. 그런데 <strong>1점 리뷰에 3일 안에 답글을 다셨어요?</strong> 3일 넘으면 그 리뷰를 본 손님 10명이 그냥 갑니다. 초안이 이미 있으면 30초 만에 끝납니다. 고치실 문장은 한 줄이면 충분해요.”</td></tr><tr><td>“효과 있나요?”</td><td>“효과를 보장하는 게 아니라 <strong>보이게</strong> 만드는 겁니다. 지금은 광고비 대비 뭐가 남는지 모르시잖아요. 2주만 쓰시면 <strong>줄일 광고, 늘릴 광고</strong>를 숫자로 아시게 됩니다. 보통은 광고비 10~20%를 새는 채널에서 옮기는 것만으로 세팅비가 나옵니다.”</td></tr><tr><td>“비싸지 않나요?”</td><td>“커피 두 잔 값이에요. 대신 <strong>한 달에 한 번만 ‘이 광고 꺼도 되겠다’를 판단하시면</strong> 그게 몇만 원씩 아껴줍니다. 그리고 이건 한 번 사면 끝나는 게 아니라 매일 아침 오는 시스템입니다.”</td></tr><tr><td>“계약서는?”</td><td>“1장짜리 표준 계약서 있습니다. <strong>세팅 9.9만(착수금 5만·잔금 4.9만), 수정 2회, 1주 A/S</strong>, 월 구독은 언제든 해지 가능 — 이 세 줄이 전부입니다.”</td></tr></tbody></table></div>
+<hr/>
+<h2 id="6-데모가-실패했을-때-플랜-b">6. 데모가 실패했을 때 (플랜 B)</h2>
+<div class="tablewrap"><table><thead><tr><th>상황</th><th>대응</th></tr></thead><tbody><tr><td>인터넷이 안 터짐</td><td><strong>스크린샷</strong>을 보여줍니다(<code>screenshots/v2-coupon-clock.png</code> + <code>01~04</code>). “현장에서 이렇게 보입니다”로 충분.</td></tr><tr><td>시트 로딩이 느림</td><td>쿠폰만 먼저 (데모 모드) → “시트는 제가 링크로 보내드릴게요” 로 넘기고 <strong>숫자 이야기</strong>를 먼저</td></tr><tr><td><strong>Gemini 초안이 안 뜸</strong></td><td>미리 만들어 둔 <strong>AI 답글 스크린샷</strong>(탭3 E열)을 보여주고, “현장 와이파이 때문에 지금은 안 뜨는데, 세팅하면 자동으로 뜹니다”로 넘김. (키·모델 문제면 그 자리에서 메뉴 ⑦로 확인)</td></tr><tr><td>사장님이 폰을 안 만짐</td><td>판매자가 대신 눌러도 됩니다. 단 <strong>“직원 확인” 버튼은 꼭 ‘이건 직원만 누른다’고 설명</strong>하고 누르기</td></tr><tr><td>쿠폰이 이미 사용 상태</td><td>페이지 하단 <code>데모 초기화</code> → 처음부터 다시</td></tr><tr><td>시계가 안 움직임</td><td>그건 브라우저 절전/백그라운드. 화면을 한 번 터치하고 5초 보여주면 다시 흐릅니다</td></tr></tbody></table></div>
+<hr/>
+<h2 id="7-데모-중-절대-하지-말-것">7. 데모 중 절대 하지 말 것</h2>
+<ul>
+<li>기능을 <strong>먼저</strong> 설명하기 (→ 항상 사장님의 문제 → 화면 → 숫자 순서)</li>
+<li>“AI가 자동으로 다 해줍니다” 같은 <strong>과장</strong> (→ 실제로 되는 것만: 브리핑·경고·<strong>답글 초안</strong>·발급/사용 카운트·시계)</li>
+<li>답글 초안을 <strong>완성본</strong>처럼 말하기 (→ “초안, 마지막 한 줄은 사장님”)</li>
+<li>다른 매장 데이터 보여주기 (→ 매장명만 바꾼 내 사본만)</li>
+<li>가격을 <strong>두 번</strong> 말하기 (→ 한 번 말하고, 반론이 나올 때만 다시)</li>
+<li>그 자리에서 <strong>계약서 작성까지 밀어붙이기</strong> (→ 착수금 5만 원 + 내일 아침 브리핑이 훨씬 잘 열립니다)</li>
+</ul>
+<hr/>
+<h2 id="8-데모-후-24시간-이게-매출을-만든다">8. 데모 후 24시간 (이게 매출을 만든다)</h2>
+<div class="tablewrap"><table><thead><tr><th>시점</th><th>할 일</th></tr></thead><tbody><tr><td>그 자리</td><td>명함 QR + “내일 8시에 브리핑 보내드릴게요” 한마디</td></tr><tr><td>당일 20:00</td><td>문자: “오늘 뵙고 왔습니다. 내일 아침 8시에 브리핑 메일 보내드립니다. — 오토툴즈랩”</td></tr><tr><td>다음날 08:05</td><td>첫 브리핑 발송 (샘플 데이터라도 <strong>매장명·광고비는 실제 값</strong>으로)</td></tr><tr><td>다음날 10:00</td><td>문자: “브리핑 받으셨죠? 빨간 칸 하나만 보시면 됩니다. 세팅 시작할까요? 착수금 5만 원이면 됩니다.”</td></tr><tr><td>3일 뒤</td><td>“이번 주 3일 중 기준 미달 1일이었습니다. 세팅하면 이런 게 자동으로 잡힙니다.”</td></tr><tr><td>1주 뒤</td><td>“그동안 올라온 리뷰 5건 중 2건이 3점 이하입니다. 답글 초안만 보내드려도 됩니다.”</td></tr></tbody></table></div>
+<hr/>
+<h2 id="9-문자-템플릿-복붙용">9. 문자 템플릿 (복붙용)</h2>
+<p><strong>① 데모 당일 저녁</strong></p>
+<div class="codeblock"><div class="cb-head"><span class="lang">text</span><button class="copy" type="button">복사</button></div><pre><code>사장님, 오늘 시간 내주셔서 감사합니다.
+말씀드린 매출 관제탑, 내일 아침 8시에 브리핑 메일로 보내드리겠습니다.
+광고비 3종(네이버/인스타/당근)만 알려주시면 바로 세팅 가능합니다.
+사장님은 마감 때 숫자 4칸, 30초만 넣으시면 됩니다.
+- 오토툴즈랩</code></pre></div>
+<p><strong>② 다음날 오전</strong></p>
+<div class="codeblock"><div class="cb-head"><span class="lang">text</span><button class="copy" type="button">복사</button></div><pre><code>[관제탑] 오늘 브리핑 보내드렸습니다.
+빨간 칸 = 기준(300%) 미달한 날입니다. 이런 날만 잡아도 광고비가 남습니다.
+리뷰 답글 초안도 자동으로 만들어 드립니다.
+세팅 9.9만 원(착수금 5만), 내일부터 매일 아침 브리핑 시작합니다.</code></pre></div>
+<p><strong>③ 3일 뒤 팔로업</strong></p>
+<div class="codeblock"><div class="cb-head"><span class="lang">text</span><button class="copy" type="button">복사</button></div><pre><code>사장님, 지난주 브리핑 3일치 중에 기준 미달 1일 있었습니다.
+이번 주는 그 날 광고를 줄이는 것만으로 몇만 원 아끼실 수 있어요.
+세팅 도와드릴까요?</code></pre></div>
+<hr/>
+<h2 id="10-부록-탭별-한-줄-세일즈-문장">10. 부록 — 탭별 “한 줄 세일즈 문장”</h2>
+<div class="tablewrap"><table><thead><tr><th>탭</th><th>사장님께 던지는 문장</th></tr></thead><tbody><tr><td>1. 일일 ROAS 대시보드</td><td>“광고비 대비 얼마 남았는지, <strong>어제 몇 %였는지 바로 아시나요?</strong>”</td></tr><tr><td>2. 경쟁사 &amp; 플레이스 순위</td><td>“옆집이 리뷰 이벤트 시작한 거, <strong>언제 아셨어요?</strong>”</td></tr><tr><td>3. 리뷰 방어 &amp; CS 대장</td><td>“1점 리뷰에 답글 <strong>며칠 만에</strong> 다셨어요? (3일 넘으면 손님 10명이 봅니다)”</td></tr><tr><td>4. 가맹점 건강검진표</td><td>“지점 중에 <strong>릴스 안 올리는 곳</strong>, 지금 바로 아시나요?”</td></tr></tbody></table></div>
+<hr/>
+<h2 id="11-데모-리허설-체크-3분-타이머-재고-2번">11. 데모 리허설 체크 (3분 타이머 재고 2번)</h2>
+<div class="tablewrap"><table><thead><tr><th>구간</th><th>보여줄 것</th><th>걸리는 시간</th></tr></thead><tbody><tr><td>0:00~0:20</td><td>질문 한 개 (광고 보고 온 손님 수 아세요?)</td><td>20초</td></tr><tr><td>0:20~0:45</td><td><code>쿠폰 받기</code> → 코드·바코드·<strong>움직이는 시계</strong></td><td>25초</td></tr><tr><td>0:45~1:10</td><td>직원 확인 → 사용 처리 → 시트 +1</td><td>25초</td></tr><tr><td>1:10~1:40</td><td><strong>4칸 입력</strong> → ROAS 자동</td><td>30초</td></tr><tr><td>1:40~2:00</td><td>이달 누적 / 최근 7일 카드</td><td>20초</td></tr><tr><td>2:00~2:20</td><td>경쟁사 표 (격차·279일)</td><td>20초</td></tr><tr><td>2:20~2:35</td><td>리뷰 붙여넣기 → <strong>AI 초안 3초</strong></td><td>15초</td></tr><tr><td>2:35~3:00</td><td>가격 한 번 + 오늘/내일 선택</td><td>25초</td></tr></tbody></table></div>
+<hr/>
+<h2 id="5-부록">5. 부록</h2>
+<div class="tablewrap"><table><thead><tr><th>파일</th><th>용도</th></tr></thead><tbody><tr><td><code>sales-tower-mvp.xlsx</code></td><td>구글시트 원본 (4탭 · 수식 · 조건부서식 · 샘플 14일)</td></tr><tr><td><code>sheets-design.md</code></td><td>셀 배치·수식 복붙용 설계표</td></tr><tr><td><code>Code.gs</code> / <code>appsscript.json</code></td><td>Apps Script 본문 / 매니페스트(Asia/Seoul·웹앱 전체 공개)</td></tr><tr><td><code>secret-coupon.html</code></td><td>손님용 쿠폰 페이지 (발급/사용 + 실시간 시계)</td></tr><tr><td><code>demo-script.md</code></td><td>3분 데모 시나리오 (반론 대응·문자 템플릿 포함)</td></tr><tr><td><code>build_xlsx.py</code> · <code>verify_xlsx.py</code> · <code>test_gas.py</code> · <code>tests/harness.js</code></td><td>생성·검증 스크립트</td></tr><tr><td><code>screenshots/v2-coupon-clock.png</code></td><td>390×844 실측 (시계·발급 화면)</td></tr></tbody></table></div>
+<p><strong>라이브 데모</strong> — https://alstjry02.github.io/coupon-demo/ · 폰 크기 미리보기 https://alstjry02.github.io/coupon-demo/qa.html <strong>이 문서의 웹 버전</strong> — https://alstjry02.github.io/coupon-demo/guide.html</p>
+<blockquote><p>⚠️ 실제 운영 전 반드시 바꿀 것: <code>CFG.SECRET</code>(쿠폰 보안키), <code>CFG.MAIL_TO</code>(브리핑 수신), <code>CFG.GEMINI_API_KEY</code>(AI 답글).</p><p>이 문서의 값은 모두 플레이스홀더입니다.</p></blockquote></main>
+    <div class="foot">AutoTools Lab · 2026-12-14 · 이 페이지는 검색에 노출되지 않습니다(noindex).<br>
+      API 키·개인정보는 플레이스홀더로만 표시됩니다.</div>
+  </div>
+<script>
+document.querySelectorAll('.codeblock').forEach(function (block) {
+  var btn = block.querySelector('.copy');
+  var code = block.querySelector('pre code');
+  if (!btn || !code) return;
+  btn.addEventListener('click', function () {
+    var text = code.textContent;
+    var done = function () {
+      btn.textContent = '복사 완료';
+      btn.classList.add('done');
+      setTimeout(function () { btn.textContent = '복사'; btn.classList.remove('done'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>

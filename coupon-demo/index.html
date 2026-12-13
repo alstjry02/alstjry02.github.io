@@ -8,8 +8,8 @@
 <title>첫 방문 시크릿 쿠폰 · 실전 매출 관제탑</title>
 <style>
   /* ─────────────────────────────────────────────
-     실전 매출 관제탑 · 시크릿 쿠폰 (단일 파일)
-     인스타/당근 광고 → 이 페이지 → 직원 확인 → 구글시트 +1
+     실전 매출 관제탑 · 시크릿 쿠폰 v2.0 (단일 파일)
+     인스타/당근 광고 → 이 페이지 → [발급 +1] → 직원 확인 [사용 +1] → 구글시트
      ───────────────────────────────────────────── */
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
@@ -22,13 +22,13 @@
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
     background:radial-gradient(120% 80% at 50% 0%, #1B2B44 0%, var(--bg2) 38%, var(--bg1) 100%);
     color:#fff; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:calc(22px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+    padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
     -webkit-font-smoothing:antialiased;
   }
   .wrap{width:100%;max-width:420px;margin:auto 0}
 
   /* 헤더 */
-  .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
   .brand .lab{font-size:11px;letter-spacing:.14em;color:#8FA2BC;font-weight:600}
   .brand .live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:#8FA2BC;
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);padding:4px 9px;border-radius:999px}
@@ -36,7 +36,7 @@
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,184,134,.55)}70%{box-shadow:0 0 0 7px rgba(18,184,134,0)}100%{box-shadow:0 0 0 0 rgba(18,184,134,0)}}
 
   .store{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
-  .store-sub{font-size:12.5px;color:#93A4BC;margin-bottom:18px}
+  .store-sub{font-size:12.5px;color:#93A4BC;margin-bottom:16px}
 
   /* 쿠폰 카드 */
   .coupon{
@@ -51,9 +51,9 @@
   .coupon::before{left:-13px}
   .coupon::after{right:-13px}
 
-  .cp-top{padding:22px 22px 14px;background:linear-gradient(180deg,#FFF8E8 0%,#FFFFFF 75%)}
+  .cp-top{padding:20px 22px 12px;background:linear-gradient(180deg,#FFF8E8 0%,#FFFFFF 75%)}
   .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#8A6A00;
-    background:#FFE9A8;padding:4px 9px;border-radius:6px;margin-bottom:10px}
+    background:#FFE9A8;padding:4px 9px;border-radius:6px;margin-bottom:9px}
   .cp-title{font-size:15px;font-weight:700;color:#5B6675;letter-spacing:-.01em}
   .cp-benefit{font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:6px 0 6px;color:#101B2D}
   .cp-sub{font-size:12.5px;color:var(--muted);line-height:1.5}
@@ -62,18 +62,32 @@
   .dash span{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fff;
     padding:0 8px;font-size:12px;color:#C7CFDA}
 
-  .cp-bottom{padding:16px 22px 22px;background:var(--paper2)}
-  .code-lab{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#98A3B3;margin-bottom:6px}
+  .cp-bottom{padding:14px 22px 16px;background:var(--paper2)}
+  .code-lab{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#98A3B3;margin-bottom:5px}
   .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:23px;font-weight:800;
     letter-spacing:.10em;color:#101B2D}
   .code.dim{color:#C9D1DC;letter-spacing:0;font-size:15px;font-weight:700}
-  .barcode{margin-top:12px;height:46px;display:flex;gap:2px;align-items:stretch;opacity:.92}
+  .barcode{margin-top:10px;height:42px;display:flex;gap:2px;align-items:stretch;opacity:.92}
   .barcode i{display:block;background:#101B2D;border-radius:.5px}
-  .valid{margin-top:10px;font-size:11.5px;color:#8A94A3;display:flex;justify-content:space-between;gap:8px}
+  .valid{margin-top:9px;font-size:11.5px;color:#8A94A3;display:flex;justify-content:space-between;gap:8px}
   .valid b{color:#5C6878}
 
+  /* 실시간 디지털 시계 — 캡처 화면 판별용 */
+  .clock{
+    margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#0F1B2C;border:1px solid #1E2E45;border-radius:10px;padding:8px 11px;
+  }
+  .clock .clk-lab{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.10em;color:#7E93AE;font-weight:700}
+  .clock .clk-lab .d{width:5px;height:5px;border-radius:50%;background:#2FE0A4;animation:pulse 1.4s infinite}
+  .clock .clk-val{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13px;font-weight:800;color:#DFF7EE;letter-spacing:.04em;
+    font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+  }
+  .clock .clk-val .sec{color:#2FE0A4}
+
   /* 상태 칩 */
-  .chip{display:none;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px;margin-top:14px}
+  .chip{display:none;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px;margin-top:13px}
   .chip.ok{display:flex;background:rgba(18,184,134,.12);color:#7BE3BE;border:1px solid rgba(18,184,134,.35)}
   .chip.warn{display:flex;background:rgba(245,179,1,.12);color:#FFD576;border:1px solid rgba(245,179,1,.35)}
 
@@ -88,14 +102,13 @@
   .btn[disabled]{opacity:.45;box-shadow:none}
   .btn.ghost{
     background:transparent;color:#B9C6D8;border:1.5px dashed rgba(255,255,255,.22);box-shadow:none;
-    font-size:13.5px;font-weight:700;padding:14px;
+    font-size:13.5px;font-weight:700;padding:13px;
   }
   .btn.ghost:active{background:rgba(255,255,255,.04)}
-  .stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-  .hint{font-size:11px;color:#7D8CA3;text-align:center;margin-top:10px;line-height:1.6}
+  .stack{display:flex;flex-direction:column;gap:9px;margin-top:14px}
 
   /* 사용 완료 스탬프 */
-  .stamp{display:none;margin-top:14px;align-items:center;gap:10px;
+  .stamp{display:none;margin-top:13px;align-items:center;gap:10px;
     background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:14px;padding:12px 14px}
   .stamp.on{display:flex;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
   @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
@@ -104,11 +117,11 @@
   .stamp .d{font-size:11px;color:#8FA2BC;margin-top:2px}
 
   /* 동기화 패널 */
-  .sync{display:none;margin-top:12px;background:rgba(8,17,30,.72);border:1px solid rgba(255,255,255,.10);
-    border-radius:16px;padding:14px;backdrop-filter:blur(6px)}
+  .sync{display:none;margin-top:11px;background:rgba(8,17,30,.72);border:1px solid rgba(255,255,255,.10);
+    border-radius:16px;padding:13px 14px;backdrop-filter:blur(6px)}
   .sync.on{display:block}
-  .sync h4{font-size:11px;letter-spacing:.1em;color:#8FA2BC;font-weight:700;margin-bottom:10px}
-  .step{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#7E8EA6;padding:5px 0;opacity:.35;transition:.3s}
+  .sync h4{font-size:11px;letter-spacing:.1em;color:#8FA2BC;font-weight:700;margin-bottom:9px}
+  .step{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#7E8EA6;padding:4px 0;opacity:.35;transition:.3s}
   .step.on{opacity:1;color:#D6E2F2}
   .step .b{width:16px;height:16px;border-radius:50%;border:1.5px solid #3A4B66;display:grid;place-items:center;flex:0 0 auto}
   .step.on .b{border-color:var(--accent);background:var(--accent)}
@@ -124,8 +137,9 @@
     border-top:1px solid rgba(255,255,255,.10);animation:up .28s ease}
   @keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
   .sheet-card h3{font-size:16px;font-weight:800;margin-bottom:6px}
-  .sheet-card p{font-size:12.5px;color:#93A4BC;line-height:1.6;margin-bottom:16px}
-  .sheet-card .who{font-size:12px;color:#C9D6E6;background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+  .sheet-card p{font-size:12.5px;color:#93A4BC;line-height:1.6;margin-bottom:14px}
+  .sheet-card .who{font-size:12px;color:#C9D6E6;background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+  .sheet-card .who .t{font-size:11px;color:#8FA2BC;margin-top:6px}
   .sheet-actions{display:flex;gap:10px}
   .sheet-actions .btn{flex:1}
   .cancel{background:rgba(255,255,255,.08);color:#C9D6E6;box-shadow:none}
@@ -138,9 +152,9 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
   /* 푸터 */
-  .foot{margin-top:20px;text-align:center;font-size:10.5px;color:#5E6E86;line-height:1.9}
+  .foot{margin-top:16px;text-align:center;font-size:10.5px;color:#5E6E86;line-height:1.9}
   .foot a{color:#7D8CA3;text-decoration:none;border-bottom:1px solid rgba(125,140,163,.4)}
-  .demo-badge{display:none;margin:12px auto 0;width:fit-content;font-size:10.5px;color:#FFCF6B;
+  .demo-badge{display:none;margin:10px auto 0;width:fit-content;font-size:10.5px;color:#FFCF6B;
     background:rgba(245,179,1,.10);border:1px solid rgba(245,179,1,.32);padding:5px 10px;border-radius:999px}
   .demo-badge.on{display:block}
 
@@ -176,6 +190,10 @@
         <span id="validText">유효기간 <b>발급 후 7일</b></span>
         <span id="issueText"></span>
       </div>
+      <div class="clock">
+        <span class="clk-lab"><span class="d"></span>LIVE TIME</span>
+        <span class="clk-val" id="clock">0000.00.00 00:00:00</span>
+      </div>
     </div>
   </div>
 
@@ -197,15 +215,16 @@
   <!-- 동기화 -->
   <div class="sync" id="sync">
     <h4>관제탑 반영</h4>
-    <div class="step" id="s1"><span class="b"></span><span>쿠폰 코드 확인</span></div>
+    <div class="step" id="s1"><span class="b"></span><span id="s1text">쿠폰 코드 확인 · 발급 기록</span></div>
     <div class="step" id="s2"><span class="b"></span><span>사용 처리 (직원 확인)</span></div>
-    <div class="step" id="s3"><span class="b"></span><span id="s3text">일일 ROAS 대시보드 · 쿠폰 사용 객수 +1</span></div>
+    <div class="step" id="s3"><span class="b"></span><span id="s3text">일일 ROAS 대시보드 · 쿠폰 사용 +1</span></div>
   </div>
 
   <div class="demo-badge" id="demoBadge">데모 모드 — 실제 구글시트에는 기록되지 않습니다</div>
 
   <div class="foot">
     <div>본 쿠폰은 1인 1회, 다른 할인과 중복 사용할 수 없습니다.</div>
+    <div>위 시계가 멈춰 있으면 캡처한 화면입니다. 직원이 현재 시각과 맞는지 확인합니다.</div>
     <div id="resetWrap" style="display:none"><a href="#" id="resetLink">데모 초기화 (처음부터 다시)</a></div>
   </div>
 </div>
@@ -214,8 +233,11 @@
 <div class="sheet" id="sheet">
   <div class="sheet-card">
     <h3>직원 확인 : 쿠폰 사용 완료</h3>
-    <p>손님 화면의 쿠폰 코드를 확인한 뒤 눌러주세요.<br>누르면 <b>되돌릴 수 없습니다.</b></p>
-    <div class="who">쿠폰 코드 · <b id="sheetCode">-</b></div>
+    <p>손님 화면의 쿠폰 코드와 <b>아래 시계가 실제 시각과 같은지</b> 확인한 뒤 눌러주세요.<br>누르면 <b>되돌릴 수 없습니다.</b></p>
+    <div class="who">
+      쿠폰 코드 · <b id="sheetCode">-</b>
+      <div class="t">현재 시각 · <span id="sheetClock">-</span></div>
+    </div>
     <div class="sheet-actions">
       <button class="btn cancel" id="cancelBtn">취소</button>
       <button class="btn danger" id="confirmBtn">사용 처리</button>
@@ -241,10 +263,11 @@
     days:     parseInt(q.get('days') || '7', 10)
   };
 
-  var KEY = 'st_coupon_v1';
+  var KEY = 'st_coupon_v2';
   var el = function (id) { return document.getElementById(id); };
   var body = document.body;
-  var state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false, count: 0 };
+  var state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false,
+                issued: 0, usedCount: 0, synced: false, row: 0 };
 
   // ── 저장/복원 ─────────────────────────────────────────────────────────
   function load() {
@@ -253,6 +276,27 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
+
+  // ── 실시간 디지털 시계 (초 단위) ──────────────────────────────────────
+  var lastSec = '';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function nowText(d) {
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' +
+           pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function tickClock() {
+    var d = new Date();
+    var txt = nowText(d);
+    if (txt !== lastSec) {
+      lastSec = txt;
+      var head = txt.slice(0, 19 - 2);
+      el('clock').innerHTML = head + '<span class="sec">' + pad(d.getSeconds()) + '</span>';
+      var sc = el('sheetClock');
+      if (sc) sc.textContent = txt;
+    }
+  }
+  tickClock();
+  setInterval(tickClock, 250);
 
   // ── 쿠폰 코드 생성 (혼동 문자 제외) ───────────────────────────────────
   function makeCode() {
@@ -293,7 +337,7 @@
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(t._h);
-    t._h = setTimeout(function () { t.classList.remove('on'); }, 2400);
+    t._h = setTimeout(function () { t.classList.remove('on'); }, 2600);
   }
 
   // ── 화면 상태 ─────────────────────────────────────────────────────────
@@ -315,7 +359,7 @@
       el('stamp').classList.add('on');
       el('stampDesc').textContent = '관제탑에 기록되었습니다 · ' + fmtTime(state.usedAt);
       el('validText').innerHTML = '사용 완료 <b>' + fmtDate(state.usedAt) + '</b>';
-      el('issueText').textContent = state.count ? '오늘 누적 ' + state.count + '명' : '';
+      el('issueText').textContent = state.usedCount ? '오늘 사용 ' + state.usedCount + '명' : '';
     } else if (state.code) {
       body.dataset.state = 'issued';
       el('code').textContent = state.code;
@@ -324,9 +368,11 @@
       el('getBtn').style.display = 'none';
       el('staffBtn').style.display = '';
       el('chip').className = 'chip ok';
-      el('chip').textContent = '발급 완료 · 직원에게 이 화면을 보여주세요';
+      el('chip').textContent = state.synced
+        ? '발급 완료 · 관제탑에 기록되었습니다 (오늘 ' + (state.issued || 1) + '번째)'
+        : '발급 완료 · 직원에게 이 화면을 보여주세요';
       el('validText').innerHTML = '유효기간 <b>D-' + daysLeft() + '</b>';
-      el('issueText').textContent = fmtDate(state.issuedAt) + ' 발급';
+      el('issueText').textContent = fmtTime(state.issuedAt) + ' 발급';
     } else {
       body.dataset.state = 'idle';
       el('code').textContent = '쿠폰 받기를 눌러주세요';
@@ -348,28 +394,58 @@
   }
   function fmtTime(ts) {
     var d = new Date(ts);
-    var p = function (n) { return (n < 10 ? '0' : '') + n; };
-    return p(d.getHours()) + ':' + p(d.getMinutes());
+    return pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
-  // ── 쿠폰 받기 ─────────────────────────────────────────────────────────
+  // ── 쿠폰 받기 = 발급 기록 (M열 +1) ────────────────────────────────────
   el('getBtn').addEventListener('click', function () {
     if (state.busy) return;
     state.busy = true;
     state.code = makeCode();
     state.issuedAt = Date.now();
     state.used = false;
+    state.synced = false;
+    el('getBtn').disabled = true;
+    el('getBtn').textContent = '발급 중…';
     save();
     render();
-    if (navigator.vibrate) navigator.vibrate(12);
-    toast('쿠폰이 발급되었습니다');
-    state.busy = false;
+
+    var job = CONFIG.demo ? demoIssue() : sendGAS('issue', { code: state.code, store: CONFIG.store });
+
+    job.then(function (res) {
+      state.busy = false;
+      el('getBtn').disabled = false;
+      el('getBtn').textContent = '쿠폰 받기';
+      state.row = (res && res.row) || 0;
+      if (res && res.ok !== false) {
+        state.synced = true;
+        state.issued = res.count || 1;
+        save();
+        render();
+        syncSteps([1]);
+        toast('쿠폰 발급 완료 · 관제탑 발급 ' + state.issued + '명');
+      } else {
+        save();
+        render();
+        var why = (res && res.message) ? res.message : '전송 실패';
+        toast(why + ' — 직원에게 코드를 보여주세요');
+      }
+      if (navigator.vibrate) navigator.vibrate(12);
+    }).catch(function () {
+      state.busy = false;
+      el('getBtn').disabled = false;
+      el('getBtn').textContent = '쿠폰 받기';
+      save();
+      render();
+      toast('발급 기록 실패 — 직원에게 코드를 보여주세요');
+    });
   });
 
   // ── 직원 확인 (2중 터치 방지) ─────────────────────────────────────────
   el('staffBtn').addEventListener('click', function () {
     if (state.used || state.busy) { toast('이미 사용 처리된 쿠폰입니다'); return; }
     el('sheetCode').textContent = state.code;
+    el('sheetClock').textContent = nowText(new Date());
     el('sheet').classList.add('on');
   });
   el('cancelBtn').addEventListener('click', function () { el('sheet').classList.remove('on'); });
@@ -381,14 +457,14 @@
     redeem();
   });
 
-  // ── 서버 전송 (GAS) / 데모 시뮬레이션 ─────────────────────────────────
+  // ── 사용 처리 = 사용 기록 (G열 +1) ────────────────────────────────────
   function redeem() {
     state.busy = true;
     el('staffBtn').disabled = true;
     el('staffBtn').textContent = '반영 중…';
-    showSync(1);
+    syncSteps([1, 2]);
 
-    var job = CONFIG.demo ? demoRedeem() : sendRedeem(state.code);
+    var job = CONFIG.demo ? demoUse() : sendGAS('use', { code: state.code, store: CONFIG.store });
 
     job.then(function (res) {
       if (!res || res.ok === false) {
@@ -397,13 +473,13 @@
         el('staffBtn').textContent = '직원 확인 : 쿠폰 사용 완료';
         el('sync').classList.remove('on');
         var msg = (res && res.message) ? res.message : '전송에 실패했습니다. 다시 시도해 주세요.';
-        if (res && res.already) { markUsed(0); toast(msg); }
+        if (res && res.already) { markUsed(res.used || 0, res); toast(msg); }
         else toast(msg + ' (재시도 가능)');
         return;
       }
-      if (res.already) { markUsed(res.count || 0); toast('이미 사용 처리된 쿠폰입니다'); return; }
-      markUsed(res.count || 0, res);
-    }).catch(function (err) {
+      if (res.already) { markUsed(res.used || 0, res); toast('이미 사용 처리된 쿠폰입니다'); return; }
+      markUsed(res.used || 0, res);
+    }).catch(function () {
       state.busy = false;
       el('staffBtn').disabled = false;
       el('staffBtn').textContent = '직원 확인 : 쿠폰 사용 완료';
@@ -411,49 +487,58 @@
     });
   }
 
-  function showSync(step) {
+  function syncSteps(list) {
     el('sync').classList.add('on');
-    el('s1').classList.add('on');
-    if (step >= 2) setTimeout(function () { el('s2').classList.add('on'); }, 260);
+    list.forEach(function (n, i) {
+      setTimeout(function () { el('s' + n).classList.add('on'); }, i * 240);
+    });
   }
 
   function markUsed(count, res) {
     state.used = true;
     state.usedAt = Date.now();
-    state.count = count || state.count;
+    state.usedCount = count || state.usedCount;
     state.busy = false;
     save();
     el('sync').classList.add('on');
+    if (res && res.row) {
+      el('s3text').textContent = '일일 ROAS 대시보드 ' + res.row + '행 · 쿠폰 사용 G +1';
+    }
     el('s1').classList.add('on');
     el('s2').classList.add('on');
-    if (res && res.row) {
-      el('s3text').textContent = '일일 ROAS 대시보드 J' + res.row + '행 · 쿠폰 사용 객수 +1';
-    }
     el('s3').classList.add('on');
     setTimeout(function () {
       el('s3').classList.add('row-blink');
       render();
       if (navigator.vibrate) navigator.vibrate([9, 40, 9]);
-    }, 520);
+    }, 420);
     toast('사용 처리 완료 · 관제탑 반영');
   }
 
-  // 데모: 서버 없이 같은 흐름을 시뮬레이션
-  function demoRedeem() {
+  // ── 데모: 서버 없이 같은 흐름을 시뮬레이션 ────────────────────────────
+  function demoIssue() {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ ok: true, demo: true, action: 'issue', count: 34, row: 27, date: '2026-12-14' });
+      }, 700);
+    });
+  }
+  function demoUse() {
     return new Promise(function (resolve) {
       setTimeout(function () {
         var n = 18 + (parseInt(state.code.slice(-2), 36) % 7);
-        resolve({ ok: true, demo: true, count: n, row: 26, date: '2026-12-13' });
+        resolve({ ok: true, demo: true, action: 'use', used: n, issued: 34, count: n,
+                  row: 27, date: '2026-12-14' });
       }, 850);
     });
   }
 
   // 실제 전송: Apps Script 는 CORS 헤더를 직접 못 붙이므로
   // ① text/plain 으로 preflight 회피 → ② 실패 시 no-cors 로 한 번 더
-  function sendRedeem(code) {
-    var payload = JSON.stringify({
-      token: CONFIG.token, action: 'redeem', code: code, store: CONFIG.store
-    });
+  function sendGAS(action, extra) {
+    var payload = JSON.stringify(Object.assign({
+      token: CONFIG.token, action: action, ts: new Date().toISOString()
+    }, extra || {}));
     var opts = {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -478,12 +563,17 @@
   // ── 데모 초기화 ───────────────────────────────────────────────────────
   el('resetLink').addEventListener('click', function (e) {
     e.preventDefault();
-    state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false, count: 0 };
+    state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false,
+              issued: 0, usedCount: 0, synced: false, row: 0 };
     try { localStorage.removeItem(KEY); } catch (err) {}
     el('sync').classList.remove('on');
     ['s1', 's2', 's3'].forEach(function (id) { el(id).classList.remove('on', 'row-blink'); });
     el('stamp').classList.remove('on');
     el('chip').className = 'chip';
+    el('getBtn').disabled = false;
+    el('getBtn').textContent = '쿠폰 받기';
+    el('staffBtn').disabled = false;
+    el('staffBtn').textContent = '직원 확인 : 쿠폰 사용 완료';
     render();
     toast('데모를 처음 상태로 되돌렸습니다');
   });
@@ -492,7 +582,8 @@
   load();
   // 7일 지나면 자동 만료
   if (state.code && !state.used && state.issuedAt && daysLeft() <= 0) {
-    state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false, count: 0 };
+    state = { code: '', issuedAt: 0, used: false, usedAt: 0, busy: false,
+              issued: 0, usedCount: 0, synced: false, row: 0 };
     save();
   }
   render();
