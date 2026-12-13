@@ -498,6 +498,299 @@
     draw();
   }
 
+  /* ─────────────────────── 7. 매장 예상 실수익·마진율 ─────────────────────── */
+  function initMargin() {
+    var rev = $('m_rev');
+    if (!rev) return;
+    var DAYS = 30;
+    var mode = 'rate';
+    var rateWrap = $('m_rate_wrap'), costWrap = $('m_cost_wrap');
+    var rate = $('m_rate'), costIn = $('m_cost');
+    var feeIn = $('m_fee'), rentIn = $('m_rent'), laborIn = $('m_labor'), goalIn = $('m_goal');
+
+    function pct(n) { return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+    function krw(n) { return (n < 0 ? '-' : '') + won(Math.abs(n)) + '원'; }
+    function compact(n) {
+      var a = Math.abs(n);
+      if (a >= 100000000) return (a / 100000000).toFixed(a >= 1000000000 ? 0 : 1).replace(/\.0$/, '') + '억원';
+      if (a >= 10000) return Math.round(a / 10000) + '만원';
+      return won(a) + '원';
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mmode]'), function (b) {
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-mmode');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-mmode]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        var s = num(rev.value);
+        if (mode === 'rate') {
+          rateWrap.style.display = '';
+          costWrap.style.display = 'none';
+          rate.value = (s > 0 && num(costIn.value) > 0) ? +(num(costIn.value) / s * 100).toFixed(1) : 0;
+        } else {
+          rateWrap.style.display = 'none';
+          costWrap.style.display = '';
+          costIn.value = Math.round(s * num(rate.value) / 100);
+        }
+        calc();
+      });
+    });
+
+    function calc() {
+      var sales = Math.max(0, num(rev.value));
+      var rateV = Math.max(0, num(rate.value));
+      var cogs = mode === 'rate' ? sales * rateV / 100 : Math.max(0, num(costIn.value));
+      var feeRate = Math.max(0, num(feeIn.value));
+      var fee = sales * feeRate / 100;
+      var rent = Math.max(0, num(rentIn.value));
+      var labor = Math.max(0, num(laborIn.value));
+      var fixed = rent + labor;
+      var variable = cogs + fee;
+      var net = sales - variable - fixed;
+      var margin = sales > 0 ? net / sales * 100 : 0;
+      var cogsPct = sales > 0 ? cogs / sales * 100 : 0;
+      var contrib = sales > 0 ? 1 - (variable / sales) : 0;
+
+      $('m_net').textContent = won(net);
+      $('m_net').style.color = net < 0 ? '#FF8E76' : '';
+      $('m_margin').textContent = sales > 0 ? pct(margin) : '—';
+      $('m_perday').textContent = krw(net / DAYS);
+      $('m_b_sales').textContent = krw(sales);
+      $('m_b_cogs').textContent = krw(cogs);
+      $('m_cogs_pct').textContent = sales > 0 ? '(매출의 ' + pct(cogsPct) + ')' : '';
+      $('m_b_fee').textContent = krw(fee);
+      $('m_b_rent').textContent = krw(rent);
+      $('m_b_labor').textContent = krw(labor);
+      $('m_b_total').textContent = krw(variable + fixed);
+
+      var total = Math.max(sales, 1);
+      var varP = variable / total * 100, fixP = fixed / total * 100, netP = net / total * 100;
+      $('m_leg_var').textContent = sales > 0 ? pct(varP) : '—';
+      $('m_leg_fix').textContent = sales > 0 ? pct(fixP) : '—';
+      $('m_leg_net').textContent = sales > 0 ? pct(netP) : '—';
+      var bv = varP, bf = fixP, bn = netP;
+      if (bv + bf > 100) { var sc = 100 / (bv + bf); bv *= sc; bf *= sc; bn = 0; }
+      bn = Math.max(0, bn);
+      $('m_bar_var').style.width = bv.toFixed(2) + '%';
+      $('m_bar_fix').style.width = bf.toFixed(2) + '%';
+      $('m_bar_net').style.width = bn.toFixed(2) + '%';
+
+      var bepBar = $('m_bep_bar'), fill = $('m_bep_fill');
+      if (contrib > 0.0001 && sales > 0) {
+        var bepM = fixed / contrib, bepD = bepM / DAYS;
+        $('m_bep_m').textContent = won(bepM);
+        $('m_bep_d').textContent = won(bepD);
+        var bepPct = bepM / sales * 100;
+        fill.style.width = Math.min(100, bepPct).toFixed(2) + '%';
+        bepBar.classList.toggle('over', sales < bepM);
+        $('m_bep_line').innerHTML = sales >= bepM
+          ? '지금 매출이 손익분기보다 <b>' + krw(sales - bepM) + '</b> 많습니다. 매출의 ' + Math.round(bepPct) + '%만 팔아도 본전입니다.'
+          : '지금 매출은 손익분기보다 <b>' + krw(bepM - sales) + '</b> 모자랍니다. 하루 ' + krw((bepM - sales) / DAYS) + '을 더 팔아야 본전입니다.';
+      } else {
+        $('m_bep_m').textContent = '—';
+        $('m_bep_d').textContent = '—';
+        fill.style.width = '0%';
+        bepBar.classList.remove('over');
+        $('m_bep_line').innerHTML = sales > 0
+          ? '원가율과 수수료율의 합이 100%를 넘어 <b>손익분기가 없습니다</b>. 팔수록 손해이니 원가나 수수료를 먼저 점검하세요.'
+          : '매출을 입력하면 손익분기를 계산합니다.';
+      }
+
+      var goal = Math.max(0, num(goalIn.value));
+      var badge = $('m_goal_badge');
+      $('m_goal_show').textContent = goal > 0 ? krw(goal) : '미입력';
+      if (contrib > 0.0001 && goal > 0 && sales > 0) {
+        var needM = (fixed + goal) / contrib, needD = needM / DAYS;
+        $('m_need_m').textContent = won(needM);
+        $('m_need_d').textContent = won(needD);
+        var gap = needM - sales;
+        $('m_gap').textContent = (gap > 0 ? '' : '+') + compact(gap) + (gap > 0 ? ' 부족' : ' 여유');
+        badge.textContent = gap > 0 ? '매출 ' + Math.ceil(gap / needM * 100) + '% 부족' : '이미 목표 달성';
+        badge.className = 'tag ' + (gap > 0 ? 'bad' : 'ok');
+        $('m_goal_line').innerHTML = gap > 0
+          ? '지금 매출보다 <b>하루 ' + krw(gap / DAYS) + '</b>씩 더 팔면 월 ' + krw(goal) + '이 남습니다.'
+          : '지금 매출이 목표에 필요한 매출보다 <b>' + krw(-gap) + '</b> 많습니다.';
+      } else if (contrib > 0.0001 && goal > 0) {
+        $('m_need_m').textContent = '—';
+        $('m_need_d').textContent = '—';
+        $('m_gap').textContent = '—';
+        badge.textContent = '매출 입력 필요';
+        badge.className = 'tag';
+        $('m_goal_line').textContent = '매출을 입력하면 목표에 필요한 매출을 계산합니다.';
+      } else {
+        var needM2 = contrib > 0.0001 ? (fixed + goal) / contrib : 0;
+        $('m_need_m').textContent = needM2 ? won(needM2) : '—';
+        $('m_need_d').textContent = needM2 ? won(needM2 / DAYS) : '—';
+        $('m_gap').textContent = '—';
+        badge.textContent = needM2 ? '목표 미입력' : '계산 불가';
+        badge.className = 'tag';
+        $('m_goal_line').textContent = needM2
+          ? '목표 순수익을 넣으면 필요한 하루 매출을 보여 줍니다. 지금은 ' + won(needM2) + '원(하루 ' + won(needM2 / DAYS) + '원)이면 본전입니다.'
+          : '원가율과 수수료율의 합이 100%를 넘어 계산할 수 없습니다.';
+      }
+
+      function netAt(k) {
+        var s = sales * k;
+        var c = mode === 'rate' ? s * rateV / 100 : cogs;
+        return s - c - (s * feeRate / 100) - fixed;
+      }
+      var rows = '';
+      [0.8, 0.9, 1, 1.1].forEach(function (k) {
+        var s = sales * k, n = netAt(k), r = s > 0 ? n / s * 100 : 0;
+        var lab = k === 1 ? '지금 ' : (k < 1 ? '−' : '+') + Math.round(Math.abs(1 - k) * 100) + '% ';
+        rows += '<tr' + (k === 1 ? ' class="on"' : '') + '><td>' + lab + won(s) + '원</td>'
+          + '<td style="color:' + (n < 0 ? '#C0432B' : 'inherit') + '">' + krw(n) + '</td><td>' + (s > 0 ? pct(r) : '—') + '</td></tr>';
+      });
+      $('m_risk').innerHTML = rows;
+    }
+
+    Array.prototype.forEach.call([rev, rate, costIn, feeIn, rentIn, laborIn, goalIn], function (el) {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    calc();
+  }
+
+  /* ─────────────────────── 8. 부가세·예상 세금 ─────────────────────── */
+  var BRACKETS = [
+    [14000000, 0.06, 0], [50000000, 0.15, 1260000], [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000], [300000000, 0.38, 19940000], [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000], [Infinity, 0.45, 65940000]
+  ];
+  var BR_LABEL = ['1,400만원 이하', '1,400만 ~ 5,000만원', '5,000만 ~ 8,800만원', '8,800만 ~ 1억 5,000만원',
+                  '1억 5,000만 ~ 3억원', '3억 ~ 5억원', '5억 ~ 10억원', '10억원 초과'];
+
+  function initBiztax() {
+    var salesIn = $('b_sales');
+    if (!salesIn) return;
+    var type = 'normal', period = 'month';
+
+    function krw(n) { return (n < 0 ? '-' : '') + won(Math.abs(n)) + '원'; }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bmode]'), function (b) {
+      b.addEventListener('click', function () {
+        type = b.getAttribute('data-bmode');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-bmode]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        calc();
+      });
+    });
+
+    function bracketTable(idx) {
+      var out = '';
+      for (var i = 0; i < BRACKETS.length; i++) {
+        out += '<tr' + (i === idx ? ' class="on"' : '') + '><td>' + BR_LABEL[i] + '</td><td>'
+          + Math.round(BRACKETS[i][1] * 100) + '%</td></tr>';
+      }
+      $('b_brackets').innerHTML = out;
+    }
+
+    function calc() {
+      var mult = period === 'month' ? 12 : (period === 'half' ? 2 : 1);
+      var entered = Math.max(0, num(salesIn.value));
+      var vatIncl = $('b_vat').checked;
+      var annualEntered = entered * mult;
+      var annualGross = vatIncl ? annualEntered : annualEntered * 1.1;
+      var annualSupply = vatIncl ? annualEntered / 1.1 : annualEntered;
+      var purGross = Math.max(0, num($('b_pur').value)) * mult;
+      var purSupply = purGross / 1.1;
+      var vr = parseInt($('b_ind').value, 10) || 15;
+      var cardPct = Math.max(0, Math.min(100, num($('b_cardpct').value)));
+      var expAnnual = Math.max(0, num($('b_exp').value));
+
+      var salesTax, purCredit;
+      if (type === 'normal') {
+        salesTax = annualSupply * 0.10;
+        purCredit = purSupply * 0.10;
+        $('b_l_salestax').textContent = '매출세액 (공급가액 × 10%)';
+        $('b_l_pur').textContent = '매입세액 (매입 공급가액 × 10%)';
+      } else {
+        salesTax = annualGross * vr / 100 * 0.10;
+        purCredit = purGross * 0.005;
+        $('b_l_salestax').textContent = '매출세액 (공급대가 × ' + vr + '% × 10%)';
+        $('b_l_pur').textContent = '매입 공제 (매입액 × 0.5%)';
+      }
+
+      var raw = salesTax - purCredit;
+      var before = Math.max(0, raw);
+      var cardRaw = annualGross * cardPct / 100 * 0.013;
+      var cardCredit = $('b_card').checked ? Math.min(cardRaw, 10000000) : 0;
+      cardCredit = Math.min(cardCredit, before);
+      var exempt = type === 'simple' && annualGross > 0 && annualGross < 48000000;
+      var pay = exempt ? 0 : Math.max(0, before - cardCredit);
+
+      $('b_pay').textContent = won(pay);
+      $('b_sub').innerHTML = (type === 'normal' ? '일반과세자 · 6개월마다 신고' : '간이과세자 · 1월에 연 1회 신고')
+        + '<br>6개월 기준 약 <b>' + won(pay / 2) + '원</b> · 연 매출(공급대가) <b>' + won(annualGross) + '원</b>'
+        + (type === 'simple' ? ' · 부가가치율 ' + vr + '%' : '');
+      $('b_b_gross').textContent = krw(annualGross);
+      $('b_b_supply').textContent = krw(annualSupply);
+      $('b_b_salestax').textContent = krw(salesTax);
+      $('b_b_pur').textContent = (raw < 0 ? '' : '−') + won(purCredit) + '원';
+      $('b_b_card').textContent = cardCredit > 0 ? '−' + won(cardCredit) + '원' : '0원';
+      $('b_b_pay').textContent = krw(pay);
+
+      var alerts = [];
+      if (exempt) {
+        alerts.push('연 매출(공급대가) 4,800만원 미만인 간이과세자라 <b>부가세 납부의무가 면제</b>됩니다(부가가치세법 제69조). 아래 표는 0원으로 표시했습니다.');
+      }
+      if (type === 'simple' && annualGross >= 104000000) {
+        alerts.push('연 매출 1억 400만원 이상이라 <b>다음 해 7월 1일부터 일반과세자로 전환</b>됩니다(부가가치세법 시행령 제109조).');
+      }
+      if (type === 'normal' && annualGross > 0 && annualGross < 104000000) {
+        alerts.push('이 매출 규모는 <b>간이과세자 기준(연 1억 400만원 미만)</b>에 해당합니다. 위에서 ‘간이과세자’를 눌러 납부액을 비교해 보세요.');
+      }
+      if (raw < 0) {
+        alerts.push('매입세액이 매출세액보다 많아 약 <b>' + krw(-raw) + '</b> 환급이 예상됩니다. 카드 발행세액공제는 납부세액이 없어 반영하지 않았습니다.');
+      }
+      if ($('b_card').checked && cardRaw > 10000000) {
+        alerts.push('카드·현금영수증 발행세액공제는 연 <b>1,000만원 한도</b>까지만 공제됩니다(부가가치세법 제46조).');
+      }
+      var box = $('b_alert');
+      if (alerts.length) {
+        box.innerHTML = alerts.join('<br>');
+        box.classList.remove('hide');
+      } else {
+        box.innerHTML = '';
+        box.classList.add('hide');
+      }
+
+      var netAnnual = annualSupply - purSupply - expAnnual;
+      var taxable = Math.max(0, netAnnual);
+      var bi = 0, brk = BRACKETS[0];
+      for (var i = 0; i < BRACKETS.length; i++) {
+        if (taxable <= BRACKETS[i][0]) { bi = i; brk = BRACKETS[i]; break; }
+      }
+      var incomeTax = taxable > 0 ? floor10(Math.max(0, taxable * brk[1] - brk[2])) : 0;
+      var localTax = floor10(incomeTax * 0.1);
+
+      $('b_net').textContent = won(netAnnual);
+      $('b_net').style.color = netAnnual < 0 ? '#C0432B' : '';
+      $('b_bracket').innerHTML = taxable > 0
+        ? BR_LABEL[bi] + '<br><span style="font-size:12px;font-weight:600;color:#6E7888">세율 ' + Math.round(brk[1] * 100) + '%</span>'
+        : '순이익 없음';
+      $('b_i_supply').textContent = krw(annualSupply);
+      $('b_i_pur').textContent = '−' + won(purSupply) + '원';
+      $('b_i_exp').textContent = '−' + won(expAnnual) + '원';
+      $('b_i_net').textContent = krw(netAnnual);
+      $('b_i_tax').textContent = krw(incomeTax);
+      $('b_i_local').textContent = krw(localTax);
+      $('b_i_total').textContent = krw(incomeTax + localTax);
+      bracketTable(taxable > 0 ? bi : -1);
+    }
+
+    $('b_period').addEventListener('change', function () { period = $('b_period').value; calc(); });
+    Array.prototype.forEach.call([salesIn, $('b_pur'), $('b_cardpct'), $('b_exp')], function (el) {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    ['b_vat', 'b_card'].forEach(function (id) { $(id).addEventListener('change', calc); });
+    $('b_ind').addEventListener('change', calc);
+    calc();
+  }
+
   function boot() {
     initSalary();
     initDutch();
@@ -505,6 +798,8 @@
     initSubscription();
     initSns();
     initQr();
+    initMargin();
+    initBiztax();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

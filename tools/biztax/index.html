@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소상공인 부가세 계산기 · 간이과세자·일반과세자 예상 부가세와 종합소득세</title>
+<meta name="description" content="일반과세자·간이과세자별로 2026년 부가가치세법 기준 예상 납부 부가세를 계산하고, 추정 순이익으로 종합소득세 과세표준 구간과 예상 세액까지 참고로 보여 줍니다.">
+<meta name="keywords" content="부가세 계산기, 간이과세자 부가세, 일반과세자 부가세, 소상공인 종합소득세, 부가가치율, 부가세 납부면제">
+<link rel="canonical" href="https://alstjry02.github.io/tools/biztax/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="소상공인 부가세 계산기 · 간이과세자·일반과세자 예상 부가세와 종합소득세">
+<meta property="og:description" content="일반과세자·간이과세자별로 2026년 부가가치세법 기준 예상 납부 부가세를 계산하고, 추정 순이익으로 종합소득세 과세표준 구간과 예상 세액까지 참고로 보여 줍니다.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/biztax/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "소상공인 부가세·예상 세금 계산기", "url": "https://alstjry02.github.io/tools/biztax/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "일반과세자·간이과세자별로 2026년 부가가치세법 기준 예상 납부 부가세를 계산하고, 추정 순이익으로 종합소득세 과세표준 구간과 예상 세액까지 참고로 보여 줍니다.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="biztax">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/margin/">매장 실수익</a><a href="/tools/biztax/" class="on">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🧾 부가세·예상 세금</span>
+<h1>소상공인 부가세 · 예상 세금 계산기</h1>
+<p class="lead">과세유형과 매출·매입만 넣으면 <b>이번에 낼 부가세</b>와 <b>내난 5월 종합소득세</b>가 대략 얼마인지 보여 줍니다. 2026년 기준 부가가치세법·소득세법을 반영했습니다.</p>
+
+<div class="card">
+  <div class="seg">
+    <button data-bmode="normal" class="on" type="button">일반과세자</button>
+    <button data-bmode="simple" type="button">간이과세자</button>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="b_ind">업종 (간이 부가가치율)</label>
+      <select id="b_ind">
+        <option value="15" selected>음식점·카페 · 소매업 (15%)</option>
+        <option value="20">제조업 · 농림어업 (20%)</option>
+        <option value="25">숙박업 (25%)</option>
+        <option value="30">건설·운수·창고·정보통신 · 그 밖의 서비스·미용실 (30%)</option>
+        <option value="40">전문·과학·기술 · 부동산임대 · 금융보험 (40%)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="b_period">매출·매입 입력 기준</label>
+      <select id="b_period">
+        <option value="month" selected>월 매출로 입력</option>
+        <option value="half">6개월(한 과세기간)</option>
+        <option value="year">1년 매출로 입력</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="b_sales">매출액 (원)</label>
+    <input id="b_sales" type="number" inputmode="numeric" min="0" step="10000" value="25000000">
+    <label class="chk wrap" style="margin-top:8px"><input type="checkbox" id="b_vat" checked> 부가세 포함(공급대가)으로 입력 — 카드·현금 매출은 보통 부가세 포함입니다</label>
+  </div>
+  <div class="field">
+    <label for="b_pur">매입액 (원, 부가세 포함 · 세금계산서·카드매출전표 받은 금액)</label>
+    <input id="b_pur" type="number" inputmode="numeric" min="0" step="10000" value="8750000">
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="b_cardpct">카드·현금영수증 매출 비중 (%)</label>
+      <div class="unit-wrap"><input id="b_cardpct" type="number" inputmode="decimal" min="0" max="100" step="5" value="70"><span>%</span></div>
+    </div>
+    <div class="field">
+      <label for="b_exp">연간 필요경비 (원, 매입액 제외)</label>
+      <input id="b_exp" type="number" inputmode="numeric" min="0" step="100000" value="78000000">
+    </div>
+  </div>
+  <label class="chk wrap"><input type="checkbox" id="b_card" checked> 카드·현금영수증 발행세액공제 반영 (소매·음식·숙박 등 소비자 상대 업종)</label>
+</div>
+
+<div class="result" aria-live="polite">
+  <div class="k">연간 예상 납부 부가세</div>
+  <div class="big"><span id="b_pay">—</span><small>원</small></div>
+  <div class="sub" id="b_sub"></div>
+  <table>
+    <tr><td>연 매출 (공급대가)</td><td id="b_b_gross">—</td></tr>
+    <tr><td>공급가액 (부가세 제외)</td><td id="b_b_supply">—</td></tr>
+    <tr><td id="b_l_salestax">매출세액</td><td id="b_b_salestax">—</td></tr>
+    <tr><td id="b_l_pur">매입세액 공제</td><td id="b_b_pur">—</td></tr>
+    <tr><td>카드·현금영수증 발행세액공제</td><td id="b_b_card">—</td></tr>
+    <tr class="tot"><td>연간 예상 납부 부가세</td><td id="b_b_pay">—</td></tr>
+  </table>
+</div>
+
+<div class="note hide" id="b_alert" style="margin-bottom:14px"></div>
+
+<div class="card">
+  <h2>참고 — 예상 종합소득세 (내난 5월)</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="k">추정 연 순이익</div><div class="v"><span id="b_net">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">적용 과세표준 구간</div><div class="v" style="font-size:14px; line-height:1.45"><span id="b_bracket">—</span></div></div>
+  </div>
+  <table class="tbl" style="margin-top:12px">
+    <tbody>
+      <tr><td>연 매출 (공급가액)</td><td id="b_i_supply">—</td></tr>
+      <tr><td>매입액 (공급가액)</td><td id="b_i_pur">—</td></tr>
+      <tr><td>필요경비</td><td id="b_i_exp">—</td></tr>
+      <tr><td>추정 순이익 = 과세표준(소득공제 전)</td><td id="b_i_net">—</td></tr>
+      <tr><td>산출세액 (기본세율)</td><td id="b_i_tax">—</td></tr>
+      <tr><td>지방소득세 (10%)</td><td id="b_i_local">—</td></tr>
+      <tr class="on"><td><b>합계 추정</b></td><td id="b_i_total">—</td></tr>
+    </tbody>
+  </table>
+  <table class="tbl" style="margin-top:12px">
+    <thead><tr><th>과세표준 (2026년 기본세율)</th><th>세율</th></tr></thead>
+    <tbody id="b_brackets"></tbody>
+  </table>
+  <p class="mini" style="margin:10px 0 0">현재 추정 순이익이 들어가는 구간을 초록으로 표시했습니다. 소득공제를 빼지 않은 과세표준이라 실제 세액은 이보다 적은 경우가 많습니다.</p>
+</div>
+
+<div class="note">
+  <b>참고용 추정치이며 실제 신고는 세무사·홈택스 기준</b>으로 확인하세요. 2026년 현행 부가가치세법·소득세법으로 계산했고, 아래 항목은 넣지 않았습니다.<br>
+  · <b>부가세</b> — 일반과세자: 매출세액(공급가액×10%) − 매입세액(매입 공급가액×10%). 간이과세자: 납부세액(공급대가×업종별 부가가치율×10%) − 매입액(공급대가)×0.5%(법 제63조·시행령 제111조). 카드·현금영수증 발행세액공제는 카드·현금영수증 매출×1.3%(연 1,000만원 한도·2026.12.31까지, 법 제46조). 의제매입세액·대손세액·전자신고세액공제·전자세금계산서 발급세액공제·가산세·영세율·면세 매출은 반영하지 않았습니다.<br>
+  · <b>소득세</b> — 연 매출(공급가액) − 매입액(공급가액) − 필요경비를 과세표준으로 보고 기본세율(6~45%)과 지방소득세 10%만 적용했습니다. 인적공제·노란우산공제 등 소득공제, 세액공제·감면, 단순·기준경비율 추계신고, 성실신고, 다른 소득과의 합산은 빠져 있습니다.<br>
+  · 간이과세자는 연 공급대가 4,800만원 미만이면 납부의무가 면제되고(법 제69조), 1억 400만원 이상이면 다음 해 7월부터 일반과세자로 전환됩니다(시행령 제109조).
+</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>간이과세자인데 부가세가 0원으로 나옵니다</dt><dd>간이과세자는 연 공급대가가 4,800만원 미만이면 부가세 납부의무가 면제됩니다(부가가치세법 제69조). 계산기가 면제로 처리해 0원을 표시한 것입니다. 다만 매입처에 세금계산서를 요구할 권리 등 다른 의무는 그대로 남습니다.</dd><dt>간이과세자의 부가가치율은 무엇인가요?</dt><dd>업종별로 정해진 비율을 매출에 곱해 부가세를 매기는 방식입니다(부가가치세법 시행령 제111조). 음식점·소매업 15%, 제조·농업 20%, 숙박업 25%, 건설·운수·정보통신·기타 서비스업 30%, 전문·과학·기술·부동산임대업 40%입니다.</dd><dt>일반과세자와 간이과세자 중 뭐가 유리한가요?</dt><dd>매입 세금계산서가 많으면 일반과세자가, 매입이 적고 매출이 작으면 간이과세자가 유리한 경우가 많습니다. 다만 간이과세자는 매입세액을 0.5%만 공제받고 세금계산서 발급에 제한이 있어 거래처가 사업자일 때는 일반과세자가 낫습니다. 위에서 유형을 바꿔 두 금액을 비교해 보세요.</dd><dt>예상 소득세 금액을 그대로 믿어도 되나요?</dt><dd>참고용 추정치입니다. 인적공제·노란우산공제 같은 소득공제, 세액공제·감면, 단순·기준경비율 추계신고, 다른 소득과의 합산을 반영하지 않았습니다. 실제 신고는 세무사나 홈택스 기준으로 확인하세요.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "간이과세자인데 부가세가 0원으로 나옵니다", "acceptedAnswer": {"@type": "Answer", "text": "간이과세자는 연 공급대가가 4,800만원 미만이면 부가세 납부의무가 면제됩니다(부가가치세법 제69조). 계산기가 면제로 처리해 0원을 표시한 것입니다. 다만 매입처에 세금계산서를 요구할 권리 등 다른 의무는 그대로 남습니다."}}, {"@type": "Question", "name": "간이과세자의 부가가치율은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "업종별로 정해진 비율을 매출에 곱해 부가세를 매기는 방식입니다(부가가치세법 시행령 제111조). 음식점·소매업 15%, 제조·농업 20%, 숙박업 25%, 건설·운수·정보통신·기타 서비스업 30%, 전문·과학·기술·부동산임대업 40%입니다."}}, {"@type": "Question", "name": "일반과세자와 간이과세자 중 뭐가 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "매입 세금계산서가 많으면 일반과세자가, 매입이 적고 매출이 작으면 간이과세자가 유리한 경우가 많습니다. 다만 간이과세자는 매입세액을 0.5%만 공제받고 세금계산서 발급에 제한이 있어 거래처가 사업자일 때는 일반과세자가 낫습니다. 위에서 유형을 바꿔 두 금액을 비교해 보세요."}}, {"@type": "Question", "name": "예상 소득세 금액을 그대로 믿어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "참고용 추정치입니다. 인적공제·노란우산공제 같은 소득공제, 세액공제·감면, 단순·기준경비율 추계신고, 다른 소득과의 합산을 반영하지 않았습니다. 실제 신고는 세무사나 홈택스 기준으로 확인하세요."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

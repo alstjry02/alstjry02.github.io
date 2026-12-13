@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매장 실수익·마진율 계산기 · 손익분기 매출·하루 목표 매출</title>
+<meta name="description" content="월 매출과 원가율, 카드·배달앱 수수료, 임대료·인건비를 넣으면 예상 월 순수익과 순마진율, 손익분기 매출, 목표 순수익에 필요한 하루 평균 매출을 바로 계산합니다. 자영업·소상공인 매장 수익성 점검용.">
+<meta name="keywords" content="매장 실수익, 마진율 계산기, 자영업 순수익, 손익분기점 계산, 배달앱 수수료, 소상공인 원가율">
+<link rel="canonical" href="https://alstjry02.github.io/tools/margin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="매장 실수익·마진율 계산기 · 손익분기 매출·하루 목표 매출">
+<meta property="og:description" content="월 매출과 원가율, 카드·배달앱 수수료, 임대료·인건비를 넣으면 예상 월 순수익과 순마진율, 손익분기 매출, 목표 순수익에 필요한 하루 평균 매출을 바로 계산합니다. 자영업·소상공인 매장 수익성 점검용.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/margin/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "매장 예상 실수익·마진율 계산기", "url": "https://alstjry02.github.io/tools/margin/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "월 매출과 원가율, 카드·배달앱 수수료, 임대료·인건비를 넣으면 예상 월 순수익과 순마진율, 손익분기 매출, 목표 순수익에 필요한 하루 평균 매출을 바로 계산합니다. 자영업·소상공인 매장 수익성 점검용.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="margin">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/margin/" class="on">매장 실수익</a><a href="/tools/biztax/">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🏪 매장 실수익·마진</span>
+<h1>매장 예상 실수익 · 마진율 계산기</h1>
+<p class="lead">월 매출과 원가·수수료·임대료·인건비를 넣으면 <b>정밌 남는 돈</b>이 얼마인지, <b>손익분기 매출</b>과 <b>목표 순수익에 필요한 하루 매출</b>까지 한 번에 보여 줍니다.</p>
+
+<div class="card">
+  <h2>매장 숫자 넣기</h2>
+  <div class="field">
+    <label for="m_rev">월 매출 (원)</label>
+    <input id="m_rev" type="number" inputmode="numeric" min="0" step="10000" value="25000000">
+  </div>
+  <div class="seg">
+    <button data-mmode="rate" class="on" type="button">원가율(%)로 넣기</button>
+    <button data-mmode="cost" type="button">재료비(원)로 넣기</button>
+  </div>
+  <div class="row">
+    <div class="field" id="m_rate_wrap">
+      <label for="m_rate">원가율 (매출 대비 %)</label>
+      <div class="unit-wrap"><input id="m_rate" type="number" inputmode="decimal" min="0" step="0.5" value="35"><span>%</span></div>
+    </div>
+    <div class="field" id="m_cost_wrap" style="display:none">
+      <label for="m_cost">월 재료비 (원)</label>
+      <input id="m_cost" type="number" inputmode="numeric" min="0" step="10000" value="8750000">
+    </div>
+    <div class="field">
+      <label for="m_fee">카드·배달앱 수수료율 (%)</label>
+      <div class="unit-wrap"><input id="m_fee" type="number" inputmode="decimal" min="0" step="0.5" value="5"><span>%</span></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="m_rent">월 임대료·관리비 (원)</label>
+      <input id="m_rent" type="number" inputmode="numeric" min="0" step="10000" value="2000000">
+    </div>
+    <div class="field">
+      <label for="m_labor">인건비·기타 고정비 (원)</label>
+      <input id="m_labor" type="number" inputmode="numeric" min="0" step="10000" value="4500000">
+    </div>
+  </div>
+  <div class="field" style="margin-bottom:0">
+    <label for="m_goal">목표 월 순수익 (선택, 원)</label>
+    <input id="m_goal" type="number" inputmode="numeric" min="0" step="100000" value="10000000">
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div class="k">예상 월 순수익</div>
+  <div class="big"><span id="m_net">—</span><small>원</small></div>
+  <div class="sub">순마진율 <b id="m_margin">—</b> · 하루(30임) <b id="m_perday">—</b></div>
+  <table>
+    <tr><td>월 매출</td><td id="m_b_sales">—</td></tr>
+    <tr><td>재료비(원가) <span id="m_cogs_pct" style="color:#AEBBD0; font-weight:600"></span></td><td id="m_b_cogs">—</td></tr>
+    <tr><td>카드·배달 수수료</td><td id="m_b_fee">—</td></tr>
+    <tr><td>임대료·관리비</td><td id="m_b_rent">—</td></tr>
+    <tr><td>인건비·기타 고정비</td><td id="m_b_labor">—</td></tr>
+    <tr class="tot"><td>변동비 + 고정비 합계</td><td id="m_b_total">—</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>매출에서 돈이 어디로 가나</h2>
+  <div class="mix"><i class="m-var" id="m_bar_var" style="width:0"></i><i class="m-fix" id="m_bar_fix" style="width:0"></i><i class="m-net" id="m_bar_net" style="width:0"></i></div>
+  <div class="legend">
+    <span><i class="v"></i>변동비 <b id="m_leg_var">—</b></span>
+    <span><i class="f"></i>고정비 <b id="m_leg_fix">—</b></span>
+    <span><i class="n"></i>남는 돈 <b id="m_leg_net">—</b></span>
+  </div>
+  <p class="mini" style="margin:10px 0 0">변동비 = 재료비 + 카드·배달 수수료(매출에 비례해 늘어나는 비용), 고정비 = 임대료·관리비 + 인건비·기타. 버을수록 같이 늘지 않는 돈이 순수익입니다.</p>
+</div>
+
+<div class="card">
+  <h2>손익분기점 — 이만큼 팔아야 본전</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="k">월 손익분기 매출</div><div class="v"><span id="m_bep_m">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">일 손익분기 매출(30임)</div><div class="v"><span id="m_bep_d">—</span><small>원</small></div></div>
+  </div>
+  <div class="bar" id="m_bep_bar" style="margin-top:12px"><i id="m_bep_fill" style="width:0"></i></div>
+  <p class="mini" style="margin:8px 0 0" id="m_bep_line">매출을 입력하면 손익분기를 계산합니다.</p>
+</div>
+
+<div class="card">
+  <h2>목표 순수익까지 — 하루 얼마를 팔아야 하나</h2>
+  <span class="tag" id="m_goal_badge">계산 중</span>
+  <div class="stat-grid" style="margin-top:8px">
+    <div class="stat"><div class="k">필요한 월 매출</div><div class="v"><span id="m_need_m">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">필요한 하루 매출</div><div class="v"><span id="m_need_d">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">지금 매출과 차이</div><div class="v" style="font-size:15px"><span id="m_gap">—</span></div></div>
+    <div class="stat"><div class="k">목표 순수익</div><div class="v" style="font-size:15px"><span id="m_goal_show">—</span></div></div>
+  </div>
+  <p class="mini" style="margin:10px 0 0" id="m_goal_line">목표 순수익을 넣으면 필요한 하루 매출을 보여 줍니다.</p>
+</div>
+
+<div class="card">
+  <h2>매출이 줄면 어떻게 되나</h2>
+  <table class="tbl">
+    <thead><tr><th>월 매출</th><th>예상 순수익</th><th>순마진율</th></tr></thead>
+    <tbody id="m_risk"></tbody>
+  </table>
+  <p class="mini" style="margin:10px 0 0">원가율로 넣으면 매출이 줄어도 재료비가 같이 줄고, 재료비(원)로 넣으면 재료비는 그대로라 타격이 더 큽니다.</p>
+</div>
+
+<div class="note">
+  <b>계산 기준</b> — 예상 순수익 = 월 매출 − 재료비(원가) − 카드·배달 수수료 − 임대료·관리비 − 인건비·기타 고정비.
+  손익분기 매출 = 고정비 ÷ (1 − 원가율 − 수수료율), 목표 매출 = (고정비 + 목표 순수익) ÷ (1 − 원가율 − 수수료율), 일 매출은 30임 기준입니다.
+  여기서 나오는 순수익은 <b>부가세·소득세를 빼기 전</b> 금액입니다. 세후로 보려면 부가세·예상 세금 계산기에서 한 번 더 확인하세요.
+  매출을 부가세 포함(공급대가)으로 넣으면 수수료도 부가세 포함 기준으로 계산되므로, 부가세 신고용으로는 부가세 제외 매출로 넣는 편이 마진이 정확합니다.
+</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>예상 월 순수익에는 세금이 빠져 있나요?</dt><dd>빠져 있지 않습니다. 이 계산기의 순수익은 부가세와 종합소득세를 빼기 전 금액입니다. 세후로 보고 싶다면 같은 페이지의 부가세·예상 세금 계산기에 매출과 매입을 넣어 한 번 더 확인하세요.</dd><dt>손익분기 매출은 어떻게 계산하나요?</dt><dd>고정비(임대료·관리비 + 인건비·기타)를 한계이익률로 나눕니다. 한계이익률은 1 − 원가율 − 수수료율입니다. 예를 들어 원가율 35%, 수수료율 5%면 한계이익률 60%이고, 고정비 650만원이면 월 손익분기 매출은 약 1,083만원입니다.</dd><dt>배달앱 수수료는 몇 %로 넣어야 하나요?</dt><dd>배달앱은 중개수수료와 결제·입점 수수료가 따로 붙어 보통 10~20%까지 됩니다. 카드 수수료와 섞여 있으면 정산서의 실제 차감액을 월 매출로 나눠 한 번에 넣는 편이 정확합니다. 카드만 쓰는 매장이면 1~2% 수준입니다.</dd><dt>목표 순수익에 필요한 하루 매출은 어떤 기준인가요?</dt><dd>(고정비 + 목표 순수익) ÷ 한계이익률로 필요한 월 매출을 구한 뒤 30일로 나눈 값입니다. 월 30일 영업 기준이므로 쉬는 날이 많으면 실제로는 더 팔아야 합니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "예상 월 순수익에는 세금이 빠져 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "빠져 있지 않습니다. 이 계산기의 순수익은 부가세와 종합소득세를 빼기 전 금액입니다. 세후로 보고 싶다면 같은 페이지의 부가세·예상 세금 계산기에 매출과 매입을 넣어 한 번 더 확인하세요."}}, {"@type": "Question", "name": "손익분기 매출은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "고정비(임대료·관리비 + 인건비·기타)를 한계이익률로 나눕니다. 한계이익률은 1 − 원가율 − 수수료율입니다. 예를 들어 원가율 35%, 수수료율 5%면 한계이익률 60%이고, 고정비 650만원이면 월 손익분기 매출은 약 1,083만원입니다."}}, {"@type": "Question", "name": "배달앱 수수료는 몇 %로 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "배달앱은 중개수수료와 결제·입점 수수료가 따로 붙어 보통 10~20%까지 됩니다. 카드 수수료와 섞여 있으면 정산서의 실제 차감액을 월 매출로 나눠 한 번에 넣는 편이 정확합니다. 카드만 쓰는 매장이면 1~2% 수준입니다."}}, {"@type": "Question", "name": "목표 순수익에 필요한 하루 매출은 어떤 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "(고정비 + 목표 순수익) ÷ 한계이익률로 필요한 월 매출을 구한 뒤 30일로 나눈 값입니다. 월 30일 영업 기준이므로 쉬는 날이 많으면 실제로는 더 팔아야 합니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>
