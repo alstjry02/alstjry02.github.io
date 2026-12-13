@@ -1032,10 +1032,11 @@ function callGemini_(prompt) {
   var lastErr = '';
   for (var i = 0; i &lt; models.length; i++) {
     var url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
-              encodeURIComponent(models[i]) + ':generateContent?key=' + encodeURIComponent(key);
+              encodeURIComponent(models[i]) + ':generateContent';
     var res = UrlFetchApp.fetch(url, {
       method: 'post',
       contentType: 'application/json',
+      headers: { 'X-goog-api-key': key },
       payload: JSON.stringify(payload),
       muteHttpExceptions: true
     });
