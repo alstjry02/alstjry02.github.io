@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘의 최저가 | 뷰티·생활꿀템 최저가 비교 — deal.log</title>
-<meta name="description" content="하윤이 직접 써본 뷰티·생활꿀템을 오늘 확인한 최저가로 모았습니다. 실제로 가장 싼 판매처로 바로 연결하고, 스킨케어·색조·자취 생필품·데일리룩을 카테고리와 검색, 최저가순 정렬로 비교하세요.">
+<title>오늘의 핫딜 최저가 116개 | 뷰티·생필품·가전·식품 — deal.log</title>
+<meta name="description" content="스킨케어·색조·자취 생필품·가전 디지털·패션·식품까지 116개 인기 상품을 오늘 확인한 최저가로 모았습니다. 판매처별 가격을 비교해 가장 싼 곳으로 바로 연결하고, 카테고리·검색·가격순·인기순으로 찾아보세요.">
 <meta name="theme-color" content="#faf6f3">
 <link rel="canonical" href="https://alstjry02.github.io/deals/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="deal.log">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="오늘의 최저가 | 뷰티·생활꿀템 최저가 비교">
-<meta property="og:description" content="직접 써본 것만 골라 오늘 확인한 최저가로. 스킨케어·색조·자취 생필품 최저가 비교.">
+<meta property="og:title" content="오늘의 핫딜 최저가 116개 | 뷰티·생필품·가전·식품">
+<meta property="og:description" content="6개 카테고리 116개 상품을 오늘 확인한 최저가로. 판매처 비교 링크까지 한 번에.">
 <meta property="og:url" content="https://alstjry02.github.io/deals/">
 <meta property="og:image" content="https://alstjry02.github.io/assets/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -39,11 +39,11 @@
 <section class="hero">
   <div class="wrap hero__inner">
     <p class="eyebrow">PRICE CHECK <time id="heroDate">2026-12-14</time></p>
-    <h1>오늘 가장 싼<br><em>뷰티·생활꿀템</em></h1>
-    <p class="hero__sub">직접 써보고 남긴 것만 골라, 오늘 확인한 최저가로 정리했어요.<br class="br-pc"> 가격은 카드마다 마지막 확인일을 적어뒀습니다.</p>
+    <h1>오늘 가장 싼<br><em>핫딜 116개</em></h1>
+    <p class="hero__sub">뷰티부터 생필품·가전·식품까지, 오늘 판매처별 가격을 확인해 가장 싼 곳으로 연결했어요.<br class="br-pc"> 카드마다 마지막 확인일과 배송비 조건을 적어뒀습니다.</p>
     <ul class="stats" aria-label="목록 요약">
       <li><strong id="statCount">–</strong><span>개 상품</span></li>
-      <li><strong id="statMax">–</strong><span>최대 할인</span></li>
+      <li><strong id="statMin">–</strong><span>오늘 최저가</span></li>
       <li><strong id="statCats">–</strong><span>개 카테고리</span></li>
     </ul>
   </div>
@@ -60,8 +60,8 @@
       <label class="sort">
         <span class="sr-only">정렬 기준</span>
         <select id="sort" aria-label="정렬 기준">
-          <option value="price">최저가 낮은순</option>
-          <option value="discount">할인율 높은순</option>
+          <option value="popularity">인기순 (리뷰 많은 순)</option>
+          <option value="price">가격 낮은순</option>
           <option value="updated">최근 확인순</option>
         </select>
       </label>
@@ -76,6 +76,9 @@
     <button class="reset" id="reset" type="button" hidden>필터 초기화</button>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="more" id="moreWrap" hidden>
+    <button class="more__btn" id="moreBtn" type="button">더 보기</button>
+  </div>
   <p class="empty" id="empty" hidden>조건에 맞는 상품이 없어요. 검색어를 줄이거나 다른 카테고리를 눌러보세요.</p>
 </main>
 
@@ -97,6 +100,15 @@
   </div>
 </footer>
 
-<script src="app.js?v=3" defer></script>
+<!-- 공정위 표준 문구: 항상 보이는 하단 고정 고지 -->
+<aside class="affbar" id="affbar" role="note" aria-label="쿠팡 파트너스 고지">
+  <div class="affbar__in">
+    <p class="affbar__txt">이 페이지는 일부 상품에 쿠팡 파트너스 링크를 포함하며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <a class="affbar__more" href="#affDetail">자세히</a>
+  </div>
+  <p class="affbar__detail" id="affDetail">쿠팡 파트너스 링크가 붙은 상품 카드에는 ‘쿠팡 파트너스’ 표시를 해두었습니다. 그 외 상품은 가격비교 사이트의 최저가 판매처로 연결되며 별도 수수료를 받지 않습니다. 표시 가격은 확인 시점 기준이며 판매처 사정에 따라 바뀔 수 있습니다.</p>
+</aside>
+
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

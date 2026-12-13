@@ -1,4 +1,4 @@
-/* deal.log — 오늘의 최저가 */
+/* deal.log — 오늘의 핫딜 최저가 */
 (() => {
   'use strict';
 
@@ -11,18 +11,22 @@
   const qInput = el('q');
   const qClear = el('qClear');
   const sortSel = el('sort');
+  const moreWrap = el('moreWrap');
+  const moreBtn = el('moreBtn');
 
-  const won = (n) => n.toLocaleString('ko-KR');
+  const PAGE = 24;
+
+  const won = (n) => Number(n).toLocaleString('ko-KR');
   const md = (iso) => {
-    const [, m, d] = iso.split('-');
-    return `${Number(m)}.${d}`;
+    const p = String(iso || '').split('-');
+    return p.length === 3 ? `${Number(p[1])}.${p[2]}` : '';
   };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
 
   let DATA = null;
-  let state = { cat: 'all', q: '', sort: 'price' };
+  let state = { cat: 'all', q: '', sort: 'popularity', shown: PAGE };
 
   const discountOf = (it) =>
     it.listPrice && it.listPrice > it.price
@@ -46,27 +50,47 @@
     }).join('');
   }
 
+  function metaLine(it) {
+    const bits = [];
+    if (it.mall && it.mall !== '최저가 비교') bits.push(`<span class="mall">${esc(it.mall)}</span>`);
+    if (it.shipping) bits.push(`<span>${esc(it.shipping)}</span>`);
+    if (it.unit) bits.push(`<span>${esc(it.unit)}</span>`);
+    if (it.rating) bits.push(`<span>★ ${it.rating}</span>`);
+    bits.push(`<span>${md(it.updated)} 확인</span>`);
+    return bits.join('<span class="sep">·</span>');
+  }
+
+  function dataLine(it) {
+    const bits = [];
+    if (it.offers > 1) bits.push(`판매처 ${it.offers}곳 중 최저`);
+    if (it.reviews) bits.push(`리뷰 ${won(it.reviews)}`);
+    if (!bits.length) bits.push('오늘 확인한 최저가');
+    return bits.join(' · ');
+  }
+
   function cardHTML(it) {
     const label = (DATA.categories.find((c) => c.id === it.category) || {}).label || '';
     const d = discountOf(it);
-    const badge = d ? `<span class="badge">-${d}%</span>` : '';
-    const meta = [
-      `<span class="mall">${esc(it.mall)}</span>`,
-      it.coupangPrice ? `<span class="cp">쿠팡 ${won(it.coupangPrice)}원</span>` : '',
-      it.shipping ? `<span>${esc(it.shipping)}</span>` : '',
-      it.unit ? `<span>${esc(it.unit)}</span>` : '',
-      `<span>${md(it.updated)} 확인</span>`
-    ].filter(Boolean).join('<span class="sep">·</span>');
+    const isPartner = it.linkType === 'partner';
+    const badge = isPartner
+      ? '<span class="badge badge--partner">쿠팡 파트너스</span>'
+      : (d ? `<span class="badge">-${d}%</span>` : '');
 
-    const rel = it.linkType === 'partner' ? 'noopener sponsored noreferrer' : 'noopener noreferrer';
-    const cta = it.ctaLabel || `${it.mall} 최저가 보러가기`;
+    const rel = isPartner ? 'noopener sponsored noreferrer' : 'noopener noreferrer';
+    const cta = it.ctaLabel || '최저가 보러가기';
     const alt = it.compareUrl
       ? `<a class="card__alt" href="${esc(it.compareUrl)}" target="_blank" rel="${rel}"
            data-id="${esc(it.id)}" data-role="compare">${esc(it.compareLabel || '다른 판매처 가격 보기')}${ARROW}</a>`
       : '';
+    const feature = it.feature
+      ? `<p class="card__feature">${esc(it.feature)}</p>`
+      : `<p class="card__feature card__feature--data">${esc(dataLine(it))}</p>`;
+    const affNote = isPartner
+      ? '<p class="card__affnote">이 카드의 링크는 쿠팡 파트너스 활동으로, 구매 시 일정액의 수수료를 받을 수 있습니다.</p>'
+      : '';
 
     return `
-      <article class="card">
+      <article class="card${isPartner ? ' card--partner' : ''}">
         <div class="card__top">
           <span class="cat" data-cat="${esc(it.category)}">${esc(label)}</span>
           ${badge}
@@ -82,13 +106,13 @@
             <p class="card__spec">${esc(it.spec)}</p>
           </div>
         </div>
-        <p class="card__feature">${esc(it.feature)}</p>
+        ${feature}
         <div class="card__price">
           <div class="price__row">
             ${it.listPrice ? `<span class="price__was">${won(it.listPrice)}원</span>` : ''}
             <strong class="price__now">${won(it.price)}<span>원</span></strong>
           </div>
-          <p class="price__meta">${meta}</p>
+          <p class="price__meta">${metaLine(it)}</p>
         </div>
         <a class="cta" href="${esc(it.link)}" target="_blank" rel="${rel}"
            data-id="${esc(it.id)}" data-link-type="${esc(it.linkType)}">
@@ -96,7 +120,13 @@
           ${ARROW}
         </a>
         ${alt}
+        ${affNote}
       </article>`;
+  }
+
+  function hay(it) {
+    return [it.brand, it.name, it.spec, it.feature, it.mall, ...(it.tags || [])]
+      .join(' ').toLowerCase();
   }
 
   function current() {
@@ -104,37 +134,40 @@
     let list = DATA.items.filter((it) => {
       if (state.cat !== 'all' && it.category !== state.cat) return false;
       if (!q) return true;
-      const hay = [it.brand, it.name, it.spec, it.feature, it.mall, ...(it.tags || [])]
-        .join(' ').toLowerCase();
-      return hay.includes(q);
+      return hay(it).includes(q);
     });
 
     const by = {
       price: (a, b) => a.price - b.price,
-      discount: (a, b) => discountOf(b) - discountOf(a) || a.price - b.price,
+      popularity: (a, b) => (b.popularity || 0) - (a.popularity || 0) || a.price - b.price,
       updated: (a, b) => (a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : a.price - b.price)
     };
-    return list.sort(by[state.sort] || by.price);
+    return list.sort(by[state.sort] || by.popularity);
   }
 
-  function render() {
+  function render(keepScroll) {
     const list = current();
+    const slice = list.slice(0, state.shown);
 
-    grid.innerHTML = list.map(cardHTML).join('');
+    grid.innerHTML = slice.map(cardHTML).join('');
     empty.hidden = list.length > 0;
+    moreWrap.hidden = list.length <= slice.length;
+    moreBtn.textContent = `더 보기 (${slice.length}/${list.length})`;
 
     const catLabel = (DATA.categories.find((c) => c.id === state.cat) || {}).label || '전체';
     note.innerHTML = `<b>${list.length}</b>개 상품 · ${esc(catLabel)}`
-      + (state.q.trim() ? ` · ‘${esc(state.q.trim())}’ 검색` : '');
+      + (state.q.trim() ? ` · ‘${esc(state.q.trim())}’ 검색` : '')
+      + (state.sort === 'popularity' ? ' · 인기순' : state.sort === 'price' ? ' · 가격 낮은순' : '');
 
     resetBtn.hidden = !(state.q.trim() || state.cat !== 'all');
     qClear.hidden = !state.q;
+    if (!keepScroll) window.scrollTo({ top: el('toolbar').offsetTop - 4, behavior: 'auto' });
   }
 
   function stats() {
     el('statCount').textContent = DATA.items.length;
-    const max = Math.max(...DATA.items.map(discountOf));
-    el('statMax').textContent = max ? `${max}%` : '–';
+    const min = Math.min(...DATA.items.map((it) => it.price));
+    el('statMin').textContent = `${won(min)}원`;
     el('statCats').textContent = DATA.categories.filter((c) => c.id !== 'all').length;
     el('heroDate').textContent = DATA.site.priceCheckedAt;
   }
@@ -151,28 +184,34 @@
       const btn = e.target.closest('.chip');
       if (!btn) return;
       state.cat = btn.dataset.cat;
+      state.shown = PAGE;
       history.replaceState(null, '', state.cat === 'all' ? location.pathname : `#${state.cat}`);
       chipsRender();
       render();
-      const tool = el('toolbar');
-      window.scrollTo({ top: tool.offsetTop - 4, behavior: 'smooth' });
     });
 
     let t = 0;
     qInput.addEventListener('input', () => {
       clearTimeout(t);
-      t = setTimeout(() => { state.q = qInput.value; render(); }, 120);
+      t = setTimeout(() => { state.q = qInput.value; state.shown = PAGE; render(true); }, 120);
     });
-    qInput.addEventListener('search', () => { state.q = qInput.value; render(); });
+    qInput.addEventListener('search', () => { state.q = qInput.value; state.shown = PAGE; render(true); });
 
     qClear.addEventListener('click', () => {
-      qInput.value = ''; state.q = ''; render(); qInput.focus();
+      qInput.value = ''; state.q = ''; state.shown = PAGE; render(true); qInput.focus();
     });
 
-    sortSel.addEventListener('change', () => { state.sort = sortSel.value; render(); });
+    sortSel.addEventListener('change', () => {
+      state.sort = sortSel.value; state.shown = PAGE; render(true);
+    });
+
+    moreBtn.addEventListener('click', () => {
+      state.shown += PAGE;
+      render(true);
+    });
 
     resetBtn.addEventListener('click', () => {
-      state = { cat: 'all', q: '', sort: sortSel.value };
+      state = { cat: 'all', q: '', sort: sortSel.value, shown: PAGE };
       qInput.value = '';
       history.replaceState(null, '', location.pathname);
       chipsRender(); render();
@@ -197,12 +236,13 @@
       console.error(err);
       return;
     }
+    state.sort = sortSel.value;
     readHash();
     stats();
     foot();
     chipsRender();
     bind();
-    render();
+    render(true);
   }
 
   boot();

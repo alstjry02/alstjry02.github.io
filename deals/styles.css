@@ -140,7 +140,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .toolbar {
   position: sticky; top: 0; z-index: 20;
   padding: 12px 0 0;
-  background: rgba(250, 246, 243, .93);
+  background: #faf6f3;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line-soft);
@@ -497,4 +497,86 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   .card:hover { transform: none; }
+}
+
+/* ---------- 2026-12 대량 카탈로그 확장 ---------- */
+.cat[data-cat="digital"]::before { background: #6f86a8; }
+.cat[data-cat="fashion"]::before { background: var(--gold); }
+.cat[data-cat="food"]::before { background: #b5804f; }
+
+.badge--partner {
+  color: #7a4a1d;
+  background: #fdf0dc;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.card--partner { border-color: #f0e0c6; }
+.card__feature--data {
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: -0.01em;
+}
+.card__affnote {
+  margin: 8px 2px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #a4958d;
+  word-break: keep-all;
+}
+
+/* 더 보기 */
+.more { display: flex; justify-content: center; margin: 26px 0 8px; }
+.more__btn {
+  min-width: 200px;
+  padding: 13px 22px;
+  font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  transition: all .18s var(--ease);
+}
+.more__btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+
+/* 공정위 고지 — 하단 고정 */
+body { padding-bottom: 118px; }
+.affbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: rgba(37, 31, 28, .94);
+  backdrop-filter: blur(6px);
+  color: #f6efea;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.affbar__in {
+  display: flex; align-items: center; gap: 10px;
+  max-width: 1080px; margin: 0 auto;
+  padding: 9px 16px calc(9px + env(safe-area-inset-bottom, 0px));
+}
+.affbar__txt {
+  margin: 0; flex: 1 1 auto;
+  font-size: 11.5px; line-height: 1.45; letter-spacing: -0.01em;
+  color: #f3e9e3;
+  word-break: keep-all;
+}
+.affbar__more {
+  flex: 0 0 auto;
+  font-size: 11px; font-weight: 700;
+  color: #f6d9c8;
+  border-bottom: 1px solid rgba(246, 217, 200, .5);
+  padding-bottom: 1px;
+}
+.affbar__detail {
+  display: none;
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 16px 12px;
+  font-size: 11px; line-height: 1.55;
+  color: #e2d5cd;
+  word-break: keep-all;
+}
+.affbar__detail:target { display: block; }
+@media (min-width: 760px) {
+  .affbar__txt { font-size: 12px; }
+  body { padding-bottom: 74px; }
 }
