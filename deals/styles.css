@@ -489,7 +489,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 @media (min-width: 1040px) {
   .hero h1 { font-size: 3.4rem; }
-  .hero__sub { font-size: 15px; }
+  .hero__sub { font-size: 15px; max-width: 60ch; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .foot__card { padding: 24px 26px; }
 }
