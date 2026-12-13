@@ -212,8 +212,8 @@ var CFG = {
   // ① https://aistudio.google.com/apikey 에서 키를 만들고 아래에 붙여넣습니다.
   // ② 시트 → [프로젝트 설정] → 스크립트 속성에 GEMINI_API_KEY 로 넣어도 됩니다(이 칸보다 우선).
   GEMINI_API_KEY: '',
-  GEMINI_MODEL: 'gemini-3.8-flash',                 // ← 기본 모델
-  GEMINI_MODEL_FALLBACKS: ['gemini-3.1-flash-lite', 'gemini-2.5-flash'],  // 404/지원중단 시 순서대로 재시도
+  GEMINI_MODEL: 'gemini-2.5-flash',                 // ← 기본 모델
+  GEMINI_MODEL_FALLBACKS: ['gemini-3.1-flash-lite', 'gemini-3.8-flash'],  // 404/지원중단 시 순서대로 재시도
   GEMINI_TEMPERATURE: 0.6,
   GEMINI_MAX_OUTPUT_TOKENS: 512,
   GEMINI_BATCH_LIMIT: 5,                            // 메뉴 일괄 생성 시 1회 최대 건수
