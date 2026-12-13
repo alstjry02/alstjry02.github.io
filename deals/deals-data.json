@@ -9,14 +9,29 @@
     "priceCheckedAt": "2026-12-13",
     "priceSource": "네이버 가격비교·쿠팡 판매가 (2026-12-13 확인)",
     "affiliateDisclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 상품 가격은 판매처 사정에 따라 수시로 바뀝니다.",
-    "updateNote": "가격은 확인 시점 기준이며, 카드마다 마지막 확인일을 표시합니다. 구매 전 판매처에서 최종 가격을 확인해 주세요."
+    "updateNote": "가격은 확인 시점 기준이며, 카드마다 마지막 확인일을 표시합니다. 표시가는 여러 판매처를 비교한 최저가이고, 쿠팡 가격을 따로 확인한 상품은 함께 적었습니다. 구매 전 판매처에서 최종 가격을 확인해 주세요."
   },
   "categories": [
-    { "id": "all", "label": "전체" },
-    { "id": "skincare", "label": "스킨케어" },
-    { "id": "makeup", "label": "색조" },
-    { "id": "living", "label": "자취·생필품" },
-    { "id": "daily", "label": "데일리룩" }
+    {
+      "id": "all",
+      "label": "전체"
+    },
+    {
+      "id": "skincare",
+      "label": "스킨케어"
+    },
+    {
+      "id": "makeup",
+      "label": "색조"
+    },
+    {
+      "id": "living",
+      "label": "자취·생필품"
+    },
+    {
+      "id": "daily",
+      "label": "데일리룩"
+    }
   ],
   "items": [
     {
@@ -32,7 +47,11 @@
       "shipping": "무료배송",
       "unit": "10ml당 1,290원",
       "updated": "2026-12-13",
-      "tags": ["올영어워즈", "미스트", "속건조"],
+      "tags": [
+        "올영어워즈",
+        "미스트",
+        "속건조"
+      ],
       "linkType": "search",
       "link": "https://www.coupang.com/np/search?q=%EB%8B%AC%EB%B0%94%20%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%8A%B8%EB%9F%AC%ED%94%8C%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%94%84%EB%A0%88%EC%9D%B4%20%EC%84%B8%EB%9F%BC%20100ml"
     },
@@ -46,10 +65,15 @@
       "listPrice": 22000,
       "price": 10700,
       "mall": "네이버 최저가",
+      "coupangPrice": 14890,
       "shipping": "배송비 3,000원 · 포함 12,580원",
       "unit": "10ml당 2,140원",
       "updated": "2026-12-13",
-      "tags": ["수분", "베이스전", "올영어워즈"],
+      "tags": [
+        "수분",
+        "베이스전",
+        "올영어워즈"
+      ],
       "linkType": "partner",
       "link": "https://link.coupang.com/a/jj87aQm3HM"
     },
@@ -63,10 +87,15 @@
       "listPrice": 29500,
       "price": 12700,
       "mall": "G마켓",
+      "coupangPrice": 13500,
       "shipping": "무료배송",
       "unit": "1매당 181원",
       "updated": "2026-12-13",
-      "tags": ["모공", "각질", "패드"],
+      "tags": [
+        "모공",
+        "각질",
+        "패드"
+      ],
       "linkType": "search",
       "link": "https://www.coupang.com/np/search?q=%EB%A9%94%EB%94%94%ED%81%90%EB%B8%8C%20%EC%A0%9C%EB%A1%9C%EB%AA%A8%EA%B3%B5%ED%8C%A8%EB%93%9C%202.0"
     },
@@ -80,10 +109,15 @@
       "listPrice": 25000,
       "price": 12000,
       "mall": "네이버 최저가",
+      "coupangPrice": 25800,
       "shipping": "배송비 3,000원",
       "unit": "10ml당 480원",
       "updated": "2026-12-13",
-      "tags": ["진정", "어성초", "닦토"],
+      "tags": [
+        "진정",
+        "어성초",
+        "닦토"
+      ],
       "linkType": "search",
       "link": "https://www.coupang.com/np/search?q=%EC%95%84%EB%88%84%EC%95%84%20%EC%96%B4%EC%84%B1%EC%B4%88%2077%20%EC%88%98%EB%94%A9%20%ED%86%A0%EB%84%88%20250ml"
     },
@@ -100,7 +134,11 @@
       "shipping": "무료배송",
       "unit": null,
       "updated": "2026-12-09",
-      "tags": ["광채", "21호", "데일리베이스"],
+      "tags": [
+        "광채",
+        "21호",
+        "데일리베이스"
+      ],
       "linkType": "partner",
       "link": "https://link.coupang.com/a/jj859aMTGC"
     },
@@ -117,7 +155,11 @@
       "shipping": "무료배송",
       "unit": null,
       "updated": "2026-12-13",
-      "tags": ["웜톤", "글로우", "MLBB"],
+      "tags": [
+        "웜톤",
+        "글로우",
+        "MLBB"
+      ],
       "linkType": "partner",
       "link": "https://link.coupang.com/a/jj810GepeS"
     },
@@ -134,7 +176,11 @@
       "shipping": "배송비 2,000원",
       "unit": "1g당 1,165원",
       "updated": "2026-12-13",
-      "tags": ["가성비", "매트", "레드"],
+      "tags": [
+        "가성비",
+        "매트",
+        "레드"
+      ],
       "linkType": "partner",
       "link": "https://link.coupang.com/a/jj9biWt7CK"
     },
@@ -151,7 +197,11 @@
       "shipping": "배송비 3,000원 · 포함 12,610원",
       "unit": "10m당 133원",
       "updated": "2026-12-13",
-      "tags": ["생필품", "화장지", "자취"],
+      "tags": [
+        "생필품",
+        "화장지",
+        "자취"
+      ],
       "linkType": "search",
       "link": "https://www.coupang.com/np/search?q=%ED%81%AC%EB%A6%AC%EB%84%A5%EC%8A%A4%20%EB%8D%B0%EC%BD%94%EC%86%8C%ED%94%84%ED%8A%B8%203%EA%B2%B9%2025m%2030%EB%A1%A4"
     },
@@ -168,7 +218,11 @@
       "shipping": "배송비 3,000원",
       "unit": "100ml당 510원",
       "updated": "2026-12-13",
-      "tags": ["생필품", "섬유유연제", "실내건조"],
+      "tags": [
+        "생필품",
+        "섬유유연제",
+        "실내건조"
+      ],
       "linkType": "search",
       "link": "https://www.coupang.com/np/search?q=%EB%8B%A4%EC%9A%B0%EB%8B%88%20%EC%97%91%EC%8A%A4%ED%8D%BC%ED%8A%B8%20%EC%8B%A4%EB%82%B4%EA%B1%B4%EC%A1%B0%20%ED%94%84%EB%A0%88%EC%8B%9C%ED%81%B4%EB%A6%B0%201.35L"
     },
@@ -185,7 +239,11 @@
       "shipping": "무료배송",
       "unit": null,
       "updated": "2026-12-09",
-      "tags": ["출근룩", "롱코트", "겨울"],
+      "tags": [
+        "출근룩",
+        "롱코트",
+        "겨울"
+      ],
       "linkType": "partner",
       "link": "https://link.coupang.com/a/jj88Xy1xh6"
     },
@@ -202,7 +260,11 @@
       "shipping": "무료배송",
       "unit": null,
       "updated": "2026-12-09",
-      "tags": ["레인부츠", "첼시부츠", "비오는날"],
+      "tags": [
+        "레인부츠",
+        "첼시부츠",
+        "비오는날"
+      ],
       "linkType": "partner",
       "link": "https://link.coupang.com/a/jj895ndRoy"
     }

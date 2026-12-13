@@ -343,6 +343,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; flex-wrap: wrap; gap: 0 6px;
 }
 .price__meta .sep { opacity: .45; }
+.price__meta .cp {
+  color: var(--accent-deep); font-weight: 650;
+  background: #f8f1ec; border-radius: 5px;
+  padding: 0 5px; margin: 1px 0;
+}
 
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 7px;

@@ -52,10 +52,11 @@
       : '';
     const meta = [
       esc(it.mall),
+      it.coupangPrice ? `<span class="cp">쿠팡 ${won(it.coupangPrice)}원</span>` : '',
       it.shipping ? esc(it.shipping) : '',
       it.unit ? esc(it.unit) : '',
       `${md(it.updated)} 확인`
-    ].filter(Boolean).map((t) => `<span>${t}</span>`).join('<span class="sep">·</span>');
+    ].filter(Boolean).map((t) => (/^<span class="cp">/.test(t) ? t : `<span>${t}</span>`)).join('<span class="sep">·</span>');
 
     return `
       <article class="card">
