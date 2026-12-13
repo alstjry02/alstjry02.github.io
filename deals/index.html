@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 최저가 | 뷰티·생활꿀템 최저가 비교 — deal.log</title>
+<meta name="description" content="하윤이 직접 써본 뷰티·생활꿀템을 오늘 확인한 최저가로 모았습니다. 스킨케어·색조·자취 생필품·데일리룩을 카테고리와 검색, 최저가순 정렬로 비교하세요.">
+<meta name="theme-color" content="#faf6f3">
+<link rel="canonical" href="https://alstjry02.github.io/deals/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/og-cover.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="deal.log">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘의 최저가 | 뷰티·생활꿀템 최저가 비교">
+<meta property="og:description" content="직접 써본 것만 골라 오늘 확인한 최저가로. 스킨케어·색조·자취 생필품 최저가 비교.">
+<meta property="og:url" content="https://alstjry02.github.io/deals/">
+<meta property="og:image" content="https://alstjry02.github.io/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@hayoon_log">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="../" aria-label="hayoon.log 홈으로">deal<span class="brand__dot">.</span>log</a>
+    <p class="top__note"><span class="dot"></span>매일 밤 업데이트</p>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <p class="eyebrow">PRICE CHECK <time id="heroDate">2026-12-13</time></p>
+    <h1>오늘 가장 싼<br><em>뷰티·생활꿀템</em></h1>
+    <p class="hero__sub">직접 써보고 남긴 것만 골라, 오늘 확인한 최저가로 정리했어요.<br class="br-pc"> 가격은 카드마다 마지막 확인일을 적어뒀습니다.</p>
+    <ul class="stats" aria-label="목록 요약">
+      <li><strong id="statCount">–</strong><span>개 상품</span></li>
+      <li><strong id="statMax">–</strong><span>최대 할인</span></li>
+      <li><strong id="statCats">–</strong><span>개 카테고리</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="toolbar" id="toolbar">
+  <div class="wrap">
+    <div class="toolbar__row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+        <input id="q" type="search" placeholder="상품명·브랜드 검색" autocomplete="off" aria-label="상품 검색">
+        <button class="search__clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>&times;</button>
+      </div>
+      <label class="sort">
+        <span class="sr-only">정렬 기준</span>
+        <select id="sort" aria-label="정렬 기준">
+          <option value="price">최저가 낮은순</option>
+          <option value="discount">할인율 높은순</option>
+          <option value="updated">최근 확인순</option>
+        </select>
+      </label>
+    </div>
+    <nav class="chips" id="chips" aria-label="카테고리"></nav>
+  </div>
+</div>
+
+<main class="wrap main" id="main">
+  <div class="listhead">
+    <p id="listNote" class="listhead__note" aria-live="polite">불러오는 중…</p>
+    <button class="reset" id="reset" type="button" hidden>필터 초기화</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>조건에 맞는 상품이 없어요. 검색어를 줄이거나 다른 카테고리를 눌러보세요.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__card">
+      <h2>가격 안내</h2>
+      <p id="footSource"></p>
+      <p id="footUpdate"></p>
+      <p class="foot__aff" id="footAff"></p>
+    </div>
+    <div class="foot__links">
+      <a href="../">hayoon.log 홈</a>
+      <a href="https://www.instagram.com/hayoon_log24/" target="_blank" rel="noopener">뷰티 인스타 @hayoon_log24</a>
+      <a href="https://www.instagram.com/min.seok_0902/" target="_blank" rel="noopener">핫딜 인스타</a>
+      <a href="https://x.com/hayoon_log" target="_blank" rel="noopener">X @hayoon_log</a>
+    </div>
+    <p class="foot__copy">© <span id="year">2026</span> deal.log · hayoon.log</p>
+  </div>
+</footer>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
