@@ -1297,7 +1297,9 @@
     }
 
     function payload() {
-      if (useSel.value === 'wifi') return wifiPayload();
+      if (useSel.value === 'wifi') {
+        return (ssidIn.value || '').trim() ? wifiPayload() : '';
+      }
       return (urlIn.value || '').trim();
     }
 

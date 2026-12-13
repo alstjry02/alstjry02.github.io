@@ -168,6 +168,7 @@ h3{font-size:14px; color:var(--slate); margin:18px 0 8px; letter-spacing:-.2px}
   h1{font-size:23px}
   .result .big{font-size:29px}
   .subrow .price{width:92px}
+  .seg button{font-size:12.5px; padding:9px 4px; white-space:nowrap}
 }
 @media (min-width:720px){
   .tools-grid{grid-template-columns:repeat(3,1fr)}
