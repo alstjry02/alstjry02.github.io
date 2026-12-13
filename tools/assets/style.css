@@ -138,6 +138,9 @@ h3{font-size:14px; color:var(--slate); margin:18px 0 8px; letter-spacing:-.2px}
 .faq dt{font-weight:700; font-size:13.5px; color:var(--slate); margin-top:12px}
 .faq dd{margin:4px 0 0; font-size:13px; color:var(--gray); line-height:1.68; word-break:keep-all}
 .hide{display:none !important}
+@media (max-width:360px){
+  .tools-grid{grid-template-columns:1fr}
+}
 @media (max-width:600px){
   .top-in{padding:10px 16px 12px}
   .top-nav{margin-left:0; flex:1 1 100%; justify-content:flex-start}
@@ -146,7 +149,6 @@ h3{font-size:14px; color:var(--slate); margin:18px 0 8px; letter-spacing:-.2px}
 @media (max-width:420px){
   h1{font-size:23px}
   .result .big{font-size:29px}
-  .tools-grid{grid-template-columns:1fr}
   .subrow .price{width:92px}
 }
 @media (min-width:720px){
