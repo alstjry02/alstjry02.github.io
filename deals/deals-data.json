@@ -6,10 +6,10 @@
     "instagram": "https://www.instagram.com/hayoon_log24/",
     "hotdealInstagram": "https://www.instagram.com/min.seok_0902/",
     "x": "https://x.com/hayoon_log",
-    "priceCheckedAt": "2026-12-13",
-    "priceSource": "네이버 가격비교·쿠팡 판매가 (2026-12-13 확인)",
-    "affiliateDisclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 제공받습니다. 상품 가격은 판매처 사정에 따라 수시로 바뀝니다.",
-    "updateNote": "가격은 확인 시점 기준이며, 카드마다 마지막 확인일을 표시합니다. 표시가는 여러 판매처를 비교한 최저가이고, 쿠팡 가격을 따로 확인한 상품은 함께 적었습니다. 구매 전 판매처에서 최종 가격을 확인해 주세요."
+    "priceCheckedAt": "2026-12-14",
+    "priceSource": "에누리 가격비교·네이버 쇼핑에서 확인한 판매가 (2026-12-14 확인)",
+    "affiliateDisclosure": "이 페이지는 일부 상품에 쿠팡 파트너스 링크를 포함하며, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 상품 가격은 판매처 사정에 따라 수시로 바뀝니다.",
+    "updateNote": "표시가는 배송비를 포함한 최저가를 2026-12-14 기준으로 확인한 값입니다. 카드마다 마지막 확인일을 적었고, '다른 판매처 가격 보기'를 누르면 전체 판매처 가격을 한 번에 비교할 수 있습니다. 구매 전 판매처에서 최종 가격을 확인해 주세요."
   },
   "categories": [
     {
@@ -42,18 +42,21 @@
       "spec": "100ml · 26년 신형(펩타이드)",
       "feature": "2026 올영 어워즈 토너·미스트 1위. 뿌리고 두드리면 끝나는 4중 미스트 세럼.",
       "listPrice": 29900,
-      "price": 12900,
-      "mall": "네이버 최저가",
+      "price": 15690,
+      "mall": "11번가",
       "shipping": "무료배송",
-      "unit": "10ml당 1,290원",
-      "updated": "2026-12-13",
+      "unit": "10ml당 1,569원",
+      "updated": "2026-12-14",
       "tags": [
         "올영어워즈",
         "미스트",
         "속건조"
       ],
-      "linkType": "search",
-      "link": "https://www.coupang.com/np/search?q=%EB%8B%AC%EB%B0%94%20%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%8A%B8%EB%9F%AC%ED%94%8C%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%20%EC%8A%A4%ED%94%84%EB%A0%88%EC%9D%B4%20%EC%84%B8%EB%9F%BC%20100ml"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=5910&modelno=49998004&pl_no=31994539672&cate=08010700&urltype=0&coupon=0&from=detail&showPrice=15690&buycnt=1&referrer=&keyword=",
+      "ctaLabel": "11번가 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/49998004",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "torriden-divein-serum-50",
@@ -63,19 +66,22 @@
       "spec": "50ml · 리뉴얼",
       "feature": "올영 어워즈 에센스·세럼 2년 연속 1위. 메이크업 전 한 방울이면 쿠션 밀착이 달라져요.",
       "listPrice": 22000,
-      "price": 10700,
-      "mall": "네이버 최저가",
+      "price": 12600,
+      "mall": "G마켓",
+      "shipping": "무료배송",
       "coupangPrice": 14890,
-      "shipping": "배송비 3,000원 · 포함 12,580원",
-      "unit": "10ml당 2,140원",
-      "updated": "2026-12-13",
+      "unit": "10ml당 2,520원",
+      "updated": "2026-12-14",
       "tags": [
         "수분",
         "베이스전",
         "올영어워즈"
       ],
-      "linkType": "partner",
-      "link": "https://link.coupang.com/a/jj87aQm3HM"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=36070&modelno=118019149&pl_no=31724847166&cate=08010700&urltype=0&coupon=0&from=detail&showPrice=12600&buycnt=1&referrer=&keyword=",
+      "ctaLabel": "G마켓 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/118019149",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "medicube-zero-pore-pad",
@@ -85,19 +91,22 @@
       "spec": "70매 · 토너패드",
       "feature": "세안 후 한 장으로 각질·피지 정리. 70매라 두 달은 넉넉해요.",
       "listPrice": 29500,
-      "price": 12700,
+      "price": 15480,
       "mall": "G마켓",
-      "coupangPrice": 13500,
       "shipping": "무료배송",
-      "unit": "1매당 181원",
-      "updated": "2026-12-13",
+      "coupangPrice": 13500,
+      "unit": "1매당 221원",
+      "updated": "2026-12-14",
       "tags": [
         "모공",
         "각질",
         "패드"
       ],
-      "linkType": "search",
-      "link": "https://www.coupang.com/np/search?q=%EB%A9%94%EB%94%94%ED%81%90%EB%B8%8C%20%EC%A0%9C%EB%A1%9C%EB%AA%A8%EA%B3%B5%ED%8C%A8%EB%93%9C%202.0"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=536&modelno=139520078&pl_no=28953475222&cate=08010400&urltype=0&coupon=0&from=detail&showPrice=15480&buycnt=1&referrer=&keyword=",
+      "ctaLabel": "G마켓 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/139520078",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "anua-heartleaf-77-toner",
@@ -107,40 +116,46 @@
       "spec": "250ml · 진정 토너",
       "feature": "화장솜에 듬뿍 적셔 5분 팩으로 쓰기 좋은 진정 토너. 열감 올라온 날 손이 가요.",
       "listPrice": 25000,
-      "price": 12000,
+      "price": 14990,
       "mall": "네이버 최저가",
+      "shipping": "무료배송",
       "coupangPrice": 25800,
-      "shipping": "배송비 3,000원",
-      "unit": "10ml당 480원",
-      "updated": "2026-12-13",
+      "unit": "10ml당 600원",
+      "updated": "2026-12-14",
       "tags": [
         "진정",
         "어성초",
         "닦토"
       ],
-      "linkType": "search",
-      "link": "https://www.coupang.com/np/search?q=%EC%95%84%EB%88%84%EC%95%84%20%EC%96%B4%EC%84%B1%EC%B4%88%2077%20%EC%88%98%EB%94%A9%20%ED%86%A0%EB%84%88%20250ml"
+      "linkType": "store",
+      "link": "https://smartstore.naver.com/main/products/13923385246",
+      "ctaLabel": "네이버 최저가 보러가기",
+      "compareUrl": "https://search.shopping.naver.com/search/all?query=%EC%95%84%EB%88%84%EC%95%84%20%EC%96%B4%EC%84%B1%EC%B4%88%2077%20%EC%88%98%EB%94%A9%20%ED%86%A0%EB%84%88%20250ml",
+      "compareLabel": "네이버에서 가격 비교"
     },
     {
       "id": "dalba-glow-cushion-21",
       "category": "skincare",
       "brand": "달바",
       "name": "세럼 글로우 텐션 커버 쿠션",
-      "spec": "21호 · 본품 17g",
-      "feature": "얇게 밀착되고 광이 자연스러운 쿠션. 21호 쿨뉴트럴에게 무난한 선택.",
+      "spec": "17g · 21호·23호 중 선택",
+      "feature": "얇게 밀착되고 광이 자연스러운 쿠션. 가격은 21호 기준 최저가이고, 호수는 판매처에서 고르면 돼요.",
       "listPrice": null,
-      "price": 22200,
-      "mall": "쿠팡",
+      "price": 28630,
+      "mall": "11번가",
       "shipping": "무료배송",
-      "unit": null,
-      "updated": "2026-12-09",
+      "unit": "1g당 1,684원",
+      "updated": "2026-12-14",
       "tags": [
         "광채",
         "21호",
         "데일리베이스"
       ],
-      "linkType": "partner",
-      "link": "https://link.coupang.com/a/jj859aMTGC"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=5910&modelno=131236989&pl_no=29169587039&cate=08031500&urltype=0&coupon=0&from=detail&showPrice=28630&buycnt=1&referrer=&keyword=",
+      "ctaLabel": "11번가 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/131236989",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "romnd-juicy-tint-10",
@@ -150,18 +165,21 @@
       "spec": "3.5g · 웜톤 데일리",
       "feature": "물처럼 얇게 발리고 광이 예뻐요. 진한 입술이 부담스러운 날 쓰기 좋은 살구빛.",
       "listPrice": 13000,
-      "price": 8200,
-      "mall": "네이버 최저가",
+      "price": 8600,
+      "mall": "G마켓",
       "shipping": "무료배송",
-      "unit": null,
-      "updated": "2026-12-13",
+      "unit": "1g당 2,457원",
+      "updated": "2026-12-14",
       "tags": [
         "웜톤",
         "글로우",
         "MLBB"
       ],
-      "linkType": "partner",
-      "link": "https://link.coupang.com/a/jj810GepeS"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=536&modelno=137639006&pl_no=28131175288&cate=08032204&urltype=0&coupon=0&from=detail&showPrice=8600&buycnt=1&referrer=&keyword=",
+      "ctaLabel": "G마켓 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/137639006",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "peripera-ink-velvet-08",
@@ -171,68 +189,77 @@
       "spec": "4g · 보송 벨벳",
       "feature": "한 번에 또렷하게 발색되는 매트 레드. 입술이 건조한 날엔 세럼 한 겹 먼저.",
       "listPrice": 10000,
-      "price": 4660,
-      "mall": "네이버 최저가",
-      "shipping": "배송비 2,000원",
-      "unit": "1g당 1,165원",
-      "updated": "2026-12-13",
+      "price": 7300,
+      "mall": "G마켓",
+      "shipping": "무료배송",
+      "unit": "1g당 1,825원",
+      "updated": "2026-12-14",
       "tags": [
         "가성비",
         "매트",
         "레드"
       ],
-      "linkType": "partner",
-      "link": "https://link.coupang.com/a/jj9biWt7CK"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=536&modelno=62004166&pl_no=29233846085&cate=08032204&urltype=0&coupon=0&from=detail&showPrice=7300&buycnt=1&referrer=&keyword=",
+      "ctaLabel": "G마켓 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/62004166",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "kleenex-decocoft-30roll",
       "category": "living",
       "brand": "크리넥스",
-      "name": "데코소프트 3겹 화장지",
-      "spec": "25m × 30롤 · 1팩",
-      "feature": "도톰한 3겹이라 한 칸씩 뜯어 써도 넉넉해요. 혼자 살면 두 달은 가는 양.",
+      "name": "데코소프트 3겹 화장지 2팩",
+      "spec": "25m × 30롤 × 2팩(60롤)",
+      "feature": "도톰한 3겹이라 한 칸씩 뜯어 써도 넉넉해요. 2팩 묶음이 1팩씩 사는 것보다 10m당 더 쌉니다.",
       "listPrice": null,
-      "price": 10000,
-      "mall": "네이버 최저가",
-      "shipping": "배송비 3,000원 · 포함 12,610원",
-      "unit": "10m당 133원",
-      "updated": "2026-12-13",
+      "price": 28310,
+      "mall": "G마켓",
+      "shipping": "무료배송",
+      "unit": "10m당 189원",
+      "updated": "2026-12-14",
       "tags": [
         "생필품",
-        "화장지",
-        "자취"
+        "3겹",
+        "대용량"
       ],
-      "linkType": "search",
-      "link": "https://www.coupang.com/np/search?q=%ED%81%AC%EB%A6%AC%EB%84%A5%EC%8A%A4%20%EB%8D%B0%EC%BD%94%EC%86%8C%ED%94%84%ED%8A%B8%203%EA%B2%B9%2025m%2030%EB%A1%A4"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=536&modelno=129806098&pl_no=30890252794&cate=16140100&urltype=0&coupon=0&from=detail&showPrice=28310&buycnt=60&referrer=&keyword=",
+      "ctaLabel": "G마켓 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/129806098",
+      "compareLabel": "다른 판매처 가격 보기"
     },
     {
       "id": "downy-expert-135",
       "category": "living",
       "brand": "다우니",
       "name": "엑스퍼트 실내건조 섬유유연제 프레시클린",
-      "spec": "1.35L 리필 · 초고농축",
-      "feature": "실내건조 전용이라 꿉꿉한 냄새가 덜해요. 겨울 정전기도 줄여줍니다.",
+      "spec": "1.35L · 초고농축",
+      "feature": "실내건조 냄새 잡는 초고농축 리필. 1.35L는 쿠팡·스마트스토어에서만 파는 사이즈예요.",
       "listPrice": null,
-      "price": 6890,
+      "price": 13900,
       "mall": "네이버 최저가",
-      "shipping": "배송비 3,000원",
-      "unit": "100ml당 510원",
-      "updated": "2026-12-13",
+      "shipping": "배송비 3,000원 · 포함 16,900원",
+      "unit": "10ml당 103원",
+      "updated": "2026-12-14",
       "tags": [
-        "생필품",
         "섬유유연제",
-        "실내건조"
+        "실내건조",
+        "리필"
       ],
-      "linkType": "search",
-      "link": "https://www.coupang.com/np/search?q=%EB%8B%A4%EC%9A%B0%EB%8B%88%20%EC%97%91%EC%8A%A4%ED%8D%BC%ED%8A%B8%20%EC%8B%A4%EB%82%B4%EA%B1%B4%EC%A1%B0%20%ED%94%84%EB%A0%88%EC%8B%9C%ED%81%B4%EB%A6%B0%201.35L"
+      "linkType": "store",
+      "link": "https://smartstore.naver.com/main/products/13850641439",
+      "ctaLabel": "네이버 최저가 보러가기",
+      "compareUrl": "https://search.shopping.naver.com/search/all?query=%EB%8B%A4%EC%9A%B0%EB%8B%88%20%EC%97%91%EC%8A%A4%ED%8D%BC%ED%8A%B8%20%EC%8B%A4%EB%82%B4%EA%B1%B4%EC%A1%B0%20%EC%84%AC%EC%9C%A0%EC%9C%A0%EC%97%B0%EC%A0%9C%20%ED%94%84%EB%A0%88%EC%8B%9C%ED%81%B4%EB%A6%B0%201.35L",
+      "compareLabel": "네이버에서 가격 비교"
     },
     {
       "id": "barron-wool-coat",
       "category": "daily",
       "brand": "바론",
       "name": "모직 싱글 쓰리버튼 롱코트",
-      "spec": "국내 제작 · 겨울 출근룩",
-      "feature": "어깨가 과하게 떨어지지 않는 핏. 니트 겹쳐 입어도 부해 보이지 않아요.",
+      "spec": "누빔 선택 · 국내 제작",
+      "feature": "어깨가 편한 싱글 롱코트. 쿠팡에서만 판매해 가격은 마지막 확인일 기준입니다.",
       "listPrice": null,
       "price": 68800,
       "mall": "쿠팡",
@@ -240,33 +267,39 @@
       "unit": null,
       "updated": "2026-12-09",
       "tags": [
-        "출근룩",
+        "겨울",
         "롱코트",
-        "겨울"
+        "데일리"
       ],
       "linkType": "partner",
-      "link": "https://link.coupang.com/a/jj88Xy1xh6"
+      "link": "https://link.coupang.com/a/jj88Xy1xh6",
+      "ctaLabel": "쿠팡 최저가 보러가기",
+      "compareUrl": null,
+      "compareLabel": null
     },
     {
       "id": "chakhan-guedu-rain-boots",
       "category": "daily",
       "brand": "착한구두",
       "name": "노턴 첼시 레인부츠",
-      "spec": "낮은 굽 · 장마철 데일리",
-      "feature": "비 오는 날은 이 한 켤레로 끝. 낮은 굽이라 젖은 골목도 편해요.",
+      "spec": "BSRBR2f181 · 블랙",
+      "feature": "비 오는 날 그대로 신고 나가도 되는 첼시형 레인부츠. 발등이 편해서 하루 종일 신어도 무리 없어요.",
       "listPrice": null,
-      "price": 29900,
-      "mall": "쿠팡",
+      "price": 25420,
+      "mall": "G마켓",
       "shipping": "무료배송",
       "unit": null,
-      "updated": "2026-12-09",
+      "updated": "2026-12-14",
       "tags": [
+        "장마",
         "레인부츠",
-        "첼시부츠",
-        "비오는날"
+        "첼시"
       ],
-      "linkType": "partner",
-      "link": "https://link.coupang.com/a/jj895ndRoy"
+      "linkType": "lowest",
+      "link": "https://www.enuri.com/move/Redirect.jsp?cmd=move_link&vcode=536&modelno=104765973&pl_no=31047989789&cate=14574504&urltype=0&coupon=0&from=detail&showPrice=25420&buycnt=0&referrer=&keyword=",
+      "ctaLabel": "G마켓 최저가 보러가기",
+      "compareUrl": "https://price.enuri.com/catalog/104765973",
+      "compareLabel": "다른 판매처 가격 보기"
     }
   ]
 }

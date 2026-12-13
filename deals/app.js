@@ -17,7 +17,7 @@
     const [, m, d] = iso.split('-');
     return `${Number(m)}.${d}`;
   };
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
 
@@ -28,6 +28,8 @@
     it.listPrice && it.listPrice > it.price
       ? Math.round((1 - it.price / it.listPrice) * 100)
       : 0;
+
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>';
 
   function readHash() {
     const h = (location.hash || '').replace('#', '').trim();
@@ -47,16 +49,21 @@
   function cardHTML(it) {
     const label = (DATA.categories.find((c) => c.id === it.category) || {}).label || '';
     const d = discountOf(it);
-    const badge = d
-      ? `<span class="badge">-${d}%</span>`
-      : '';
+    const badge = d ? `<span class="badge">-${d}%</span>` : '';
     const meta = [
-      esc(it.mall),
+      `<span class="mall">${esc(it.mall)}</span>`,
       it.coupangPrice ? `<span class="cp">쿠팡 ${won(it.coupangPrice)}원</span>` : '',
-      it.shipping ? esc(it.shipping) : '',
-      it.unit ? esc(it.unit) : '',
-      `${md(it.updated)} 확인`
-    ].filter(Boolean).map((t) => (/^<span class="cp">/.test(t) ? t : `<span>${t}</span>`)).join('<span class="sep">·</span>');
+      it.shipping ? `<span>${esc(it.shipping)}</span>` : '',
+      it.unit ? `<span>${esc(it.unit)}</span>` : '',
+      `<span>${md(it.updated)} 확인</span>`
+    ].filter(Boolean).join('<span class="sep">·</span>');
+
+    const rel = it.linkType === 'partner' ? 'noopener sponsored noreferrer' : 'noopener noreferrer';
+    const cta = it.ctaLabel || `${it.mall} 최저가 보러가기`;
+    const alt = it.compareUrl
+      ? `<a class="card__alt" href="${esc(it.compareUrl)}" target="_blank" rel="${rel}"
+           data-id="${esc(it.id)}" data-role="compare">${esc(it.compareLabel || '다른 판매처 가격 보기')}${ARROW}</a>`
+      : '';
 
     return `
       <article class="card">
@@ -64,9 +71,17 @@
           <span class="cat" data-cat="${esc(it.category)}">${esc(label)}</span>
           ${badge}
         </div>
-        <p class="card__brand">${esc(it.brand)}</p>
-        <h3 class="card__name">${esc(it.name)}</h3>
-        <p class="card__spec">${esc(it.spec)}</p>
+        <div class="card__head">
+          <div class="card__media">
+            <img src="images/${esc(it.id)}.jpg" alt="${esc(it.brand)} ${esc(it.name)}"
+                 width="76" height="76" loading="lazy" decoding="async">
+          </div>
+          <div class="card__titles">
+            <p class="card__brand">${esc(it.brand)}</p>
+            <h3 class="card__name">${esc(it.name)}</h3>
+            <p class="card__spec">${esc(it.spec)}</p>
+          </div>
+        </div>
         <p class="card__feature">${esc(it.feature)}</p>
         <div class="card__price">
           <div class="price__row">
@@ -75,11 +90,12 @@
           </div>
           <p class="price__meta">${meta}</p>
         </div>
-        <a class="cta" href="${esc(it.link)}" target="_blank" rel="noopener sponsored"
+        <a class="cta" href="${esc(it.link)}" target="_blank" rel="${rel}"
            data-id="${esc(it.id)}" data-link-type="${esc(it.linkType)}">
-          최저가 보러가기
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+          ${esc(cta)}
+          ${ARROW}
         </a>
+        ${alt}
       </article>`;
   }
 
@@ -121,7 +137,6 @@
     el('statMax').textContent = max ? `${max}%` : '–';
     el('statCats').textContent = DATA.categories.filter((c) => c.id !== 'all').length;
     el('heroDate').textContent = DATA.site.priceCheckedAt;
-    document.querySelector('.eyebrow').childNodes[0].nodeValue = 'PRICE CHECK ';
   }
 
   function foot() {
@@ -164,6 +179,12 @@
     });
 
     window.addEventListener('hashchange', () => { readHash(); chipsRender(); render(); });
+
+    // 썸네일 로드 실패 시 카드가 깨지지 않게 처리
+    grid.addEventListener('error', (e) => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG') img.closest('.card__media')?.classList.add('is-empty');
+    }, true);
   }
 
   async function boot() {

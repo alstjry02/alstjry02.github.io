@@ -300,6 +300,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--muted); background: #f6f1ed; font-weight: 600;
 }
 
+.card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+.card__media {
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fbf7f3;
+  border: 1px solid var(--line-soft);
+}
+.card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card__media.is-empty {
+  background: repeating-linear-gradient(135deg, #f8f1ec, #f8f1ec 6px, #fdf9f6 6px, #fdf9f6 12px);
+}
+.card__media.is-empty img { display: none; }
+.card__titles { min-width: 0; flex: 1 1 auto; }
+
 .card__brand {
   margin: 0 0 3px;
   font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
@@ -349,6 +375,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: #f8f1ec; border-radius: 5px;
   padding: 0 5px; margin: 1px 0;
 }
+.price__meta .mall { color: var(--ink-soft); font-weight: 650; }
 
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -364,6 +391,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cta:active { transform: scale(.99); }
 .cta svg {
   width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.card__alt {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px; font-weight: 650; letter-spacing: -0.02em;
+  color: var(--ink-soft);
+  background: #fbf6f2;
+  border: 1px solid var(--line-soft);
+  border-radius: 11px;
+  transition: all .18s var(--ease);
+}
+.card__alt:hover { color: var(--accent-deep); border-color: #e9d6cb; background: #faf1ec; }
+.card__alt svg {
+  width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round;
 }
 .card__stamp {
