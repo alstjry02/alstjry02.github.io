@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>더치페이 계산기 · 1/N 정산·커플 생활비 정산</title>
+<meta name="description" content="여러 명이 각자 결제한 금액을 넣으면 누가 누구에게 얼마 보내면 되는지 한 줄로 정리해 줍니다. 커플 생활비를 소득 비율로 나누는 정산도 됩니다.">
+<meta name="keywords" content="더치페이 계산기, 1/N 계산, 커플 생활비 정산, 회비 정산, N빵 계산기">
+<link rel="canonical" href="https://alstjry02.github.io/tools/dutch/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="더치페이 계산기 · 1/N 정산·커플 생활비 정산">
+<meta property="og:description" content="여러 명이 각자 결제한 금액을 넣으면 누가 누구에게 얼마 보내면 되는지 한 줄로 정리해 줍니다. 커플 생활비를 소득 비율로 나누는 정산도 됩니다.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/dutch/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1/N 더치페이·커플 생활비 정산기", "url": "https://alstjry02.github.io/tools/dutch/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "여러 명이 각자 결제한 금액을 넣으면 누가 누구에게 얼마 보내면 되는지 한 줄로 정리해 줍니다. 커플 생활비를 소득 비율로 나누는 정산도 됩니다.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="dutch">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/" class="on">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🧾 더치페이·정산</span>
+<h1>1/N 더치페이 · 커플 생활비 정산기</h1>
+<p class="lead">각자 결제한 금액만 넣으면 <b>누가 누구에게 얼마 보낼지</b> 한 줄로 정리해 줍니다. 회식·여행·모임 회비, 커플 생활비 비율 정산까지.</p>
+
+<div class="card">
+  <div class="seg">
+    <button data-dmode="equal" class="on" type="button">1/N 똑같이 나누기</button>
+    <button data-dmode="ratio" type="button">비율로 나누기</button>
+  </div>
+  <p class="mini hide" id="d_ratio_hint" style="margin:-6px 0 12px">소득이나 합의한 비율(예: 6:4)로 부담액을 나눕니다. 합이 100이 아니어도 비율대로 계산합니다.</p>
+  <div id="d_list"></div>
+  <div class="row" style="margin-top:4px">
+    <button class="btn ghost small" id="d_add" type="button">+ 사람 추가</button>
+    <button class="btn ghost small" id="d_reset" type="button">초기화</button>
+  </div>
+</div>
+
+<div class="result">
+  <div class="k">총 결제액</div>
+  <div class="big"><span id="d_total">0원</span></div>
+  <div class="sub"><span id="d_per_label">1인당</span> <b id="d_per">0원</b> · <span id="d_count">2명</span></div>
+</div>
+
+<div class="card">
+  <h2>이렇게 보내면 끝</h2>
+  <div id="d_lines"></div>
+  <button class="btn block hide" id="d_copy" type="button" style="margin-top:10px">정산 문구 복사</button>
+</div>
+
+<div class="card">
+  <h2>각자 부담 vs 결제</h2>
+  <table class="tbl">
+    <thead><tr><th>이름</th><th>부담액</th><th>결제액</th><th>차이</th></tr></thead>
+    <tbody id="d_detail"></tbody>
+  </table>
+</div>
+
+<div class="note">송금은 <b>최소 횟수</b>가 되도록 많이 낸 사람과 적게 낸 사람을 짝지어 정리합니다. 1원 미만 차이는 반올림해서 보여 주니, 실제 송금할 때 10원 단위로 맞춰도 됩니다.</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>더치페이 정산은 어떻게 계산하나요?</dt><dd>총 결제액을 인원(또는 비율)로 나눈 각자 부담액과 실제 결제액의 차이를 구한 뒤, 많이 낸 사람과 적게 낸 사람을 짝지어 최소 횟수로 송금하도록 정리합니다.</dd><dt>커플 생활비를 소득 비율로 나눌 수 있나요?</dt><dd>‘비율로 나누기’를 누르면 각자 부담 비율을 넣을 수 있습니다. 예를 들어 6:4로 넣으면 총 생활비의 60%와 40%를 각자 부담하고, 대신 결제한 금액과 비교해 정산합니다.</dd><dt>정산 결과를 단톡방에 붙여넣어도 되나요?</dt><dd>‘정산 문구 복사’를 누르면 “A → B 12,000원” 형태의 한 줄 요약이 복사됩니다. 그대로 메신저에 붙여 넣으면 됩니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "더치페이 정산은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "총 결제액을 인원(또는 비율)로 나눈 각자 부담액과 실제 결제액의 차이를 구한 뒤, 많이 낸 사람과 적게 낸 사람을 짝지어 최소 횟수로 송금하도록 정리합니다."}}, {"@type": "Question", "name": "커플 생활비를 소득 비율로 나눌 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "‘비율로 나누기’를 누르면 각자 부담 비율을 넣을 수 있습니다. 예를 들어 6:4로 넣으면 총 생활비의 60%와 40%를 각자 부담하고, 대신 결제한 금액과 비교해 정산합니다."}}, {"@type": "Question", "name": "정산 결과를 단톡방에 붙여넣어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "‘정산 문구 복사’를 누르면 “A → B 12,000원” 형태의 한 줄 요약이 복사됩니다. 그대로 메신저에 붙여 넣으면 됩니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

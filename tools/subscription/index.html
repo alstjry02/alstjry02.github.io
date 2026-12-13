@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구독료 계산기 · 숨은 구독 1년·5년 낭비 확인</title>
+<meta name="description" content="넷플릭스·유튜브 프리미엄·쿠팡 와우까지, 지금 구독 중인 서비스를 체크하면 월·1년·5년 총액과 안 쓰는 구독에 새는 돈을 계산합니다.">
+<meta name="keywords" content="구독료 계산기, 정기결제 확인, 구독 낭비, 넷플릭스 요금 합계, 1년 구독료">
+<link rel="canonical" href="https://alstjry02.github.io/tools/subscription/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="구독료 계산기 · 숨은 구독 1년·5년 낭비 확인">
+<meta property="og:description" content="넷플릭스·유튜브 프리미엄·쿠팡 와우까지, 지금 구독 중인 서비스를 체크하면 월·1년·5년 총액과 안 쓰는 구독에 새는 돈을 계산합니다.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/subscription/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "숨은 구독료 연간 낭비 계산기", "url": "https://alstjry02.github.io/tools/subscription/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "넷플릭스·유튜브 프리미엄·쿠팡 와우까지, 지금 구독 중인 서비스를 체크하면 월·1년·5년 총액과 안 쓰는 구독에 새는 돈을 계산합니다.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="subscription">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/" class="on">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">📉 구독료 낭비</span>
+<h1>숨은 구독료 연간 낭비 계산기</h1>
+<p class="lead">지금 구독 중인 서비스를 체크해 보세요. <b>월·1년·5년 총액</b>과 ‘안 쓰는 구독’에 새는 돈을 바로 계산합니다.</p>
+
+<div class="card">
+  <h2>내 구독 체크</h2>
+  <div class="subrow" style="border-bottom:1px solid #E6E9EF; padding-bottom:6px">
+    <span class="chk" style="width:16px"></span>
+    <span class="name" style="font-size:12px; color:#98A0AC; font-weight:700">서비스</span>
+    <span style="font-size:12px; color:#98A0AC; font-weight:700; width:104px; text-align:right">월 요금</span>
+    <span class="chk" style="font-size:12px; color:#98A0AC; font-weight:700">안 씀</span>
+  </div>
+  <div id="sub_list"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost small" id="sub_add" type="button">+ 직접 추가</button>
+    <button class="btn ghost small" id="sub_reset" type="button">모두 해제</button>
+  </div>
+</div>
+
+<div class="result">
+  <div class="k">구독 중 <span id="sub_count">0개</span> · 월 합계</div>
+  <div class="big"><span id="sub_month">0원</span></div>
+  <table>
+    <tr><td>1년</td><td id="sub_year">0원</td></tr>
+    <tr><td>5년</td><td id="sub_five">0원</td></tr>
+    <tr class="tot"><td>안 쓰는 구독 (월)</td><td id="sub_waste_month">0원</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>그냥 사라지는 돈</h2>
+  <p class="mini" id="sub_waste_line" style="margin:0 0 12px"></p>
+  <table class="tbl">
+    <thead><tr><th>안 쓰는 구독</th><th>금액</th></tr></thead>
+    <tbody>
+      <tr><td>1년</td><td id="sub_waste_year">0원</td></tr>
+      <tr><td>5년</td><td id="sub_waste_five">0원</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note">요금은 2026년 1월 기준 공개 요금을 기본값으로 넣어 두었습니다. 실제 결제 금액(할인·부가세·연간 결제)이 다르면 직접 고쳐 주세요. 해지한 구독은 체크를 풀면 합계에서 빠집니다.</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>구독료는 어떤 기준으로 계산하나요?</dt><dd>각 서비스 카드에 기본 요금을 넣어 두었고, 실제 결제 금액이 다르면 직접 고칠 수 있습니다. 체크한 서비스의 월 요금을 더해 1년·5년 총액을 계산합니다.</dd><dt>안 쓰는 구독은 어떻게 찾나요?</dt><dd>구독한 지 오래됐는데 최근 한 달간 열어 보지 않았다면 ‘안 씀’에 체크해 보세요. 그 금액만 1년·5년 단위로 따로 계산해 보여 줍니다.</dd><dt>해지한 구독은 어떻게 되나요?</dt><dd>체크를 해제하면 합계에서 빠집니다. 무료 체험 중인 서비스도 종료 예정일을 적어 두고 체크해 두면 결제 시작 전에 알 수 있습니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "구독료는 어떤 기준으로 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "각 서비스 카드에 기본 요금을 넣어 두었고, 실제 결제 금액이 다르면 직접 고칠 수 있습니다. 체크한 서비스의 월 요금을 더해 1년·5년 총액을 계산합니다."}}, {"@type": "Question", "name": "안 쓰는 구독은 어떻게 찾나요?", "acceptedAnswer": {"@type": "Answer", "text": "구독한 지 오래됐는데 최근 한 달간 열어 보지 않았다면 ‘안 씀’에 체크해 보세요. 그 금액만 1년·5년 단위로 따로 계산해 보여 줍니다."}}, {"@type": "Question", "name": "해지한 구독은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "체크를 해제하면 합계에서 빠집니다. 무료 체험 중인 서비스도 종료 예정일을 적어 두고 체크해 두면 결제 시작 전에 알 수 있습니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

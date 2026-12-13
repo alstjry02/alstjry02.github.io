@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인스타그램·스레드 줄바꿈 유지 변환기 (공백 정리)</title>
+<meta name="description" content="인스타그램·스레드에 붙여넣으면 사라지는 줄바꿈을 보이지 않는 문자로 고정합니다. 줄 끝 공백 정리, 연속 공백 압축, 한 줄 합치기도 한 번에.">
+<meta name="keywords" content="인스타 줄바꿈, 스레드 줄바꿈, 캡션 줄바꿈 유지, 공백 제거, 줄바꿈 변환">
+<link rel="canonical" href="https://alstjry02.github.io/tools/sns/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="인스타그램·스레드 줄바꿈 유지 변환기 (공백 정리)">
+<meta property="og:description" content="인스타그램·스레드에 붙여넣으면 사라지는 줄바꿈을 보이지 않는 문자로 고정합니다. 줄 끝 공백 정리, 연속 공백 압축, 한 줄 합치기도 한 번에.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/sns/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SNS 줄바꿈·공백 유지 변환기", "url": "https://alstjry02.github.io/tools/sns/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "인스타그램·스레드에 붙여넣으면 사라지는 줄바꿈을 보이지 않는 문자로 고정합니다. 줄 끝 공백 정리, 연속 공백 압축, 한 줄 합치기도 한 번에.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="sns">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/" class="on">줄바꿈</a><a href="/tools/qr/">QR코드</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">✍️ SNS 캡션</span>
+<h1>SNS 줄바꿈·공백 유지 변환기</h1>
+<p class="lead">인스타그램·스레드에 붙여넣으면 <b>줄바꿈이 붙어 버리는 문제</b>를 보이지 않는 문자로 고정합니다. 줄 끝 공백 정리와 한 줄 합치기도 한 번에.</p>
+
+<div class="card">
+  <div class="seg">
+    <button data-nmode="lines" class="on" type="button">줄바꿈 유지</button>
+    <button data-nmode="oneline" type="button">한 줄로 합치기</button>
+  </div>
+  <div class="field">
+    <label for="n_in">원문 <span id="n_from_len" class="mini"></span></label>
+    <textarea id="n_in" placeholder="인스타그램·스레드에 올릴 캡션을 붙여넣으세요."></textarea>
+  </div>
+  <div class="row" style="gap:14px">
+    <label class="chk"><input type="checkbox" id="n_trim" checked> 줄 끝 공백 제거</label>
+    <label class="chk"><input type="checkbox" id="n_space" checked> 연속 공백 1칸</label>
+    <label class="chk"><input type="checkbox" id="n_blank" checked> 빈 줄 유지</label>
+  </div>
+  <div class="field" style="margin-top:14px">
+    <label for="n_char">줄 끝에 넣을 보이지 않는 문자</label>
+    <select id="n_char">
+      <option value="zw">제로폭 공백 (U+200B) — 일반적</option>
+      <option value="br">점자 공백 (U+2800) — 빈 줄까지 보이게</option>
+    </select>
+  </div>
+</div>
+
+<div class="card">
+  <h2>변환 결과 <span id="n_count" class="tag" style="margin:0 0 0 6px">0자</span></h2>
+  <div class="field" style="margin-bottom:12px">
+    <textarea id="n_out" readonly placeholder="결과가 여기에 나옵니다."></textarea>
+  </div>
+  <div class="row">
+    <button class="btn" id="n_copy" type="button">결과 복사</button>
+    <button class="btn ghost" id="n_reset" type="button">지우기</button>
+  </div>
+</div>
+
+<div class="note">‘결과 복사’한 글을 인스타그램 앱에 붙여넣으면 줄이 붙지 않습니다. 빈 줄은 <b>점자 공백(U+2800)</b>을 넣어야 눈에 보이는 한 줄 띄우기가 유지됩니다. 글자수 제한(2,200자)은 위 카운터로 확인하세요.</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>인스타그램에서 줄바꿈이 사라지는 이유는?</dt><dd>앱이 캡션을 붙여넣을 때 줄 끝의 공백·개행을 정리하기 때문입니다. 줄 끝에 보이지 않는 문자(제로폭 공백)를 넣으면 줄이 붙지 않고 그대로 유지됩니다.</dd><dt>빈 줄은 어떻게 유지하나요?</dt><dd>빈 줄은 ‘점자 공백(U+2800)’으로 채우면 인스타그램·스레드에서 한 줄 띄우기가 그대로 보입니다. ‘빈 줄 유지’를 체크하면 자동으로 채워 줍니다.</dd><dt>한 줄로 합치기는 어디에 쓰나요?</dt><dd>여러 줄로 복사된 글을 한 문단으로 붙일 때 씁니다. 줄바꿈을 공백으로 바꾸고 중복 공백을 정리합니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "인스타그램에서 줄바꿈이 사라지는 이유는?", "acceptedAnswer": {"@type": "Answer", "text": "앱이 캡션을 붙여넣을 때 줄 끝의 공백·개행을 정리하기 때문입니다. 줄 끝에 보이지 않는 문자(제로폭 공백)를 넣으면 줄이 붙지 않고 그대로 유지됩니다."}}, {"@type": "Question", "name": "빈 줄은 어떻게 유지하나요?", "acceptedAnswer": {"@type": "Answer", "text": "빈 줄은 ‘점자 공백(U+2800)’으로 채우면 인스타그램·스레드에서 한 줄 띄우기가 그대로 보입니다. ‘빈 줄 유지’를 체크하면 자동으로 채워 줍니다."}}, {"@type": "Question", "name": "한 줄로 합치기는 어디에 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "여러 줄로 복사된 글을 한 문단으로 붙일 때 씁니다. 줄바꿈을 공백으로 바꾸고 중복 공백을 정리합니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

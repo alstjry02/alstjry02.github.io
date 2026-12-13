@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR코드 만들기 · 무료 QR 생성기 (서버 전송 없음)</title>
+<meta name="description" content="링크·글자를 넣으면 바로 QR코드가 만들어집니다. 외부 라이브러리 없이 브라우저에서만 생성하고, PNG로 내려받아 바로 쓸 수 있습니다.">
+<meta name="keywords" content="QR코드 만들기, 큐알코드 생성기, 무료 QR, 링크 QR, 와이파이 QR">
+<link rel="canonical" href="https://alstjry02.github.io/tools/qr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QR코드 만들기 · 무료 QR 생성기 (서버 전송 없음)">
+<meta property="og:description" content="링크·글자를 넣으면 바로 QR코드가 만들어집니다. 외부 라이브러리 없이 브라우저에서만 생성하고, PNG로 내려받아 바로 쓸 수 있습니다.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/qr/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "간편 QR코드 생성기", "url": "https://alstjry02.github.io/tools/qr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "링크·글자를 넣으면 바로 QR코드가 만들어집니다. 외부 라이브러리 없이 브라우저에서만 생성하고, PNG로 내려받아 바로 쓸 수 있습니다.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="qr">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/" class="on">QR코드</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🔳 QR 코드</span>
+<h1>간편 QR코드 생성기</h1>
+<p class="lead">링크나 글자를 넣으면 <b>바로 QR코드</b>가 만들어집니다. 외부 라이브러리 없이 브라우저에서만 생성하고, PNG로 내려받아 쓰세요.</p>
+
+<div class="card">
+  <div class="field">
+    <label for="q_text">담을 내용 (링크·문구·연락처)</label>
+    <textarea id="q_text" style="min-height:90px" placeholder="https://autotoolslab.com">https://autotoolslab.com</textarea>
+  </div>
+  <div class="row" style="margin-bottom:12px">
+    <button class="btn ghost small" data-qpreset="https://alstjry02.github.io/tools/" type="button">이 페이지 주소</button>
+    <button class="btn ghost small" data-qpreset="https://autotoolslab.com" type="button">오토툴즈 랩</button>
+    <button class="btn ghost small" data-qpreset="https://alstjry02.github.io/sheet/" type="button">무료 점검표</button>
+  </div>
+  <div class="field" style="margin-bottom:14px">
+    <label for="q_level">오류정정 레벨</label>
+    <select id="q_level">
+      <option value="L">L — 7% (가장 작은 코드)</option>
+      <option value="M" selected>M — 15% (일반 추천)</option>
+      <option value="Q">Q — 25% (인쇄·접힘 대비)</option>
+      <option value="H">H — 30% (로고 삽입 대비)</option>
+    </select>
+  </div>
+  <div class="qr-box"><canvas id="q_canvas" width="512" height="512" aria-label="QR 코드 미리보기"></canvas></div>
+  <p class="mini" id="q_msg" style="text-align:center; margin:8px 0 14px"></p>
+  <a class="btn block hide" id="q_dl" download>PNG로 내려받기</a>
+  <button class="btn ghost block" id="q_clear" type="button" style="margin-top:8px">내용 지우기</button>
+</div>
+
+<div class="note">QR 코드는 <b>서버로 전송되지 않습니다</b>. 페이지 안의 자바스크립트가 직접 계산해 그림을 그리기 때문에 링크·연락처가 어디에도 저장되지 않고, 오프라인에서도 동작합니다.</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>QR코드는 어디로 전송되나요?</dt><dd>어디로도 전송되지 않습니다. 브라우저 안에서 자바스크립트로 직접 만들어 캔버스에 그리기 때문에, 링크·연락처 같은 내용이 서버에 저장되지 않습니다.</dd><dt>오류정정 레벨은 무엇을 고르면 되나요?</dt><dd>일반적인 링크·글자는 M(15%)이면 충분합니다. 인쇄물이 접히거나 로고를 넣을 때는 Q·H를 고르면 일부가 가려져도 인식됩니다.</dd><dt>만든 QR코드를 상업적으로 써도 되나요?</dt><dd>네. 이 페이지에서 만든 이미지는 자유롭게 사용하실 수 있습니다. 다만 QR코드에 담긴 내용의 권리와 책임은 사용자에게 있습니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "QR코드는 어디로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "어디로도 전송되지 않습니다. 브라우저 안에서 자바스크립트로 직접 만들어 캔버스에 그리기 때문에, 링크·연락처 같은 내용이 서버에 저장되지 않습니다."}}, {"@type": "Question", "name": "오류정정 레벨은 무엇을 고르면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "일반적인 링크·글자는 M(15%)이면 충분합니다. 인쇄물이 접히거나 로고를 넣을 때는 Q·H를 고르면 일부가 가려져도 인식됩니다."}}, {"@type": "Question", "name": "만든 QR코드를 상업적으로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 이 페이지에서 만든 이미지는 자유롭게 사용하실 수 있습니다. 다만 QR코드에 담긴 내용의 권리와 책임은 사용자에게 있습니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+<script src="/tools/assets/qrcode.js"></script>
+</body>
+</html>

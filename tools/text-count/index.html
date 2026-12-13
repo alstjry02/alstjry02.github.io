@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 · 바이트 계산기 (공백 포함/제외, UTF-8·EUC-KR)</title>
+<meta name="description" content="붙여넣은 글의 글자수(공백 포함·제외), 단어 수, 줄 수, UTF-8·EUC-KR 바이트를 즉시 계산합니다. 자기소개서·이력서·SNS 글자수 제한 확인용.">
+<meta name="keywords" content="글자수 세기, 바이트 계산기, 공백 제외 글자수, 자기소개서 글자수, UTF-8 바이트">
+<link rel="canonical" href="https://alstjry02.github.io/tools/text-count/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="글자수 세기 · 바이트 계산기 (공백 포함/제외, UTF-8·EUC-KR)">
+<meta property="og:description" content="붙여넣은 글의 글자수(공백 포함·제외), 단어 수, 줄 수, UTF-8·EUC-KR 바이트를 즉시 계산합니다. 자기소개서·이력서·SNS 글자수 제한 확인용.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/text-count/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "글자수·바이트 세기", "url": "https://alstjry02.github.io/tools/text-count/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "붙여넣은 글의 글자수(공백 포함·제외), 단어 수, 줄 수, UTF-8·EUC-KR 바이트를 즉시 계산합니다. 자기소개서·이력서·SNS 글자수 제한 확인용.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="text-count">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/" class="on">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🔤 글자수·바이트</span>
+<h1>글자수 · 바이트 세기</h1>
+<p class="lead">글을 붙여넣으면 공백 포함·제외 글자수, 단어 수, 줄 수, UTF-8·EUC-KR 바이트를 동시에 계산합니다. 자기소개서·이력서·SNS 글자수 제한 확인용.</p>
+
+<div class="card">
+  <div class="field">
+    <label for="t_text">내용</label>
+    <textarea id="t_text" placeholder="여기에 글을 붙여넣으세요. (Ctrl+V / 길게 눌러 붙여넣기)"></textarea>
+  </div>
+  <div class="row">
+    <button class="btn ghost small" id="t_paste" type="button">붙여넣기</button>
+    <button class="btn ghost small" id="t_clear" type="button">지우기</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>지금 세어 보기</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="k">공백 포함</div><div class="v"><span id="t_all">0</span><small>자</small></div></div>
+    <div class="stat"><div class="k">공백 제외</div><div class="v"><span id="t_nospace">0</span><small>자</small></div></div>
+    <div class="stat"><div class="k">줄바꿈 제외</div><div class="v"><span id="t_noline">0</span><small>자</small></div></div>
+    <div class="stat"><div class="k">단어 수</div><div class="v"><span id="t_words">0</span><small>개</small></div></div>
+    <div class="stat"><div class="k">줄 수</div><div class="v"><span id="t_lines">0</span><small>줄</small></div></div>
+    <div class="stat"><div class="k">바이트(UTF-8)</div><div class="v"><span id="t_utf8">0</span><small>B</small></div></div>
+  </div>
+  <div class="stat" style="margin-top:8px"><div class="k">바이트(EUC-KR·한글 2바이트)</div><div class="v"><span id="t_cp949">0</span><small>B</small></div></div>
+</div>
+
+<div class="card">
+  <h2>글자수 제한까지 얼마나 남았나</h2>
+  <div id="t_bars"></div>
+  <p class="mini" style="margin:6px 0 0">제한을 넘으면 빨간색으로 표시됩니다.</p>
+</div>
+
+<div class="note">자기소개서는 보통 <b>공백 포함</b> 기준으로 글자수를 세지만, 일부 기관은 공백 제외로 봅니다. 둘 다 표시되니 지원처 기준에 맞춰 확인하세요.</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>바이트 계산은 어떤 기준인가요?</dt><dd>UTF-8은 실제 인코딩 바이트를 그대로 계산합니다(한글 3바이트·영문 1바이트). EUC-KR(CP949)은 한글 2바이트·영문 1바이트 기준으로 계산하며, 일부 특수문자·이모지는 실제와 1~2바이트 차이가 날 수 있습니다.</dd><dt>공백 제외 글자수는 어떻게 세나요?</dt><dd>띄어쓰기·줄바꿈·탭을 모두 뺀 글자 수입니다. 자기소개서 글자수 제한은 보통 공백 포함 기준이지만, 일부 기관은 공백 제외로 봅니다.</dd><dt>이모지가 두 글자로 세어지는 이유는?</dt><dd>이모지는 UTF-16에서 2개 코드로 저장되는 경우가 많아 자바스크립트 문자열 길이가 2로 나옵니다. 이 도구는 화면에 보이는 글자 단위로 세도록 처리했습니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "바이트 계산은 어떤 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8은 실제 인코딩 바이트를 그대로 계산합니다(한글 3바이트·영문 1바이트). EUC-KR(CP949)은 한글 2바이트·영문 1바이트 기준으로 계산하며, 일부 특수문자·이모지는 실제와 1~2바이트 차이가 날 수 있습니다."}}, {"@type": "Question", "name": "공백 제외 글자수는 어떻게 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "띄어쓰기·줄바꿈·탭을 모두 뺀 글자 수입니다. 자기소개서 글자수 제한은 보통 공백 포함 기준이지만, 일부 기관은 공백 제외로 봅니다."}}, {"@type": "Question", "name": "이모지가 두 글자로 세어지는 이유는?", "acceptedAnswer": {"@type": "Answer", "text": "이모지는 UTF-16에서 2개 코드로 저장되는 경우가 많아 자바스크립트 문자열 길이가 2로 나옵니다. 이 도구는 화면에 보이는 글자 단위로 세도록 처리했습니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>
