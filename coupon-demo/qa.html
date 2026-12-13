@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>쿠폰 미리보기 (폰 크기) · 실전 매출 관제탑</title>
+<style>
+  body{margin:0;background:#EEF1F5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#243449}
+  .bar{padding:14px 20px;background:#0B1F3A;color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .bar b{font-size:14px}
+  .bar span{color:#9FB3CC;font-size:12px}
+  .stage{padding:22px;display:flex;gap:22px;align-items:flex-start}
+  .phone{width:390px;height:844px;border:0;border-radius:26px;box-shadow:0 18px 40px -18px rgba(11,31,58,.55);background:#0A1220}
+  .cap{font-size:12px;color:#5A6B7F;margin-bottom:8px}
+  .tip{max-width:420px;font-size:12.5px;line-height:1.8;color:#48576B;background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:16px 18px}
+  .tip b{color:#0B1F3A}
+  .tip code{background:#F1F4F8;padding:1px 5px;border-radius:4px;font-size:11.5px}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <b>📱 쿠폰 미리보기 — 폰 크기(390×844)</b>
+    <span>미팅 때 노트북 화면으로 그대로 보여줄 수 있습니다</span>
+  </div>
+  <div class="stage">
+    <div>
+      <div class="cap">/coupon-demo/ · 데모 모드</div>
+      <iframe class="phone" src="./?v=4&demo=1&store=%EC%B2%AD%EC%A3%BC%20%EC%9A%B0%EC%95%94%EB%8F%99%20%C2%B7%20%EC%83%98%ED%94%8C%EC%B9%B4%ED%8E%98" title="시크릿 쿠폰 미리보기"></iframe>
+    </div>
+    <div class="tip">
+      <b>데모 순서 (3분)</b><br>
+      1. <code>쿠폰 받기</code> → 코드·바코드 발급<br>
+      2. <code>직원 확인 : 쿠폰 사용 완료</code> → 확인 시트<br>
+      3. <code>사용 처리</code> → “관제탑 반영” 3단계 + 시트 +1<br><br>
+      <b>되돌리기</b> — 화면 맨 아래 <code>데모 초기화</code><br>
+      <b>매장명 바꾸기</b> — 주소에 <code>?store=매장명</code><br>
+      <b>실제 연동</b> — <code>?gas=웹앱URL&amp;token=보안키</code>
+    </div>
+  </div>
+</body>
+</html>
