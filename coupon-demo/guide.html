@@ -742,10 +742,13 @@ function recordCoupon_(p, action) {
     var rowDate = fmtDate_(dash.getRange(row, CFG.DATE_COL).getValue());
     counts = readCouponCounts_(dash, row);
 
+    var memo = [];
+    if (target.created) memo.push('오늘 날짜 행 자동 생성');
+    if (p.ts) memo.push('client ' + short_(String(p.ts), 32));
     log.appendRow([new Date(), code, String(p.store || ''), row,
                    action === 'issue' ? counts.issued : counts.used,
                    String(p.staff || ''), action === 'issue' ? '발급' : '사용',
-                   target.created ? '오늘 날짜 행 자동 생성' : '']);
+                   memo.join(' / ')]);
 
     return {
       ok: true,
