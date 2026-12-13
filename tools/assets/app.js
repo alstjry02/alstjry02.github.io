@@ -791,6 +791,636 @@
     calc();
   }
 
+  /* ─────────────────────── 9. 배달앱 실제 정산금 ─────────────────────── */
+  function initDelivery() {
+    var priceIn = $('dl_price');
+    if (!priceIn) return;
+    var platSel = $('dl_plat'), feeIn = $('dl_fee'), payIn = $('dl_pay');
+    var delIn = $('dl_del'), cpIn = $('dl_coupon'), vatChk = $('dl_vat');
+    var rateIn = $('dl_rate'), cogsIn = $('dl_cogs'), cntIn = $('dl_count');
+    var cogsMode = 'rate';
+
+    // 2026년 상생 요금제 프리셋 (중개이용료%, 결제수수료%, 가게 부담 배달비)
+    var PLAT = {
+      baemin: [7.8, 3.0, 3400],
+      baeminLow: [2.0, 3.0, 2900],
+      baeminShop: [6.8, 3.0, 0],
+      coupang: [7.8, 3.0, 3400],
+      yogiyo: [9.7, 3.0, 2900]
+    };
+
+    platSel.addEventListener('change', function () {
+      var p = PLAT[platSel.value];
+      if (p) { feeIn.value = p[0]; payIn.value = p[1]; delIn.value = p[2]; }
+      calc();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dlmode]'), function (b) {
+      b.addEventListener('click', function () {
+        cogsMode = b.getAttribute('data-dlmode');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-dlmode]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        var p = num(priceIn.value);
+        if (cogsMode === 'cost') {
+          $('dl_rate_wrap').style.display = 'none';
+          $('dl_cogs_wrap').style.display = '';
+          cogsIn.value = Math.round(p * num(rateIn.value) / 100);
+        } else {
+          $('dl_rate_wrap').style.display = '';
+          $('dl_cogs_wrap').style.display = 'none';
+          rateIn.value = p > 0 && num(cogsIn.value) > 0 ? +(num(cogsIn.value) / p * 100).toFixed(1) : 0;
+        }
+        calc();
+      });
+    });
+
+    function pct(n) { return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+    function krw(n) { return (n < 0 ? '-' : '') + won(Math.abs(n)) + '원'; }
+    function cut(n) { return Math.round(n) < 1 ? '0원' : '−' + won(n) + '원'; }
+    function compact(n) {
+      var a = Math.abs(n);
+      if (a >= 100000000) return (a / 100000000).toFixed(1).replace(/\.0$/, '') + '억원';
+      if (a >= 10000) return Math.round(a / 10000) + '만원';
+      return won(a) + '원';
+    }
+
+    function calc() {
+      var price = Math.max(0, num(priceIn.value));
+      var vatMul = vatChk.checked ? 1.1 : 1;
+      var feeRate = Math.max(0, num(feeIn.value));
+      var payRate = Math.max(0, num(payIn.value));
+      var fee = price * feeRate / 100;
+      var payfee = price * payRate / 100;
+      var feeVat = (fee + payfee) * (vatMul - 1);
+      var delBase = Math.max(0, num(delIn.value));
+      var del = delBase * vatMul;
+      var coupon = Math.max(0, num(cpIn.value));
+      var cogsRate = Math.max(0, num(rateIn.value));
+      var cogs = cogsMode === 'rate' ? price * cogsRate / 100 : Math.max(0, num(cogsIn.value));
+
+      var deduct = fee + payfee + feeVat + del + coupon;
+      var settle = price - deduct;
+      var net = settle - cogs;
+      var settleRate = price > 0 ? settle / price * 100 : 0;
+      var netRate = price > 0 ? net / price * 100 : 0;
+      var cnt = Math.max(0, num(cntIn.value));
+
+      $('dl_settle').textContent = won(settle);
+      $('dl_settle').style.color = settle < 0 ? '#FF8E76' : '';
+      $('dl_settle_rate').textContent = price > 0 ? pct(settleRate) : '—';
+      $('dl_net').textContent = krw(net) + (price > 0 ? ' (' + pct(netRate) + ')' : '');
+      $('dl_net').style.color = net < 0 ? '#FFC2B4' : '';
+
+      $('dl_b_price').textContent = krw(price);
+      $('dl_b_fee').textContent = cut(fee);
+      $('dl_b_pay').textContent = cut(payfee);
+      $('dl_b_feevat').textContent = cut(feeVat);
+      $('dl_b_del').textContent = cut(del);
+      $('dl_b_coupon').textContent = cut(coupon);
+      $('dl_b_cogs').textContent = cut(cogs);
+      $('dl_cogs_pct').textContent = cogsMode === 'rate' ? '(원가율 ' + pct(cogsRate) + ')' : '';
+      $('dl_b_net').textContent = krw(net);
+
+      // 월 합계
+      $('dl_m_sales').textContent = won(price * cnt);
+      $('dl_m_settle').textContent = won(settle * cnt);
+      $('dl_m_net').textContent = won(net * cnt);
+      $('dl_m_net').style.color = net < 0 ? '#C0432B' : '';
+      $('dl_m_deduct').textContent = won(deduct * cnt);
+      $('dl_m_line').innerHTML = cnt > 0
+        ? '월 ' + won(cnt) + '건이면 <b>' + krw(net * cnt) + '</b>이 남습니다. 손님이 낸 ' + compact(price * cnt) + ' 중 ' + compact(deduct * cnt) + '이 플랫폼·배달·할인으로 빠집니다.'
+        : '월 주문 건수를 넣으면 월 예상 순수익을 계산합니다.';
+
+      // 적자 방지 최소 판매가
+      var feeCoef = (feeRate + payRate) / 100 * vatMul;
+      var den = 1 - feeCoef - (cogsMode === 'rate' ? cogsRate / 100 : 0);
+      var fixedPart = delBase * vatMul + coupon + (cogsMode === 'cost' ? cogs : 0);
+      var badge = $('dl_min_badge');
+      if (den > 0.0001) {
+        var minP = Math.ceil((fixedPart / den) / 100) * 100;
+        var gap = price - minP;
+        $('dl_min').textContent = won(minP);
+        $('dl_min_gap').textContent = (gap >= 0 ? '+' : '') + won(gap) + '원';
+        $('dl_min_gap').style.color = gap < 0 ? '#C0432B' : '';
+        badge.textContent = gap >= 0 ? '지금 판매가는 안전' : '지금 판매가는 손해';
+        badge.className = 'tag ' + (gap >= 0 ? 'ok' : 'bad');
+        $('dl_min_line').innerHTML = gap >= 0
+          ? '판매가를 <b>' + won(minP) + '원</b> 밑으로 내리면 한 건마다 손해입니다. 지금은 ' + krw(gap) + ' 여유가 있습니다.'
+          : '지금 판매가로는 한 건에 <b>' + krw(-gap) + '</b>씩 손해입니다. <b>' + won(minP) + '원</b> 이상으로 올리거나 배달비·쿠폰 부담을 줄여야 합니다.';
+      } else {
+        $('dl_min').textContent = '—';
+        $('dl_min_gap').textContent = '—';
+        badge.textContent = '구조 점검 필요';
+        badge.className = 'tag bad';
+        $('dl_min_line').textContent = '수수료·원가율의 합이 100%를 넘어 팔수록 손해인 구조입니다. 요율이나 원가율을 먼저 확인하세요.';
+      }
+    }
+
+    Array.prototype.forEach.call([priceIn, feeIn, payIn, delIn, cpIn, rateIn, cogsIn, cntIn], function (el) {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    vatChk.addEventListener('change', calc);
+    calc();
+  }
+
+  /* ─────────────────────── 10. 알바 주휴수당·실제 인건비 ─────────────────────── */
+  function initAlba() {
+    var wageIn = $('a_wage');
+    if (!wageIn) return;
+    var daysIn = $('a_days'), hoursIn = $('a_hours'), insChk = $('a_ins');
+    var rateIn = $('a_rate'), retChk = $('a_ret'), duruChk = $('a_duru');
+    var WEEKS = 365 / 12 / 7; // 월 평균 주 수 4.345
+
+    function krw(n) { return (n < 0 ? '-' : '') + won(Math.abs(n)) + '원'; }
+
+    function calc() {
+      var wage = Math.max(0, num(wageIn.value));
+      var days = Math.max(0, Math.min(7, num(daysIn.value)));
+      var hours = Math.max(0, Math.min(24, num(hoursIn.value)));
+      var weekly = days * hours;
+      var juhyuH = weekly >= 15 ? 8 * Math.min(1, weekly / 40) : 0;
+      var weekPay = (weekly + juhyuH) * wage;
+      var monthPay = weekPay * WEEKS;
+      var realWage = weekly > 0 ? weekPay / weekly : 0;
+      var insRate = Math.max(0, num(rateIn.value)) / 100;
+      var ins = insChk.checked ? monthPay * insRate : 0;
+      // 두루누리: 10인 미만·월보수 270만원 미만 신규가입자 — 국민연금·고용보험(실업급여) 사업주분의 80%
+      var duru = 0;
+      if (insChk.checked && duruChk.checked && monthPay < 2700000) {
+        duru = Math.min(monthPay * 0.0475 * 0.8, 87400) + Math.min(monthPay * 0.009 * 0.8, 21160);
+      }
+      if (duru > ins) duru = ins;
+      var insNet = ins - duru;
+      var retire = retChk.checked ? monthPay / 12 : 0;
+      var total = monthPay + insNet + retire;
+      var perHour = weekly > 0 ? total / (weekly * WEEKS) : 0;
+
+      $('a_month').textContent = won(monthPay);
+      $('a_real').textContent = won(realWage) + '원';
+      $('a_real').style.color = realWage > wage * 1.001 ? '#2E8B74' : '';
+      var badge = $('a_juhyu_badge');
+      badge.textContent = juhyuH > 0 ? '주휴수당 대상 (주 ' + won(weekly) + '시간)' : '주휴수당 없음 (주 15시간 미만)';
+      badge.className = 'tag ' + (juhyuH > 0 ? 'ok' : 'bad');
+
+      $('a_b_wage').textContent = won(wage) + '원';
+      $('a_b_weekly').textContent = won(weekly) + '시간 (주 ' + won(days) + '일 × ' + won(hours) + '시간)';
+      $('a_b_juhyu_h').textContent = juhyuH > 0 ? won(juhyuH) + '시간' : '0시간 (대상 아님)';
+      $('a_b_weekpay').textContent = krw(weekPay);
+      $('a_b_month').textContent = krw(monthPay);
+      $('a_b_ins').textContent = ins > 0 ? '−' + krw(ins) : '미가입(0원)';
+      $('a_b_duru').textContent = duru > 0 ? '+' + krw(duru) : '−';
+      $('a_duru_row').classList.toggle('hide', !(insChk.checked && duruChk.checked));
+      $('a_b_ret').textContent = retire > 0 ? '−' + krw(retire) : '미반영';
+      $('a_b_total').textContent = krw(total);
+
+      $('a_total').textContent = won(total);
+      $('a_total_hour').textContent = weekly > 0 ? '실제 근무 1시간당 사장님 부담 ' + won(perHour) + '원' : '근무 조건을 입력하면 계산됩니다.';
+      $('a_ins_hint').textContent = insChk.checked
+        ? '사업주 부담률 ' + (Math.round(insRate * 10000) / 100) + '% (국민연금 4.75 + 건강 3.595 + 장기요양 0.472 + 고용 1.15 + 산재 0.86 기준)'
+        : '4대보험 미가입으로 계산했습니다. 주 15시간 이상·월 8일 이상이면 가입 대상이 되는 경우가 많습니다.';
+    }
+
+    Array.prototype.forEach.call([wageIn, daysIn, hoursIn, rateIn], function (el) {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    insChk.addEventListener('change', calc);
+    retChk.addEventListener('change', calc);
+    if (duruChk) duruChk.addEventListener('change', calc);
+    calc();
+  }
+
+  /* ─────────────────────── 11. 메뉴 원가·적정 판매가 역산 ─────────────────────── */
+  function initRecipe() {
+    var nameIn = $('r_name');
+    if (!nameIn) return;
+    var list = $('r_list'), totalIn = $('r_total'), targetIn = $('r_target_val'), vatChk = $('r_vat');
+    var mode = 'items', tmode = 'cost';
+    var items = [
+      { name: '원두', price: 18000, qty: 1000, use: 18 },
+      { name: '우유', price: 2500, qty: 1000, use: 150 },
+      { name: '테이크아웃 컵', price: 90, qty: 50, use: 1 }
+    ];
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rmode]'), function (b) {
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-rmode');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rmode]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        $('r_items_wrap').classList.toggle('hide', mode !== 'items');
+        $('r_total_wrap').classList.toggle('hide', mode !== 'total');
+        var c = currentCost();
+        if (mode === 'total') totalIn.value = Math.round(c);
+        calc();
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rtarget]'), function (b) {
+      b.addEventListener('click', function () {
+        tmode = b.getAttribute('data-rtarget');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rtarget]'), function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        $('r_target_unit').textContent = '%';
+          $('r_target_label').textContent = tmode === 'cost' ? '목표 원가율 (판매가 대비 %)' : '목표 마진율 (매출총이익 ÷ 판매가 %)';
+        calc();
+      });
+    });
+
+    function currentCost() {
+      if (mode === 'total') return Math.max(0, num(totalIn.value));
+      var c = 0;
+      items.forEach(function (it) {
+        var q = num(it.qty);
+        if (q > 0) c += num(it.price) * num(it.use) / q;
+      });
+      return c;
+    }
+
+    function rowCost(it) {
+      var q = num(it.qty);
+      return q > 0 ? num(it.price) * num(it.use) / q : 0;
+    }
+
+    function render() {
+      list.innerHTML = items.map(function (it, i) {
+        return '<div class="item">' +
+          '<div class="irow">' +
+          '<input type="text" value="' + (it.name || '').replace(/"/g, '&quot;') + '" placeholder="재료 이름 (예: 원두)" data-f="name" data-i="' + i + '" aria-label="재료 ' + (i + 1) + ' 이름">' +
+          (items.length > 1 ? '<button class="icon-btn" data-del="' + i + '" type="button" aria-label="삭제">×</button>' : '') +
+          '</div>' +
+          '<div class="ifields">' +
+          '<div class="field"><label>구매가</label><input type="number" inputmode="numeric" min="0" value="' + (it.price || '') + '" placeholder="0" data-f="price" data-i="' + i + '" aria-label="구매가 ' + (i + 1) + '"></div>' +
+          '<div class="field"><label>구매량</label><input type="number" inputmode="decimal" min="0" value="' + (it.qty || '') + '" placeholder="g·ml" data-f="qty" data-i="' + i + '" aria-label="구매량 ' + (i + 1) + '"></div>' +
+          '<div class="field"><label>1인분 사용</label><input type="number" inputmode="decimal" min="0" value="' + (it.use || '') + '" placeholder="g·ml" data-f="use" data-i="' + i + '" aria-label="사용량 ' + (i + 1) + '"></div>' +
+          '</div></div>';
+      }).join('');
+      calc();
+    }
+
+    list.addEventListener('input', function (e) {
+      var t = e.target, i = t.getAttribute('data-i');
+      if (i === null) return;
+      var f = t.getAttribute('data-f');
+      if (f === 'name') items[+i].name = t.value;
+      else items[+i][f] = num(t.value);
+      calc();
+    });
+    list.addEventListener('click', function (e) {
+      var d = e.target.getAttribute && e.target.getAttribute('data-del');
+      if (d !== null && d !== undefined) { items.splice(+d, 1); render(); }
+    });
+    $('r_add').addEventListener('click', function () {
+      items.push({ name: '', price: 0, qty: 0, use: 0 });
+      render();
+    });
+    $('r_reset').addEventListener('click', function () {
+      items = [
+        { name: '원두', price: 18000, qty: 1000, use: 18 },
+        { name: '우유', price: 2500, qty: 1000, use: 150 },
+        { name: '테이크아웃 컵', price: 90, qty: 50, use: 1 }
+      ];
+      render();
+    });
+
+    function pct(n) { return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '') + '%'; }
+
+    function calc() {
+      var cost = currentCost();
+      var tv = Math.max(0, num(targetIn.value));
+      var sellNet = 0;
+      if (tmode === 'cost') {
+        if (tv > 0) sellNet = cost / (tv / 100);
+      } else if (tv < 100) {
+        sellNet = cost / (1 - tv / 100);
+      }
+      sellNet = sellNet > 0 ? Math.round(sellNet / 100) * 100 : 0;
+      var sellGross = Math.ceil(sellNet * 1.1 / 100) * 100;
+      var show = vatChk.checked ? sellGross : sellNet;
+      var profit = sellNet - cost;
+      var realCost = sellNet > 0 ? cost / sellNet * 100 : 0;
+      var realMargin = sellNet > 0 ? profit / sellNet * 100 : 0;
+
+      $('r_cost').textContent = won(cost);
+      $('r_sell').textContent = sellNet > 0 ? won(show) : '—';
+      $('r_sub').innerHTML = sellNet > 0
+        ? (vatChk.checked
+          ? '부가세 포함 · 공급가액 <b>' + won(sellNet) + '원</b> + 부가세 ' + won(sellGross - sellNet) + '원'
+          : '부가세 별도(공급가액) 기준 · 부가세 포함 시 <b>' + won(sellGross) + '원</b>')
+        : '재료비와 목표 비율을 입력하면 판매가를 역산합니다.';
+      $('r_profit').textContent = won(profit);
+      $('r_realmargin').textContent = pct(realMargin);
+      $('r_realcost').textContent = pct(realCost);
+
+      var rows = '';
+      if (mode === 'items') {
+        var total = cost || 1;
+        items.forEach(function (it, i) {
+          var c = rowCost(it);
+          var share = c / total * 100;
+          rows += '<tr><td>' + ((it.name || '재료 ' + (i + 1)).replace(/</g, '&lt;')) + '</td><td>' + won(c) + '원</td><td>' + pct(share) + '</td></tr>';
+        });
+      }
+      $('r_break').innerHTML = rows || '<tr><td colspan="3" style="text-align:left; color:#98A0AC">재료별로 넣으면 어떤 재료가 원가를 차지하는지 보여 줍니다.</td></tr>';
+      $('r_break_wrap').classList.toggle('hide', mode !== 'items');
+
+      var name = (nameIn.value || '').trim();
+      $('r_title').textContent = name ? '‘' + name + '’ 적정 판매가' : '적정 판매가 (100원 단위)';
+      $('r_tip').innerHTML = sellNet > 0
+        ? '목표 ' + (tmode === 'cost' ? '원가율 ' + pct(tv) : '마진율 ' + pct(tv)) + '를 맞추면 100원 단위로 <b>' + won(show) + '원</b>. 100원 단위로 맞추면서 실제 ' + (tmode === 'cost' ? '원가율' : '마진율') + '은 <b>' + pct(tmode === 'cost' ? realCost : realMargin) + '</b>이 됩니다.'
+        : '재료비나 목표 비율이 0이면 판매가를 계산할 수 없습니다.';
+    }
+
+    Array.prototype.forEach.call([nameIn, totalIn, targetIn], function (el) { el.addEventListener('input', calc); });
+    vatChk.addEventListener('change', calc);
+    render();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* ─────────────────────── 12. 리뷰 답글·플레이스 소개글 생성기 ─────────────────────── */
+  function initReviewGen() {
+    var storeIn = $('rv_store');
+    if (!storeIn) return;
+    var bizSel = $('rv_biz');
+    var tone = 'friendly', sit = 'thanks';
+
+    var BIZ = {
+      cafe: { label: '카페·베이커리', menu: '커피와 디저트', act: '커피 한 잔', place: '매장' },
+      food: { label: '음식점', menu: '음식', act: '한 끼', place: '매장' },
+      salon: { label: '미용실·네일', menu: '시술과 스타일', act: '시술', place: '매장' },
+      craft: { label: '공방·클래스', menu: '작품과 클래스', act: '클래스', place: '공방' },
+      pilates: { label: '필라테스·요가', menu: '수업', act: '수업', place: '센터' }
+    };
+
+    var LABEL = {
+      thanks: ['한 줄 감사', '정성 감사', '단골 감사'],
+      sorry: ['짧은 사과', '정중한 사과', '보상 안내 포함'],
+      intro: ['한 줄 소개', '표준 소개', '이야기 소개']
+    };
+
+    var TPL = {
+      thanks: {
+        friendly: [
+          '{store}입니다 :) {menu} 칭찬 리뷰 남겨 주셔서 정말 감사해요. 다음에 오실 때 더 정성껏 준비해 둘게요!',
+          '안녕하세요, {store}입니다! 남겨 주신 리뷰 읽고 힘이 났어요. {act} 하나에도 마음을 담아 준비하는데 손님이 알아봐 주시니 참 기뻐요. 다음 방문 때도 반갑게 맞이할게요 :)',
+          '감사합니다, {store}입니다. 단골이 되어 주셔서 고마워요. 다음에 오시면 [새로 준비한 메뉴]도 꼭 맛보시고 가세요. 자주 뵐 수 있으면 좋겠어요!'
+        ],
+        polite: [
+          '안녕하세요, {store}입니다. 소중한 리뷰 남겨 주셔서 감사합니다. 다음 방문 때도 정성껏 모시겠습니다.',
+          '안녕하세요, {store}입니다. 칭찬의 말씀을 남겨 주셔서 진심으로 감사드립니다. {menu}을 준비하는 저희에게 큰 힘이 됩니다. 앞으로도 변함없는 모습으로 보답하겠습니다.',
+          '안녕하세요, {store}입니다. 리뷰를 남겨 주셔서 감사합니다. 다음 방문 때 더 나은 {act}으로 보답하겠습니다. 재방문해 주시면 [안내드릴 혜택]도 준비해 두겠습니다.'
+        ],
+        emotional: [
+          '안녕하세요, {store}입니다. 남겨 주신 한 줄이 오늘 하루를 따뜻하게 만들었어요. 감사한 마음 오래 간직하겠습니다.',
+          '안녕하세요, {store}입니다. {menu} 한 가지에도 마음을 담아 준비하는데, 그 마음이 닿았다는 말씀에 참 오래 앉아 있었어요. 다음에 오시는 날에는 조금 더 따뜻하게 맞이하겠습니다.',
+          '안녕하세요, {store}입니다. 손님이 남긴 문장 하나가 {place}의 하루를 바꿔 놓습니다. 오늘도 그 마음을 기억하며 준비하겠습니다. 또 뵐 수 있기를 바랍니다.'
+        ]
+      },
+      sorry: {
+        friendly: [
+          '{store}입니다. 불편하셨던 점 정말 죄송해요. 말씀 주신 부분 바로 확인해서 고치겠습니다.',
+          '안녕하세요, {store}입니다. 소중한 시간 내어 불편함을 알려 주셔서 감사합니다. {menu}는 그날 바로 점검했고, 같은 일이 생기지 않도록 준비를 다시 했어요. 기분 상하게 해 드려 죄송합니다.',
+          '안녕하세요, {store}입니다. 먼저 불편하게 해 드려 죄송합니다. 다음에 오시면 제가 직접 챙겨 [서비스]를 드리고 싶어요. [연락처]로 편하게 알려 주시면 미리 준비해 둘게요.'
+        ],
+        polite: [
+          '안녕하세요, {store}입니다. 이용에 불편을 드려 진심으로 죄송합니다. 말씀 주신 내용은 바로 확인하겠습니다.',
+          '안녕하세요, {store}입니다. 먼저 불편을 드린 점 고개 숙여 사과드립니다. 말씀해 주신 부분은 전 직원이 함께 확인했고, 같은 문제가 반복되지 않도록 준비를 다시 하였습니다.',
+          '안녕하세요, {store}입니다. 소중한 의견 감사합니다. 불편을 드린 점 사과드리며, 다음 방문 시 [재방문 혜택]으로 마음을 전해 드리고자 합니다. [연락처]로 연락 주시면 담당자가 직접 챙기겠습니다.'
+        ],
+        emotional: [
+          '안녕하세요, {store}입니다. 기분 상하게 해 드려 정말 죄송합니다. 그 마음을 헤아리지 못한 점 모두 제 부족함입니다.',
+          '안녕하세요, {store}입니다. 남겨 주신 글을 읽고 한참을 생각했습니다. {act}을 준비하는 사람으로서 부끄러운 하루였어요. 말씀 주신 부분을 하나씩 다시 잡겠습니다.',
+          '안녕하세요, {store}입니다. 실망을 드려 죄송합니다. 변명보다 바뀐 모습으로 보여 드리고 싶습니다. 다시 오실 수 있게 된다면, 그때는 더 나은 모습으로 맞이하겠습니다.'
+        ]
+      },
+      intro: {
+        friendly: [
+          '안녕하세요, {label} {store}입니다 :) {menu}을 정성껏 준비하는 {place}이에요. [영업시간] · [주소]에서 편하게 들러 주세요!',
+          '안녕하세요, {store}입니다! {store}는 {menu}을 가장 정성껏 준비하는 {place}입니다. 매일 아침 재료를 확인하고, 손님이 편히 머물다 갈 수 있도록 자리를 챙깁니다.\n\n· {menu} — [대표 메뉴 1], [대표 메뉴 2]\n· 영업시간 [영업시간] / 휴무 [휴무일]\n· 위치 [주소] · 주차 [주차 안내]\n· 예약·문의 [전화번호]\n\n처음 오신 분도 편하게 들러 주세요. 늘 반갑게 맞이하겠습니다 :)',
+          '안녕하세요, {store}입니다. 동네에서 {menu} 한 가지를 제대로 해 보려고 문을 열었어요. 크지 않은 {place}이지만 [강점 1], [강점 2]는 자신 있습니다.\n\n[영업시간]에 문을 열고 있고, 단체석·예약은 [전화번호]로 미리 알려 주시면 준비해 둘게요. 편하게 다녀가세요!'
+        ],
+        polite: [
+          '안녕하세요, {label} {store}입니다. {menu}을 정성껏 준비하는 {place}입니다. [영업시간] · [주소]에서 편안히 모시겠습니다.',
+          '안녕하세요, {store}입니다. 저희 {place}은 {menu}을 중심으로 [강점]을 갖추고 있습니다.\n\n· 대표 메뉴 [메뉴명]\n· 영업시간 [영업시간] (휴무 [휴무일])\n· 위치 [주소] · 주차 [주차 안내]\n· 예약 문의 [전화번호]\n\n방문을 환영합니다.',
+          '안녕하세요, {store}입니다. {place}을 찾아 주시는 분들께 [강점]으로 보답하겠습니다. {menu}은 매일 아침 준비하고, 예약은 [전화번호]로 받고 있습니다. [영업시간]에 문을 열어 두겠습니다.'
+        ],
+        emotional: [
+          '안녕하세요, {store}입니다. {menu}을 만들며 하루를 시작하는 {place}입니다. [영업시간], [주소]에서 기다리겠습니다.',
+          '안녕하세요, {store}입니다. 작은 {place}에서 {menu} 한 가지에 마음을 담습니다. 화려하지 않아도 매일 같은 자리에서 같은 정성으로 준비하겠습니다.\n\n· 영업시간 [영업시간]\n· 위치 [주소]\n· 문의 [전화번호]',
+          '안녕하세요, {store}입니다. 누군가의 하루에 작은 쉼표가 되고 싶어 문을 열었습니다. {menu}을 준비하며 그 마음을 담습니다. 오늘도 같은 자리에서 정성껏 기다리고 있겠습니다.'
+        ]
+      }
+    };
+
+    function fill(tpl, cfg) {
+      return tpl.replace(/\{(store|menu|act|place|label)\}/g, function (m, k) { return cfg[k] || ''; });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rtone]'), function (b) {
+      b.addEventListener('click', function () {
+        tone = b.getAttribute('data-rtone');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rtone]'), function (x) { x.classList.toggle('on', x === b); });
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rsit]'), function (b) {
+      b.addEventListener('click', function () {
+        sit = b.getAttribute('data-rsit');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rsit]'), function (x) { x.classList.toggle('on', x === b); });
+        render();
+      });
+    });
+
+    var texts = [];
+    $('rv_out').addEventListener('click', function (e) {
+      var i = e.target.getAttribute && e.target.getAttribute('data-rvcopy');
+      if (i === null || i === undefined) return;
+      copyText(texts[+i] || '', e.target);
+    });
+
+    function render() {
+      var store = (storeIn.value || '').trim() || '저희 매장';
+      var b = BIZ[bizSel.value] || BIZ.cafe;
+      var cfg = { store: store, menu: b.menu, act: b.act, place: b.place, label: b.label };
+      var sets = TPL[sit][tone];
+      var labels = LABEL[sit];
+      texts = [];
+      $('rv_out').innerHTML = sets.map(function (t, i) {
+        var text = fill(t, cfg);
+        texts.push(text);
+        return '<div class="tpl"><div class="tpl-head"><span class="tpl-name">' + labels[i] + '</span>' +
+          '<button class="btn ghost tiny" type="button" data-rvcopy="' + i + '">복사</button></div>' +
+          '<div class="tpl-text">' + escapeHtml(text) + '</div></div>';
+      }).join('');
+      $('rv_count').textContent = sets.length + '종';
+      $('rv_sit').textContent = sit === 'thanks' ? '칭찬 리뷰 감사 답글' : (sit === 'sorry' ? '아쉬움·클레임 사과 답글' : '네이버 플레이스 첫 소개글');
+    }
+
+    storeIn.addEventListener('input', render);
+    bizSel.addEventListener('change', render);
+    render();
+  }
+
+  /* ─────────────────────── 13. 매장용 QR 포스터 ─────────────────────── */
+  function initQrPoster() {
+    var storeIn = $('qp_store');
+    if (!storeIn) return;
+    var useSel = $('qp_use'), urlIn = $('qp_url'), ssidIn = $('qp_ssid'), passIn = $('qp_pass');
+    var secSel = $('qp_sec'), capIn = $('qp_caption'), canvas = $('qp_canvas');
+    var shape = 'a4';
+    var PRESET = {
+      wifi: { label: 'W I F I', head: '무료 와이파이', cap: '아래 QR을 카메라로 스캔하면 바로 연결됩니다.' },
+      review: { label: 'R E V I E W', head: '리뷰 남겨 주세요', cap: 'QR을 찍고 리뷰를 남겨 주시면 감사한 마음으로 대접해 드려요.' },
+      menu: { label: 'M E N U', head: '모바일 메뉴판', cap: 'QR을 찍으면 메뉴와 예약을 바로 확인할 수 있습니다.' }
+    };
+
+    function applyUse() {
+      var p = PRESET[useSel.value] || PRESET.wifi;
+      $('qp_wifi_wrap').classList.toggle('hide', useSel.value !== 'wifi');
+      $('qp_url_wrap').classList.toggle('hide', useSel.value === 'wifi');
+      $('qp_head').value = p.head;
+      capIn.value = p.cap;
+      draw();
+    }
+
+    function wifiPayload() {
+      var esc = function (s) { return String(s).replace(/([\\;,:"])/g, '\\$1'); };
+      var t = secSel.value;
+      if (t === 'nopass') return 'WIFI:T:nopass;S:' + esc(ssidIn.value) + ';;';
+      return 'WIFI:T:' + t + ';S:' + esc(ssidIn.value) + ';P:' + esc(passIn.value) + ';;';
+    }
+
+    function payload() {
+      if (useSel.value === 'wifi') return wifiPayload();
+      return (urlIn.value || '').trim();
+    }
+
+    function wrapText(c, text, maxW, font, lh, align, x, y, maxLines) {
+      c.font = font;
+      var words = String(text).replace(/\s+/g, ' ').trim().split(' ');
+      var lines = [], line = '';
+      words.forEach(function (w) {
+        var t = line ? line + ' ' + w : w;
+        if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; }
+        else line = t;
+      });
+      if (line) lines.push(line);
+      if (maxLines && lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        lines[maxLines - 1] = lines[maxLines - 1].replace(/.$/, '…');
+      }
+      c.textAlign = align;
+      lines.forEach(function (l, i) { c.fillText(l, x, y + i * lh); });
+      return y + (lines.length - 1) * lh;
+    }
+
+    function draw() {
+      var W = shape === 'a4' ? 1240 : 1080;
+      var H = shape === 'a4' ? 1754 : 1080;
+      canvas.width = W; canvas.height = H;
+      var c = canvas.getContext('2d');
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = '#FFFFFF';
+      c.fillRect(0, 0, W, H);
+      c.strokeStyle = '#E6E9EF'; c.lineWidth = 4;
+      c.strokeRect(30, 30, W - 60, H - 60);
+
+      var store = (storeIn.value || '').trim() || '우리 매장';
+      var head = ($('qp_head').value || '').trim();
+      var cap = (capIn.value || '').trim();
+      var p = PRESET[useSel.value] || PRESET.wifi;
+      var cx = W / 2;
+      var a4 = shape === 'a4';
+
+      // 상단 라벨
+      var labelFont = a4 ? '700 26px' : '700 22px';
+      c.font = labelFont;
+      var lw = c.measureText(p.label).width + (a4 ? 64 : 52);
+      var lh = a4 ? 62 : 52;
+      var ly = a4 ? 150 : 84;
+      c.fillStyle = '#E8F3EE';
+      c.beginPath();
+      c.roundRect ? c.roundRect(cx - lw / 2, ly, lw, lh, lh / 2) : c.rect(cx - lw / 2, ly, lw, lh);
+      c.fill();
+      c.fillStyle = '#2E8B74';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(p.label, cx, ly + lh / 2 + 1);
+
+      // 매장명
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = '#1F2E4A';
+      var nameY = a4 ? 300 : 200;
+      nameY = wrapText(c, store, W - 240, (a4 ? '800 66px ' : '800 56px ') + 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
+        a4 ? 82 : 70, 'center', cx, nameY, 2);
+
+      // 헤드라인
+      c.fillStyle = '#425064';
+      nameY = wrapText(c, head, W - 260, (a4 ? '700 40px ' : '700 34px ') + 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
+        a4 ? 54 : 46, 'center', cx, nameY + (a4 ? 84 : 66), 2);
+
+      // QR
+      var txt = payload();
+      var qrY = a4 ? nameY + 70 : nameY + 54;
+      var box = a4 ? 700 : 520;
+      try {
+        if (!txt) throw new Error('empty');
+        var qr = QR.generate(txt, 'M');
+        var quiet = 4, total = qr.size + quiet * 2;
+        var scale = Math.max(1, Math.floor(box / total));
+        var size = scale * total;
+        var x0 = Math.round((W - size) / 2);
+        c.fillStyle = '#FFFFFF'; c.fillRect(x0, qrY, size, size);
+        c.fillStyle = '#111111';
+        for (var y = 0; y < qr.size; y++) {
+          for (var x = 0; x < qr.size; x++) {
+            if (qr.modules[y][x]) c.fillRect(x0 + (x + quiet) * scale, qrY + (y + quiet) * scale, scale, scale);
+          }
+        }
+        $('qp_msg').textContent = '버전 ' + qr.version + ' · ' + qr.size + '×' + qr.size + ' 모듈 · ' + (a4 ? 'A4 150dpi' : '정사각 1080px') + ' · 오프라인 생성';
+        $('qp_dl').classList.remove('hide');
+        $('qp_dl').href = canvas.toDataURL('image/png');
+        $('qp_dl').download = (store.replace(/[\\/:*?"<>|]/g, '_') || 'store') + '-' + useSel.value + '-qr.png';
+        var capY = qrY + size + (a4 ? 70 : 50);
+        c.fillStyle = '#4A5568';
+        wrapText(c, cap, W - 280, (a4 ? '400 32px ' : '400 28px ') + 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif',
+          a4 ? 46 : 40, 'center', cx, capY, 3);
+      } catch (e) {
+        c.fillStyle = '#98A0AC';
+        c.textAlign = 'center';
+        c.font = '400 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+        c.fillText(useSel.value === 'wifi' ? '와이파이 이름을 입력하면 QR이 만들어집니다.' : '연결할 주소를 입력하면 QR이 만들어집니다.', cx, qrY + 200);
+        $('qp_msg').textContent = e && e.message === '내용이 너무 깁니다. 조금 줄여 주세요.' ? e.message : '내용을 입력하면 QR이 만들어집니다.';
+        $('qp_dl').classList.add('hide');
+      }
+
+      // 하단 표기
+      c.fillStyle = '#98A0AC';
+      c.textAlign = 'center';
+      c.font = (a4 ? '400 24px ' : '400 20px ') + 'Pretendard, "Apple SD Gothic Neo", sans-serif';
+      c.fillText('autotoolslab.com · 오토툴즈 랩 무료 도구로 제작', cx, H - (a4 ? 72 : 54));
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-qpshape]'), function (b) {
+      b.addEventListener('click', function () {
+        shape = b.getAttribute('data-qpshape');
+        Array.prototype.forEach.call(document.querySelectorAll('[data-qpshape]'), function (x) { x.classList.toggle('on', x === b); });
+        draw();
+      });
+    });
+    useSel.addEventListener('change', applyUse);
+    [storeIn, urlIn, ssidIn, passIn, capIn, $('qp_head'), secSel].forEach(function (el) {
+      el.addEventListener('input', draw);
+      el.addEventListener('change', draw);
+    });
+    applyUse();
+  }
+
   function boot() {
     initSalary();
     initDutch();
@@ -800,6 +1430,11 @@
     initQr();
     initMargin();
     initBiztax();
+    initDelivery();
+    initAlba();
+    initRecipe();
+    initReviewGen();
+    initQrPoster();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

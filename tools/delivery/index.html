@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달앱 정산금 계산기 · 배민·쿠팡이츠·요기요 수수료 빼고 남는 돈</title>
+<meta name="description" content="배달앱 주문 한 건에서 중개이용료·결제수수료·부가세·사장님 부담 배달비·할인 분담을 빼고 실제로 통장에 들어오는 정산금과 건당 순수익을 계산합니다. 2026년 배민·쿠팡이츠·요기요 요금제 프리셋과 적자 방지 최소 판매가까지 한 번에.">
+<meta name="keywords" content="배달앱 수수료 계산기, 배민 정산금, 쿠팡이츠 수수료, 요기요 수수료, 배달앱 실수령, 중개이용료 계산">
+<link rel="canonical" href="https://alstjry02.github.io/tools/delivery/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="배달앱 정산금 계산기 · 배민·쿠팡이츠·요기요 수수료 빼고 남는 돈">
+<meta property="og:description" content="배달앱 주문 한 건에서 중개이용료·결제수수료·부가세·사장님 부담 배달비·할인 분담을 빼고 실제로 통장에 들어오는 정산금과 건당 순수익을 계산합니다. 2026년 배민·쿠팡이츠·요기요 요금제 프리셋과 적자 방지 최소 판매가까지 한 번에.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/delivery/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "배달앱 실제 정산금 계산기", "url": "https://alstjry02.github.io/tools/delivery/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "배달앱 주문 한 건에서 중개이용료·결제수수료·부가세·사장님 부담 배달비·할인 분담을 빼고 실제로 통장에 들어오는 정산금과 건당 순수익을 계산합니다. 2026년 배민·쿠팡이츠·요기요 요금제 프리셋과 적자 방지 최소 판매가까지 한 번에.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="delivery">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/delivery/" class="on">배달 정산</a><a href="/tools/alba/">주휴수당</a><a href="/tools/recipe/">메뉴 원가</a><a href="/tools/review-gen/">리뷰 답글</a><a href="/tools/qr-poster/">QR 포스터</a><a href="/tools/margin/">매장 실수익</a><a href="/tools/biztax/">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🛵 배달앱 정산</span>
+<h1>배달앱 실제 정산금 계산기</h1>
+<p class="lead">손님이 낸 2만 원이 다 내 돈이 되지 않습니다. <b>중개이용료·결제수수료·부가세·사장님 부담 배달비·할인 분담</b>을 빼고 실제로 통장에 들어오는 정산금과 건당 순수익을 계산합니다.</p>
+
+<div class="card">
+  <h2>주문 조건</h2>
+  <div class="row">
+    <div class="field">
+      <label for="dl_price">메뉴 판매가 (원)</label>
+      <input id="dl_price" type="number" inputmode="numeric" min="0" step="100" value="15000">
+    </div>
+    <div class="field">
+      <label for="dl_count">월 주문 건수</label>
+      <input id="dl_count" type="number" inputmode="numeric" min="0" step="10" value="300">
+    </div>
+  </div>
+  <div class="field">
+    <label for="dl_plat">플랫폼 프리셋 (2026년 상생 요금제)</label>
+    <select id="dl_plat">
+      <option value="baemin" selected>배민배달 · 신규·상위 35% (중개 7.8%)</option>
+      <option value="baeminLow">배민배달 · 하위 20% (중개 2.0%)</option>
+      <option value="baeminShop">배민 가게배달·픽업 (중개 6.8%, 배달비 없음)</option>
+      <option value="coupang">쿠팡이츠 배달 · 신규·상위 35% (중개 7.8%)</option>
+      <option value="yogiyo">요기요 배달 (중개 9.7%, 배달비 2,900원)</option>
+      <option value="custom">직접 입력</option>
+    </select>
+    <p class="mini" style="margin:8px 0 0">프리셋을 고르면 아래 요율이 채워집니다. 실제 계약 요율이 다르면 직접 고쳐 주세요.</p>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="dl_fee">중개이용료율 (%)</label>
+      <div class="unit-wrap"><input id="dl_fee" type="number" inputmode="decimal" min="0" step="0.1" value="7.8"><span>%</span></div>
+    </div>
+    <div class="field">
+      <label for="dl_pay">결제수수료율 (%)</label>
+      <div class="unit-wrap"><input id="dl_pay" type="number" inputmode="decimal" min="0" step="0.1" value="3"><span>%</span></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="dl_del">사장님 부담 배달비 (원/건)</label>
+      <input id="dl_del" type="number" inputmode="numeric" min="0" step="100" value="3400">
+    </div>
+    <div class="field">
+      <label for="dl_coupon">할인쿠폰 분담금 (원/건)</label>
+      <input id="dl_coupon" type="number" inputmode="numeric" min="0" step="100" value="0">
+    </div>
+  </div>
+  <label class="chk wrap"><input type="checkbox" id="dl_vat" checked> 수수료·배달비에 부가세 10% 붙여 계산 (플랫폼 요금은 부가세 별도)</label>
+</div>
+
+<div class="card">
+  <h2>원가</h2>
+  <div class="seg">
+    <button data-dlmode="rate" class="on" type="button">재료 원가율(%)</button>
+    <button data-dlmode="cost" type="button">건당 재료비(원)</button>
+  </div>
+  <div class="row">
+    <div class="field" id="dl_rate_wrap">
+      <label for="dl_rate">재료 원가율 (판매가 대비 %)</label>
+      <div class="unit-wrap"><input id="dl_rate" type="number" inputmode="decimal" min="0" step="1" value="32"><span>%</span></div>
+    </div>
+    <div class="field" id="dl_cogs_wrap" style="display:none">
+      <label for="dl_cogs">건당 재료비 (원)</label>
+      <input id="dl_cogs" type="number" inputmode="numeric" min="0" step="100" value="4800">
+    </div>
+  </div>
+</div>
+
+<div class="result" aria-live="polite">
+  <div class="k">건당 실제 정산금 (통장에 들어오는 돈)</div>
+  <div class="big"><span id="dl_settle">—</span><small>원</small></div>
+  <div class="sub">실수령률 <b id="dl_settle_rate">—</b> · 건당 순수익 <b id="dl_net">—</b></div>
+  <table>
+    <tr><td>메뉴 판매가</td><td id="dl_b_price">—</td></tr>
+    <tr><td>중개이용료</td><td id="dl_b_fee">—</td></tr>
+    <tr><td>결제수수료</td><td id="dl_b_pay">—</td></tr>
+    <tr><td>수수료 부가세</td><td id="dl_b_feevat">—</td></tr>
+    <tr><td>사장님 부담 배달비</td><td id="dl_b_del">—</td></tr>
+    <tr><td>할인쿠폰 분담금</td><td id="dl_b_coupon">—</td></tr>
+    <tr><td>재료비 <span id="dl_cogs_pct" style="color:#AEBBD0; font-weight:600"></span></td><td id="dl_b_cogs">—</td></tr>
+    <tr class="tot"><td>건당 순수익</td><td id="dl_b_net">—</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>월로 보면 — 이만큼 쌓입니다</h2>
+  <div class="stat-grid">
+    <div class="stat"><div class="k">월 매출 (판매가 합계)</div><div class="v"><span id="dl_m_sales">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">월 정산금</div><div class="v"><span id="dl_m_settle">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">월 예상 순수익</div><div class="v"><span id="dl_m_net">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">월에 빠지는 돈</div><div class="v"><span id="dl_m_deduct">—</span><small>원</small></div></div>
+  </div>
+  <p class="mini" style="margin:10px 0 0" id="dl_m_line">월 주문 건수를 넣으면 월 예상 순수익을 계산합니다.</p>
+</div>
+
+<div class="card">
+  <h2>적자 방지 최소 판매가 — 이 밑으로 내리면 손해</h2>
+  <span class="tag" id="dl_min_badge">계산 중</span>
+  <div class="stat-grid" style="margin-top:8px">
+    <div class="stat"><div class="k">최소 판매가</div><div class="v"><span id="dl_min">—</span><small>원</small></div></div>
+    <div class="stat"><div class="k">지금 판매가와 차이</div><div class="v" style="font-size:16px"><span id="dl_min_gap">—</span></div></div>
+  </div>
+  <p class="mini" style="margin:10px 0 0" id="dl_min_line">판매가·수수료·원가를 넣으면 최소 판매가를 계산합니다.</p>
+</div>
+
+<div class="note">
+  <b>계산 기준</b> — 정산금 = 판매가 − 중개이용료 − 결제수수료 − 수수료 부가세 − 사장님 부담 배달비 − 할인쿠폰 분담금, 순수익 = 정산금 − 재료비입니다.
+  중개이용료·결제수수료·배달비는 모두 <b>부가세 별도</b> 금액이라, 체크를 켜면 10%를 더해 계산합니다.
+  2026년 요율은 배민·쿠팡이츠 상생 요금제(중개 2.0~7.8%, 배달비 1,900~3,400원), 결제수수료 카드 1.40~3.00%, 요기요 4.7~9.7%(배달비 2,900원) 기준입니다.
+  실제 정산서는 플랫폼마다 할인 반영 순서와 광고비(우리가게클릭 등)가 달라 몇백 원 차이가 날 수 있습니다.
+</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>배달앱은 왜 이렇게 많이 떼가나요?</dt><dd>배달앱 정산에서는 세 가지가 함께 빠집니다. 주문을 연결한 값인 중개이용료(2026년 상생 요금제 2.0~7.8%), 카드·간편결제 처리 값인 결제수수료(1.40~3.00%), 여기에 플랫폼이 배달해 준 값 중 가게가 부담하는 배달비(1,900~3,400원)와 그 부가세 10%입니다. 2만 원 주문이면 4,000~6,000원이 빠져 1만 3,000~1만 5,000원대가 들어옵니다.</dd><dt>배민과 쿠팡이츠 수수료가 같은가요?</dt><dd>두 곳 모두 2025년 상생 요금제로 같은 표를 씁니다. 거래액 상위 35%는 중개이용료 7.8%, 35~80%는 6.8%, 하위 20%는 2.0%이고 배달비는 1,900~3,400원입니다. 다만 쿠팡이츠는 정산 때 1구간(7.8%)을 먼저 떼고 월말에 실제 구간을 정해 다음 달 차액을 돌려줍니다.</dd><dt>요기요는 수수료가 다른가요?</dt><dd>요기요는 기본 중개이용료가 9.7%(포장 7.7%)이고 주문 건수 구간에 따라 4.7%까지 내려갑니다. 요기패스 같은 멤버십 주문에는 1.2%p가 더 붙고, 배달비는 건당 2,900원, 외부결제이용료는 매출 구간별로 별도입니다.</dd><dt>부가세는 왜 수수료에 또 붙나요?</dt><dd>플랫폼이 안내하는 중개이용료·결제수수료·배달비는 모두 부가세 별도 금액입니다. 실제 정산서에는 부가세 10%가 붙은 금액이 차감되므로, 계산기에서 ‘부가세 10% 붙여 계산’을 켜 두면 정산서와 가까워집니다.</dd><dt>광고비도 여기에 들어가나요?</dt><dd>들어가지 않습니다. 배민 우리가게클릭 같은 광고비는 쓴 가게만 별도로 빠집니다. 이 계산기는 광고비를 뺀 순수 정산금을 계산하므로, 광고를 돌리고 있다면 실제 입금액은 그만큼 적습니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "배달앱은 왜 이렇게 많이 떼가나요?", "acceptedAnswer": {"@type": "Answer", "text": "배달앱 정산에서는 세 가지가 함께 빠집니다. 주문을 연결한 값인 중개이용료(2026년 상생 요금제 2.0~7.8%), 카드·간편결제 처리 값인 결제수수료(1.40~3.00%), 여기에 플랫폼이 배달해 준 값 중 가게가 부담하는 배달비(1,900~3,400원)와 그 부가세 10%입니다. 2만 원 주문이면 4,000~6,000원이 빠져 1만 3,000~1만 5,000원대가 들어옵니다."}}, {"@type": "Question", "name": "배민과 쿠팡이츠 수수료가 같은가요?", "acceptedAnswer": {"@type": "Answer", "text": "두 곳 모두 2025년 상생 요금제로 같은 표를 씁니다. 거래액 상위 35%는 중개이용료 7.8%, 35~80%는 6.8%, 하위 20%는 2.0%이고 배달비는 1,900~3,400원입니다. 다만 쿠팡이츠는 정산 때 1구간(7.8%)을 먼저 떼고 월말에 실제 구간을 정해 다음 달 차액을 돌려줍니다."}}, {"@type": "Question", "name": "요기요는 수수료가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "요기요는 기본 중개이용료가 9.7%(포장 7.7%)이고 주문 건수 구간에 따라 4.7%까지 내려갑니다. 요기패스 같은 멤버십 주문에는 1.2%p가 더 붙고, 배달비는 건당 2,900원, 외부결제이용료는 매출 구간별로 별도입니다."}}, {"@type": "Question", "name": "부가세는 왜 수수료에 또 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "플랫폼이 안내하는 중개이용료·결제수수료·배달비는 모두 부가세 별도 금액입니다. 실제 정산서에는 부가세 10%가 붙은 금액이 차감되므로, 계산기에서 ‘부가세 10% 붙여 계산’을 켜 두면 정산서와 가까워집니다."}}, {"@type": "Question", "name": "광고비도 여기에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "들어가지 않습니다. 배민 우리가게클릭 같은 광고비는 쓴 가게만 별도로 빠집니다. 이 계산기는 광고비를 뺀 순수 정산금을 계산하므로, 광고를 돌리고 있다면 실제 입금액은 그만큼 적습니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

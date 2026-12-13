@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메뉴 원가 계산기 · 목표 마진율로 적정 판매가 역산</title>
+<meta name="description" content="재료별 구매가와 1인분 사용량을 넣으면 1인분 원가를 계산하고, 목표 원가율이나 마진율에 맞는 적정 판매가를 100원 단위로 역산합니다. 재료별 원가 비중과 개당 매출총이익까지 한 번에.">
+<meta name="keywords" content="메뉴 원가 계산, 적정 판매가, 마진율 계산기, 원가율 계산, 카페 원가, 음식점 원가표">
+<link rel="canonical" href="https://alstjry02.github.io/tools/recipe/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="메뉴 원가 계산기 · 목표 마진율로 적정 판매가 역산">
+<meta property="og:description" content="재료별 구매가와 1인분 사용량을 넣으면 1인분 원가를 계산하고, 목표 원가율이나 마진율에 맞는 적정 판매가를 100원 단위로 역산합니다. 재료별 원가 비중과 개당 매출총이익까지 한 번에.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/recipe/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "메뉴 원가·적정 판매가 역산기", "url": "https://alstjry02.github.io/tools/recipe/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "재료별 구매가와 1인분 사용량을 넣으면 1인분 원가를 계산하고, 목표 원가율이나 마진율에 맞는 적정 판매가를 100원 단위로 역산합니다. 재료별 원가 비중과 개당 매출총이익까지 한 번에.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="recipe">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/delivery/">배달 정산</a><a href="/tools/alba/">주휴수당</a><a href="/tools/recipe/" class="on">메뉴 원가</a><a href="/tools/review-gen/">리뷰 답글</a><a href="/tools/qr-poster/">QR 포스터</a><a href="/tools/margin/">매장 실수익</a><a href="/tools/biztax/">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">🍽️ 메뉴 원가</span>
+<h1>메뉴 원가 · 적정 판매가 역산기</h1>
+<p class="lead">재료 값을 넣으면 <b>1인분 원가</b>가 나오고, 목표 원가율·마진율에 맞는 <b>적정 판매가</b>를 100원 단위로 역산합니다.</p>
+
+<div class="card">
+  <div class="field">
+    <label for="r_name">메뉴명 (선택)</label>
+    <input id="r_name" type="text" placeholder="예: 아메리카노">
+  </div>
+  <div class="seg">
+    <button data-rmode="items" class="on" type="button">재료별로 넣기</button>
+    <button data-rmode="total" type="button">총 재료비로 넣기</button>
+  </div>
+  <div id="r_items_wrap">
+    <div id="r_list"></div>
+    <div class="row" style="margin-top:2px">
+      <button class="btn ghost small" id="r_add" type="button">+ 재료 추가</button>
+      <button class="btn ghost small" id="r_reset" type="button">예시로 되돌리기</button>
+    </div>
+  </div>
+  <div id="r_total_wrap" class="hide">
+    <div class="field" style="margin-bottom:0">
+      <label for="r_total">1인분 총 재료비 (원)</label>
+      <input id="r_total" type="number" inputmode="numeric" min="0" step="100" value="701">
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>목표 정하기</h2>
+  <div class="seg">
+    <button data-rtarget="cost" class="on" type="button">원가율로 맞추기</button>
+    <button data-rtarget="margin" type="button">마진율로 맞추기</button>
+  </div>
+  <div class="field" style="margin-bottom:10px">
+    <label for="r_target_val" id="r_target_label">목표 원가율 (판매가 대비 %)</label>
+    <div class="unit-wrap"><input id="r_target_val" type="number" inputmode="decimal" min="0" step="1" value="30"><span id="r_target_unit">%</span></div>
+  </div>
+  <label class="chk wrap"><input type="checkbox" id="r_vat" checked> 판매가를 부가세 포함으로 표시 (공급가액의 1.1배)</label>
+</div>
+
+<div class="result" aria-live="polite">
+  <div class="k" id="r_title">적정 판매가 (100원 단위)</div>
+  <div class="big"><span id="r_sell">—</span><small>원</small></div>
+  <div class="sub" id="r_sub">재료비와 목표 비율을 입력하면 판매가를 역산합니다.</div>
+  <table>
+    <tr><td>1인분 총 원가</td><td id="r_cost">—</td></tr>
+    <tr><td>개당 매출총이익</td><td id="r_profit">—</td></tr>
+    <tr><td>실제 원가율</td><td id="r_realcost">—</td></tr>
+    <tr class="tot"><td>실제 마진율</td><td id="r_realmargin">—</td></tr>
+  </table>
+</div>
+
+<div class="card" id="r_break_wrap">
+  <h2>재료가 원가에서 차지하는 비중</h2>
+  <table class="tbl">
+    <thead><tr><th>재료</th><th>1인분 원가</th><th>비중</th></tr></thead>
+    <tbody id="r_break"></tbody>
+  </table>
+  <p class="mini" style="margin:10px 0 0">비중이 큰 재료부터 보면 원가를 줄일 곳이 보입니다. 구매량과 사용량은 g·ml·개 중 같은 단위로 넣으면 됩니다.</p>
+</div>
+
+<div class="card">
+  <h2>이렇게 쓰세요</h2>
+  <p class="mini" id="r_tip" style="margin:0">재료비와 목표 비율을 입력하면 판매가를 역산합니다.</p>
+</div>
+
+<div class="note">
+  <b>계산 기준</b> — 1인분 원가 = 재료 구매가 × (1인분 사용량 ÷ 구매량). 적정 판매가 = 원가 ÷ 목표 원가율, 또는 원가 ÷ (1 − 목표 마진율)을 100원 단위로 반올림한 값입니다.
+  원가율은 <b>공급가액(부가세 제외)</b> 기준이라, 메뉴판에 적을 가격은 ‘부가세 포함’을 켜고 보세요.
+  인건비·임대료·포장비 같은 고정비는 여기 들어가지 않습니다. 그건 매장 실수익·마진율 계산기에서 확인하세요.
+</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>원가율과 마진율은 무엇이 다른가요?</dt><dd>원가율은 원가 ÷ 판매가, 마진율은 (판매가 − 원가) ÷ 판매가입니다. 원가율 30%는 마진율 70%와 같습니다. 판매가를 기준으로 어느 쪽을 맞출지 고르고 넣으면 됩니다.</dd><dt>부가세 포함 가격은 어떻게 다른가요?</dt><dd>계산은 공급가액(부가세 제외)으로 하고, 표시만 부가세 포함(×1.1)으로 바꿉니다. 손님이 보는 메뉴판 가격은 보통 부가세 포함이므로, 메뉴판에 적을 값은 ‘부가세 포함’을 켜고 보세요.</dd><dt>재료 단위는 어떻게 넣나요?</dt><dd>구매량과 1인분 사용량을 같은 단위로 넣으면 됩니다. 원두 18,000원/1,000g에 18g 쓰면 324원, 우유 2,500원/1,000ml에 150ml 쓰면 375원입니다. 구매가가 소분 단위여도 그 단위끼리만 맞추면 됩니다.</dd><dt>인건비·임대료는 어디에 넣나요?</dt><dd>이 계산기는 재료 원가만 봅니다. 인건비·임대료·포장비까지 넣은 진짜 순수익과 손익분기 매출은 ‘매장 실수익·마진율 계산기’에서 확인하세요.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원가율과 마진율은 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "원가율은 원가 ÷ 판매가, 마진율은 (판매가 − 원가) ÷ 판매가입니다. 원가율 30%는 마진율 70%와 같습니다. 판매가를 기준으로 어느 쪽을 맞출지 고르고 넣으면 됩니다."}}, {"@type": "Question", "name": "부가세 포함 가격은 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "계산은 공급가액(부가세 제외)으로 하고, 표시만 부가세 포함(×1.1)으로 바꿉니다. 손님이 보는 메뉴판 가격은 보통 부가세 포함이므로, 메뉴판에 적을 값은 ‘부가세 포함’을 켜고 보세요."}}, {"@type": "Question", "name": "재료 단위는 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "구매량과 1인분 사용량을 같은 단위로 넣으면 됩니다. 원두 18,000원/1,000g에 18g 쓰면 324원, 우유 2,500원/1,000ml에 150ml 쓰면 375원입니다. 구매가가 소분 단위여도 그 단위끼리만 맞추면 됩니다."}}, {"@type": "Question", "name": "인건비·임대료는 어디에 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 재료 원가만 봅니다. 인건비·임대료·포장비까지 넣은 진짜 순수익과 손익분기 매출은 ‘매장 실수익·마진율 계산기’에서 확인하세요."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

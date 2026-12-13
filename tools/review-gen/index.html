@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버 리뷰 답글·플레이스 소개글 생성기 (무료 템플릿)</title>
+<meta name="description" content="매장명·업종·말투를 고르면 칭찬 리뷰 감사, 아쉬움·클레임 사과, 네이버 플레이스 첫 소개글을 바로 복사해 쓸 수 있는 3가지 문구로 만들어 줍니다. 회원가입·API 키 없이 브라우저에서만 생성됩니다.">
+<meta name="keywords" content="리뷰 답글 템플릿, 네이버 플레이스 소개글, 사장님 리뷰 답변, 배달앱 리뷰 답글, 매장 소개 문구">
+<link rel="canonical" href="https://alstjry02.github.io/tools/review-gen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="네이버 리뷰 답글·플레이스 소개글 생성기 (무료 템플릿)">
+<meta property="og:description" content="매장명·업종·말투를 고르면 칭찬 리뷰 감사, 아쉬움·클레임 사과, 네이버 플레이스 첫 소개글을 바로 복사해 쓸 수 있는 3가지 문구로 만들어 줍니다. 회원가입·API 키 없이 브라우저에서만 생성됩니다.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/review-gen/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "리뷰 답글·플레이스 소개글 생성기", "url": "https://alstjry02.github.io/tools/review-gen/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "매장명·업종·말투를 고르면 칭찬 리뷰 감사, 아쉬움·클레임 사과, 네이버 플레이스 첫 소개글을 바로 복사해 쓸 수 있는 3가지 문구로 만들어 줍니다. 회원가입·API 키 없이 브라우저에서만 생성됩니다.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="review-gen">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/delivery/">배달 정산</a><a href="/tools/alba/">주휴수당</a><a href="/tools/recipe/">메뉴 원가</a><a href="/tools/review-gen/" class="on">리뷰 답글</a><a href="/tools/qr-poster/">QR 포스터</a><a href="/tools/margin/">매장 실수익</a><a href="/tools/biztax/">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">💬 리뷰 답글·소개글</span>
+<h1>리뷰 답글 · 플레이스 소개글 생성기</h1>
+<p class="lead">매장명과 업종, 말투만 고르면 <b>바로 복사해 쓸 수 있는 문구 3종</b>이 나옵니다. 별점 5점 감사 답글부터 클레임 사과, 네이버 플레이스 첫 소개글까지.</p>
+
+<div class="card">
+  <div class="row">
+    <div class="field">
+      <label for="rv_store">매장명</label>
+      <input id="rv_store" type="text" placeholder="예: 우암동 커피집">
+    </div>
+    <div class="field">
+      <label for="rv_biz">업종</label>
+      <select id="rv_biz">
+        <option value="cafe" selected>카페·베이커리</option>
+        <option value="food">음식점</option>
+        <option value="salon">미용실·네일</option>
+        <option value="craft">공방·클래스</option>
+        <option value="pilates">필라테스·요가</option>
+      </select>
+    </div>
+  </div>
+  <div class="field" style="margin-bottom:12px">
+    <label>상황</label>
+    <div class="seg">
+      <button data-rsit="thanks" class="on" type="button">칭찬 감사</button>
+      <button data-rsit="sorry" type="button">아쉬움 사과</button>
+      <button data-rsit="intro" type="button">소개글</button>
+    </div>
+  </div>
+  <div class="field" style="margin-bottom:0">
+    <label>말투</label>
+    <div class="seg" style="margin-bottom:0">
+      <button data-rtone="friendly" class="on" type="button">친근하게</button>
+      <button data-rtone="polite" type="button">정중하게</button>
+      <button data-rtone="emotional" type="button">감성적으로</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>생성된 문구 <span class="tag" id="rv_count" style="margin:0 0 0 6px">3종</span></h2>
+  <p class="mini" id="rv_sit" style="margin:0 0 12px"></p>
+  <div id="rv_out"></div>
+  <p class="mini" style="margin:4px 0 0">대괄호 [ ] 안은 매장 정보로 바꿔 주세요. 사과 답글에 보상 내용을 넣을 때는 실제로 지킬 수 있는 범위에서 적어 주세요.</p>
+</div>
+
+<div class="note">입력한 매장명은 서버로 전송되지 않습니다. 문구는 브라우저 안에서 조합되고, ‘복사’를 누르면 클립보드에 담깁니다. 별점·리뷰 내용에 맞춰 한두 문장만 고쳐 쓰면 훨씬 자연스럽습니다.</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>AI가 글을 써 주는 건가요?</dt><dd>아니요. 매장명·업종·말투에 맞춰 준비된 문장을 브라우저 안에서 조합합니다. 서버로 아무것도 보내지 않고 API 키도 필요 없어서, 매장명을 넣어도 외부에 저장되지 않습니다.</dd><dt>리뷰 답글은 얼마나 길게 쓰는 게 좋나요?</dt><dd>칭찬 답글은 2~3문장이면 충분합니다. 사과 답글은 ① 사과 ② 확인한 사실·개선 내용 ③ 다시 오실 때 어떻게 맞이할지 순서로 쓰면 감정적인 답변으로 번지는 일이 줄어듭니다.</dd><dt>사과 답글에 보상 내용을 써도 되나요?</dt><dd>지킬 수 있는 범위만 적으세요. ‘다음 방문 시 ○○ 제공’처럼 매장이 확실히 이행할 수 있는 내용이 좋고, 금액이나 조건을 적을 때는 직원과 미리 합의해 두는 편이 안전합니다.</dd><dt>플레이스 소개글은 어디에 붙여 넣나요?</dt><dd>네이버 플레이스 사장님센터의 ‘소개글’ 항목에 붙여 넣으면 됩니다. 대괄호 [ ] 부분을 실제 영업시간·주소·전화번호로 바꾸고, 글자수 제한에 걸리면 마지막 문단을 줄이세요.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI가 글을 써 주는 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 매장명·업종·말투에 맞춰 준비된 문장을 브라우저 안에서 조합합니다. 서버로 아무것도 보내지 않고 API 키도 필요 없어서, 매장명을 넣어도 외부에 저장되지 않습니다."}}, {"@type": "Question", "name": "리뷰 답글은 얼마나 길게 쓰는 게 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "칭찬 답글은 2~3문장이면 충분합니다. 사과 답글은 ① 사과 ② 확인한 사실·개선 내용 ③ 다시 오실 때 어떻게 맞이할지 순서로 쓰면 감정적인 답변으로 번지는 일이 줄어듭니다."}}, {"@type": "Question", "name": "사과 답글에 보상 내용을 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "지킬 수 있는 범위만 적으세요. ‘다음 방문 시 ○○ 제공’처럼 매장이 확실히 이행할 수 있는 내용이 좋고, 금액이나 조건을 적을 때는 직원과 미리 합의해 두는 편이 안전합니다."}}, {"@type": "Question", "name": "플레이스 소개글은 어디에 붙여 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "네이버 플레이스 사장님센터의 ‘소개글’ 항목에 붙여 넣으면 됩니다. 대괄호 [ ] 부분을 실제 영업시간·주소·전화번호로 바꾸고, 글자수 제한에 걸리면 마지막 문단을 줄이세요."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

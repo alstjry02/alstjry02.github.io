@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알바 주휴수당 계산기 · 2026 최저시급·4대보험 사업주 부담 인건비</title>
+<meta name="description" content="시급·주 근무일수·하루 근무시간을 넣으면 2026년 최저임금(10,320원) 기준 주휴수당, 주휴 포함 실질 시급, 월급(세전)과 4대보험·퇴직금까지 포함한 사장님 총 부담 인건비를 계산합니다.">
+<meta name="keywords" content="주휴수당 계산기, 알바 인건비, 2026 최저시급, 4대보험 사업주 부담, 아르바이트 월급 계산, 두루누리">
+<link rel="canonical" href="https://alstjry02.github.io/tools/alba/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="알바 주휴수당 계산기 · 2026 최저시급·4대보험 사업주 부담 인건비">
+<meta property="og:description" content="시급·주 근무일수·하루 근무시간을 넣으면 2026년 최저임금(10,320원) 기준 주휴수당, 주휴 포함 실질 시급, 월급(세전)과 4대보험·퇴직금까지 포함한 사장님 총 부담 인건비를 계산합니다.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/alba/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "알바 주휴수당·실제 인건비 계산기", "url": "https://alstjry02.github.io/tools/alba/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "시급·주 근무일수·하루 근무시간을 넣으면 2026년 최저임금(10,320원) 기준 주휴수당, 주휴 포함 실질 시급, 월급(세전)과 4대보험·퇴직금까지 포함한 사장님 총 부담 인건비를 계산합니다.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="alba">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/delivery/">배달 정산</a><a href="/tools/alba/" class="on">주휴수당</a><a href="/tools/recipe/">메뉴 원가</a><a href="/tools/review-gen/">리뷰 답글</a><a href="/tools/qr-poster/">QR 포스터</a><a href="/tools/margin/">매장 실수익</a><a href="/tools/biztax/">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">👩‍🍳 알바 인건비</span>
+<h1>알바 주휴수당 · 실제 인건비 계산기</h1>
+<p class="lead">알바생 한 명 채용에 실제로 얼마가 나가는지 계산합니다. <b>주휴수당·4대보험 사업주 부담·퇴직금 충당</b>까지 더하면 시급보다 훨씬 많이 나갑니다.</p>
+
+<div class="card">
+  <h2>근무 조건</h2>
+  <div class="row">
+    <div class="field">
+      <label for="a_wage">시급 (원)</label>
+      <input id="a_wage" type="number" inputmode="numeric" min="0" step="10" value="10320">
+      <p class="mini" style="margin:6px 0 0">2026년 최저임금 10,320원 (월 209시간 2,156,880원)</p>
+    </div>
+    <div class="field">
+      <label for="a_days">주 근무일수</label>
+      <select id="a_days">
+        <option value="1">주 1일</option>
+        <option value="2">주 2일</option>
+        <option value="3">주 3일</option>
+        <option value="4">주 4일</option>
+        <option value="5" selected>주 5일</option>
+        <option value="6">주 6일</option>
+        <option value="7">주 7일</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="a_hours">하루 근무시간</label>
+      <input id="a_hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8">
+    </div>
+    <div class="field">
+      <label for="a_rate">사업주 4대보험 부담률 (%)</label>
+      <div class="unit-wrap"><input id="a_rate" type="number" inputmode="decimal" min="0" step="0.01" value="10.83"><span>%</span></div>
+    </div>
+  </div>
+  <label class="chk wrap"><input type="checkbox" id="a_ins" checked> 4대보험 가입 — 사업주 부담 포함</label>
+  <label class="chk wrap" style="margin-top:8px"><input type="checkbox" id="a_duru"> 두루누리 지원 적용 (10인 미만 · 월보수 270만원 미만 신규가입자)</label>
+  <label class="chk wrap" style="margin-top:8px"><input type="checkbox" id="a_ret"> 퇴직금 충당 8.33% 포함 (1년 이상 근무)</label>
+</div>
+
+<div class="result" aria-live="polite">
+  <div class="k">예상 월급 (세전)</div>
+  <div class="big"><span id="a_month">—</span><small>원</small></div>
+  <div class="sub">주휴 포함 실질 시급 <b id="a_real">—</b></div>
+  <table>
+    <tr><td>시급</td><td id="a_b_wage">—</td></tr>
+    <tr><td>주 소정근로시간</td><td id="a_b_weekly">—</td></tr>
+    <tr><td>주휴시간</td><td id="a_b_juhyu_h">—</td></tr>
+    <tr><td>주급 (주휴 포함)</td><td id="a_b_weekpay">—</td></tr>
+    <tr><td>월 환산 (4.345주)</td><td id="a_b_month">—</td></tr>
+    <tr><td>4대보험 사업주 부담</td><td id="a_b_ins">—</td></tr>
+    <tr id="a_duru_row" class="hide"><td>두루누리 지원</td><td id="a_b_duru">—</td></tr>
+    <tr><td>퇴직금 충당</td><td id="a_b_ret">—</td></tr>
+    <tr class="tot"><td>사장님 총 부담</td><td id="a_b_total">—</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>사장님 지갑에서 한 달에 나가는 돈</h2>
+  <span class="tag" id="a_juhyu_badge">계산 중</span>
+  <div class="stat-grid" style="margin-top:8px">
+    <div class="stat"><div class="k">월 총 부담 (급여+보험+퇴직)</div><div class="v"><span id="a_total">—</span><small>원</small></div></div>
+  </div>
+  <p class="mini" style="margin:10px 0 0" id="a_total_hour">근무 조건을 입력하면 실제 1시간당 부담을 계산합니다.</p>
+  <p class="mini" style="margin:6px 0 0" id="a_ins_hint"></p>
+</div>
+
+<div class="note">
+  <b>계산 기준</b> — 주휴수당은 주 소정근로시간 15시간 이상일 때 발생하고, 주휴시간은 8시간 × (주 근무시간 ÷ 40)입니다(40시간 이상은 8시간). 월 환산은 1년 365일 기준 평균 4.345주입니다.
+  2026년 사업주 4대보험은 국민연금 4.75% · 건강보험 3.595% · 장기요양 0.4724% · 고용보험 1.15%(실업 0.9 + 고용안정 0.25) · 산재 0.86%(도소매·음식·숙박업)로 약 <b>10.83%</b>입니다. 업종이 다르면 산재요율만 바꿔 주세요.
+  두루누리 지원은 10인 미만 사업장의 월보수 270만원 미만 신규가입자에게 국민연금·고용보험 사업주분의 80%(국민연금 월 87,400원, 고용보험 월 21,160원 한도)를 최대 36개월 지원합니다.
+  퇴직금은 1년 이상 근무 시 1개월분(8.33%)이고, 주휴수당·퇴직금은 근로기준법, 4대보험은 2026년 요율 기준입니다. 실제 고지액은 원 단위 처리로 몇십 원 차이가 날 수 있습니다.
+</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>주휴수당은 언제 나오나요?</dt><dd>1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 주휴수당이 발생합니다. 15시간 미만이면 근무일수와 상관없이 주휴수당이 없습니다.</dd><dt>주휴수당은 어떻게 계산하나요?</dt><dd>주휴시간 = 8시간 × (주 소정근로시간 ÷ 40)이고, 40시간 이상이면 8시간입니다. 여기에 시급을 곱한 금액이 주휴수당입니다. 예를 들어 주 20시간 근무면 주휴 4시간이 붙어 실질 시급이 1.2배가 됩니다.</dd><dt>4대보험 사업주 부담은 몇 %인가요?</dt><dd>2026년 150인 미만 사업장 기준 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 1.15%(실업 0.9 + 고용안정 0.25)를 더하면 9.9674%이고, 여기에 업종별 산재보험이 붙습니다(도소매·음식·숙박업 0.86%). 그래서 실제로는 약 10.8%입니다.</dd><dt>두루누리 지원은 얼마나 되나요?</dt><dd>근로자 10명 미만 사업장에서 월 평균보수 270만원 미만인 신규가입자(지원 신청일 전 1년간 가입 이력 없음)라면 국민연금·고용보험 사업주분의 80%를 최대 36개월 지원합니다. 2026년 월 한도는 국민연금 사업주 87,400원, 고용보험 사업주 21,160원입니다. 건강보험과 산재는 지원 대상이 아닙니다.</dd><dt>퇴직금도 계산해야 하나요?</dt><dd>1년 이상 계속 근무하고 주 15시간 이상이면 퇴직금 대상입니다. 1년치 퇴직금은 한 달 급여와 비슷하므로(8.33%) 매달 그만큼을 비용으로 잡아 두면 나중에 부담이 줄어듭니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "주휴수당은 언제 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 주휴수당이 발생합니다. 15시간 미만이면 근무일수와 상관없이 주휴수당이 없습니다."}}, {"@type": "Question", "name": "주휴수당은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "주휴시간 = 8시간 × (주 소정근로시간 ÷ 40)이고, 40시간 이상이면 8시간입니다. 여기에 시급을 곱한 금액이 주휴수당입니다. 예를 들어 주 20시간 근무면 주휴 4시간이 붙어 실질 시급이 1.2배가 됩니다."}}, {"@type": "Question", "name": "4대보험 사업주 부담은 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 150인 미만 사업장 기준 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 1.15%(실업 0.9 + 고용안정 0.25)를 더하면 9.9674%이고, 여기에 업종별 산재보험이 붙습니다(도소매·음식·숙박업 0.86%). 그래서 실제로는 약 10.8%입니다."}}, {"@type": "Question", "name": "두루누리 지원은 얼마나 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로자 10명 미만 사업장에서 월 평균보수 270만원 미만인 신규가입자(지원 신청일 전 1년간 가입 이력 없음)라면 국민연금·고용보험 사업주분의 80%를 최대 36개월 지원합니다. 2026년 월 한도는 국민연금 사업주 87,400원, 고용보험 사업주 21,160원입니다. 건강보험과 산재는 지원 대상이 아닙니다."}}, {"@type": "Question", "name": "퇴직금도 계산해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 이상 계속 근무하고 주 15시간 이상이면 퇴직금 대상입니다. 1년치 퇴직금은 한 달 급여와 비슷하므로(8.33%) 매달 그만큼을 비용으로 잡아 두면 나중에 부담이 줄어듭니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+</body>
+</html>

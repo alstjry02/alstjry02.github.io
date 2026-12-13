@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매장 QR 포스터 만들기 · 와이파이·리뷰·메뉴판 A4 인쇄용</title>
+<meta name="description" content="매장명과 용도만 넣으면 와이파이 안내, 네이버 리뷰 이벤트, 모바일 메뉴판용 QR 포스터를 A4 세로·정사각 규격으로 만들어 PNG로 내려받습니다. 인쇄해서 스탠드에 꽂으면 끝, 서버 전송 없음.">
+<meta name="keywords" content="QR 포스터, 매장 QR 만들기, 와이파이 QR, 리뷰 이벤트 QR, A4 QR 인쇄, 매장 스탠드">
+<link rel="canonical" href="https://alstjry02.github.io/tools/qr-poster/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="매장 QR 포스터 만들기 · 와이파이·리뷰·메뉴판 A4 인쇄용">
+<meta property="og:description" content="매장명과 용도만 넣으면 와이파이 안내, 네이버 리뷰 이벤트, 모바일 메뉴판용 QR 포스터를 A4 세로·정사각 규격으로 만들어 PNG로 내려받습니다. 인쇄해서 스탠드에 꽂으면 끝, 서버 전송 없음.">
+<meta property="og:url" content="https://alstjry02.github.io/tools/qr-poster/">
+<meta property="og:site_name" content="오토툴즈 랩 무료 툴">
+<meta name="theme-color" content="#1F2E4A">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/tools/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "매장용 QR 포스터 제작기", "url": "https://alstjry02.github.io/tools/qr-poster/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "매장명과 용도만 넣으면 와이파이 안내, 네이버 리뷰 이벤트, 모바일 메뉴판용 QR 포스터를 A4 세로·정사각 규격으로 만들어 PNG로 내려받습니다. 인쇄해서 스탠드에 꽂으면 끝, 서버 전송 없음.", "provider": {"@type": "Organization", "name": "오토툴즈 랩", "url": "https://autotoolslab.com"}}</script>
+</head>
+<body data-tool="qr-poster">
+<header class="top"><div class="top-in">
+  <a class="logo" href="/tools/"><span class="mark">T</span>오토툴즈 <b>무료 툴</b></a>
+  <nav class="top-nav"><a href="/tools/salary/">실수령액</a><a href="/tools/dutch/">더치페이</a><a href="/tools/text-count/">글자수</a><a href="/tools/subscription/">구독료</a><a href="/tools/sns/">줄바꿈</a><a href="/tools/qr/">QR코드</a><a href="/tools/delivery/">배달 정산</a><a href="/tools/alba/">주휴수당</a><a href="/tools/recipe/">메뉴 원가</a><a href="/tools/review-gen/">리뷰 답글</a><a href="/tools/qr-poster/" class="on">QR 포스터</a><a href="/tools/margin/">매장 실수익</a><a href="/tools/biztax/">부가세·세금</a></nav>
+</div></header>
+<div class="wrap">
+
+<span class="brand-pill">📱 매장 QR 포스터</span>
+<h1>매장용 QR 포스터 제작기</h1>
+<p class="lead">와이파이 안내, 리뷰 이벤트, 모바일 메뉴판 — 매장에 붙일 <b>QR 포스터를 A4·정사각으로 바로 만들고 PNG로 저장</b>하세요. 인쇄해서 스탠드에 꽂으면 끝입니다.</p>
+
+<div class="card">
+  <div class="row">
+    <div class="field">
+      <label for="qp_store">매장명</label>
+      <input id="qp_store" type="text" placeholder="예: 우암동 커피집">
+    </div>
+    <div class="field">
+      <label for="qp_use">용도</label>
+      <select id="qp_use">
+        <option value="wifi" selected>와이파이 안내</option>
+        <option value="review">네이버 리뷰 이벤트</option>
+        <option value="menu">모바일 메뉴판·예약</option>
+      </select>
+    </div>
+  </div>
+  <div id="qp_wifi_wrap">
+    <div class="row">
+      <div class="field">
+        <label for="qp_ssid">와이파이 이름 (SSID)</label>
+        <input id="qp_ssid" type="text" placeholder="예: cafe_guest">
+      </div>
+      <div class="field">
+        <label for="qp_pass">비밀번호</label>
+        <input id="qp_pass" type="text" placeholder="예: 12345678">
+      </div>
+    </div>
+    <div class="field">
+      <label for="qp_sec">보안 방식</label>
+      <select id="qp_sec">
+        <option value="WPA" selected>WPA/WPA2 (일반)</option>
+        <option value="nopass">비밀번호 없음</option>
+      </select>
+    </div>
+  </div>
+  <div id="qp_url_wrap" class="hide">
+    <div class="field">
+      <label for="qp_url">연결할 주소 (URL)</label>
+      <input id="qp_url" type="text" inputmode="url" placeholder="https://">
+      <p class="mini" style="margin:6px 0 0">네이버 플레이스 리뷰 주소나 매장 홈페이지·예약 링크를 넣으세요.</p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="qp_head">큰 제목</label>
+    <input id="qp_head" type="text" value="무료 와이파이">
+  </div>
+  <div class="field" style="margin-bottom:12px">
+    <label for="qp_caption">한 줄 안내 문구</label>
+    <input id="qp_caption" type="text" value="아래 QR을 카메라로 스캔하면 바로 연결됩니다.">
+  </div>
+  <div class="seg">
+    <button data-qpshape="a4" class="on" type="button">A4 세로 (인쇄용)</button>
+    <button data-qpshape="square" type="button">정사각 (스탠드·SNS)</button>
+  </div>
+  <div class="poster-box"><canvas id="qp_canvas" width="1240" height="1754" aria-label="QR 포스터 미리보기"></canvas></div>
+  <p class="mini" id="qp_msg" style="text-align:center; margin:10px 0 12px"></p>
+  <a class="btn block hide" id="qp_dl" download>PNG로 내려받기</a>
+  <p class="mini" style="text-align:center; margin:10px 0 0">미리보기는 화면에 맞게 줄어 보입니다. 내려받은 PNG를 A4에 꽉 차게 인쇄하세요.</p>
+</div>
+
+<div class="note">
+  A4는 150dpi(1240×1754px)라 가정용 프린터로 인쇄하기 충분하고, 정사각은 1080×1080px입니다.
+  QR 코드는 <b>서버로 전송되지 않고</b> 브라우저 안에서만 만들어집니다. 와이파이 QR은 아이폰·안드로이드 기본 카메라로 찍으면 바로 연결되고, 비밀번호를 바꾸면 포스터도 다시 만들어 주세요.
+</div>
+<div class="card">
+  <h2>자주 묻는 질문</h2>
+  <dl class="faq"><dt>인쇄는 어떻게 하나요?</dt><dd>내려받은 PNG를 A4 용지에 ‘꽉 차게’ 인쇄하면 됩니다. A4는 1240×1754px(150dpi)이라 가정용 프린터로 충분하고, 정사각은 스탠드·SNS용으로 쓰기 좋습니다.</dd><dt>와이파이 QR은 어떻게 연결되나요?</dt><dd>QR 안에 WIFI:T:WPA;S:와이파이이름;P:비밀번호; 형식의 정보가 담깁니다. 아이폰·갤럭시 기본 카메라로 찍으면 별도 앱 없이 바로 연결됩니다.</dd><dt>비밀번호를 바꾸면 어떻게 하나요?</dt><dd>포스터를 다시 만들어 인쇄해야 합니다. 비밀번호가 바뀐 뒤 예전 QR을 찍으면 연결되지 않습니다.</dd><dt>QR에 담은 정보가 서버로 가나요?</dt><dd>가지 않습니다. QR은 페이지 안의 자바스크립트가 직접 계산해 캔버스에 그리므로, 와이파이 비밀번호나 URL이 어디에도 저장되지 않습니다. 오프라인에서도 동작합니다.</dd></dl>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "인쇄는 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "내려받은 PNG를 A4 용지에 ‘꽉 차게’ 인쇄하면 됩니다. A4는 1240×1754px(150dpi)이라 가정용 프린터로 충분하고, 정사각은 스탠드·SNS용으로 쓰기 좋습니다."}}, {"@type": "Question", "name": "와이파이 QR은 어떻게 연결되나요?", "acceptedAnswer": {"@type": "Answer", "text": "QR 안에 WIFI:T:WPA;S:와이파이이름;P:비밀번호; 형식의 정보가 담깁니다. 아이폰·갤럭시 기본 카메라로 찍으면 별도 앱 없이 바로 연결됩니다."}}, {"@type": "Question", "name": "비밀번호를 바꾸면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "포스터를 다시 만들어 인쇄해야 합니다. 비밀번호가 바뀐 뒤 예전 QR을 찍으면 연결되지 않습니다."}}, {"@type": "Question", "name": "QR에 담은 정보가 서버로 가나요?", "acceptedAnswer": {"@type": "Answer", "text": "가지 않습니다. QR은 페이지 안의 자바스크립트가 직접 계산해 캔버스에 그리므로, 와이파이 비밀번호나 URL이 어디에도 저장되지 않습니다. 오프라인에서도 동작합니다."}}]}</script>
+<a class="cta-link" href="https://alstjry02.github.io/sheet/">
+  <span class="cta-flag">무료 배포</span>
+  <span class="cta-head">구독 새는 돈 5분 점검표 받기 →</span>
+  <span class="cta-sub">엑셀·구글시트로 바로 쓰는 무료 점검표 · 오토시트공방</span>
+</a>
+<div class="foot">
+  <div class="links">
+    <a href="https://alstjry02.github.io/sheet/">무료 구독 점검표 받기 <span>.xlsx</span></a>
+    <a href="https://autotoolslab.com">오토툴즈 랩 <span>자동화·시트</span></a>
+    <a href="https://kmong.com/@%EC%98%A4%ED%86%A0%EC%8B%9C%ED%8A%B8%EA%B3%B5%EB%B0%A9">크몽 오토시트공방 <span>엑셀·구글시트</span></a>
+  </div>
+  <p class="mini" style="text-align:center; color:#98A0AC">
+    계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 모든 계산은 브라우저 안에서만 이뤄지고 입력한 내용은 서버로 전송되지 않습니다.<br>
+    © 2026 오토툴즈 랩 · <a href="/tools/">무료 웹툴 전체 보기</a>
+  </p>
+</div>
+</div>
+<script src="/tools/assets/app.js" defer></script>
+<script src="/tools/assets/qrcode.js"></script>
+</body>
+</html>
