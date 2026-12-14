@@ -102,9 +102,10 @@
   /* 미리보기 표시 */
   .sample-bar{
     background:linear-gradient(90deg,#F2E4DC,#FBF3EE 50%,#F2E4DC);
-    color:#93786E;font-size:9px;line-height:1.5;letter-spacing:.2em;font-weight:500;
-    text-align:center;text-transform:uppercase;padding:5px 12px;border-bottom:1px solid #EBD9CE;
+    color:#93786E;font-size:9.5px;line-height:1.5;letter-spacing:.05em;font-weight:500;
+    text-align:center;padding:5px 10px;border-bottom:1px solid #EBD9CE;word-break:keep-all;
   }
+  .sample-bar .en{font-family:"Cormorant Garamond",serif;letter-spacing:.18em;text-transform:uppercase;font-size:9px}
   .sample-bar b{color:#6E544C;font-weight:700}
   .grain{
     position:fixed;inset:0;z-index:8;pointer-events:none;
@@ -135,7 +136,7 @@
   .nailmark:after{content:"";position:absolute;left:50%;top:16px;width:16px;height:22px;transform:translateX(-50%);border-radius:9px 9px 7px 7px;background:linear-gradient(180deg,var(--rose-2),var(--rose))}
   .hero h1{margin:0;font-family:"Noto Serif KR",serif;font-size:clamp(27px,8vw,34px);font-weight:600;letter-spacing:.02em;color:var(--plum)}
   .hero h1 .sub{display:block;font-family:"Noto Sans KR",sans-serif;font-size:12.5px;font-weight:500;letter-spacing:.18em;color:var(--rose);margin-top:8px}
-  .hero h1 .en{clear:both;display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:10.5px;letter-spacing:.4em;font-weight:400;color:#B08D7E;margin-top:10px}
+  .hero h1 .en{clear:both;display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:11px;letter-spacing:.28em;font-weight:400;color:#B08D7E;margin-top:9px}
   .thinrule{width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--rose-2),transparent);margin:16px auto}
   .hero .lead{margin:0 auto;max-width:330px;font-size:13px;line-height:1.85;color:#6A5A57;word-break:keep-all}
   .hero .lead b{font-weight:600;color:var(--plum)}
@@ -209,6 +210,9 @@
   .pill{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.02em;border-radius:4px;padding:1.5px 5px;margin-left:5px;vertical-align:1.5px}
   .pill.ev{background:#F2E2D8;color:#8C4E3B}
   .pill.best{background:var(--rose);color:#fff}
+  .grplbl{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:9.5px;letter-spacing:.16em;color:#B49A8E;font-weight:600}
+  .grplbl:after{content:"";flex:1;height:1px;background:#F0E1D8}
+  .grplbl.hide{display:none}
   .menu-foot{background:#FBF3EE;border:1px solid #EFDDD3;border-radius:10px;padding:10px 12px;font-size:11px;color:#8A7168;line-height:1.65;margin-top:9px}
   .menu-foot b{color:var(--rose);font-weight:600}
 
@@ -287,7 +291,7 @@
 <body>
 
 <div class="sticky-top">
-  <div class="sample-bar"><b>Preview Sample</b> · AutoTools Lab — 매장 정보로 만든 무료 시안</div>
+  <div class="sample-bar"><span class="en"><b>Preview Sample</b> · AutoTools Lab</span> — 매장 정보로 만든 무료 시안</div>
   <div class="topbar">
     <div class="inner">
       <div class="brand-mini">공간네일 홍대2호점<span>GONG GAN NAIL · HONGDAE 2</span></div>
@@ -356,35 +360,30 @@
       <div class="art">
         <div class="no">Art 45</div>
         <p class="nm">이달의 아트 45</p>
-        <p class="ds">가벼운 포인트 한두 손가락</p>
         <p class="pr">45,000<small>원</small></p>
       </div>
       <div class="art">
         <div class="no">Art 55</div>
         <p class="nm">이달의 아트 55</p>
-        <p class="ds">그라데이션·파츠 조합</p>
         <p class="pr">55,000<small>원</small></p>
       </div>
       <div class="art">
         <div class="no">Art 65</div>
         <p class="nm">이달의 아트 65</p>
-        <p class="ds">손 전체 디자인 아트</p>
         <p class="pr">65,000<small>원</small></p>
       </div>
       <div class="art">
         <div class="no">Art 75</div>
         <p class="nm">이달의 아트 75</p>
-        <p class="ds">입체·수제 파츠 아트</p>
         <p class="pr">75,000<small>원</small></p>
       </div>
       <div class="art wide">
         <div class="no">Signature · Hongdae 2</div>
         <p class="nm">이달의 시그니처 아트</p>
-        <p class="ds">홍대2호점 아티스트가 준비한 가장 정교한 디자인</p>
         <p class="pr">98,000<small>원</small></p>
       </div>
     </div>
-    <p class="artnote">이번 달 실제 아트 사진은 인스타그램 <b>@gonggan_hd2</b> 에서 확인하실 수 있습니다. 같은 금액 안에서도 디자인에 따라 추가 비용이 생길 수 있어, 예약 시 원하는 아트를 함께 알려 주시면 정확히 안내해 드립니다.</p>
+    <p class="artnote">같은 ‘이달의 아트’라도 디자인에 따라 <b>45,000 / 55,000 / 65,000 / 75,000원</b> 구간으로 나뉘고, 시그니처 아트는 98,000원입니다. 이번 달 실제 디자인 사진은 인스타그램 <b>@gonggan_hd2</b> 에서 보실 수 있고, 예약 시 원하는 디자인을 알려 주시면 정확한 금액을 안내해 드립니다.</p>
   </section>
 
   <!-- 03 시술 메뉴 -->
@@ -402,6 +401,7 @@
       <button class="chip" type="button" data-cat="off">제거</button>
     </div>
     <div class="menu" id="menuList">
+      <div class="grplbl" data-grp="hand">HAND · 손</div>
       <div class="mi star" data-cat="hand"><div><span class="nm">첫방문 손케어 + 젤컬러<span class="pill ev">첫방문</span></span><span class="ds">케어와 컬러를 함께 — 처음 오시는 분 이벤트</span></div><span class="pr">29,000원</span></div>
       <div class="mi" data-cat="hand"><div><span class="nm">손 젤 원컬러</span></div><span class="pr">40,000원</span></div>
       <div class="mi" data-cat="hand"><div><span class="nm">자석젤 (손)</span><span class="ds">첫방문은 39,000원</span></div><span class="pr">50,000원</span></div>
@@ -409,16 +409,19 @@
       <div class="mi" data-cat="hand"><div><span class="nm">이달의 아트<span class="pill best">대표</span></span><span class="ds">45,000 / 55,000 / 65,000 / 75,000</span></div><span class="pr">45,000원<small>부터</small></span></div>
       <div class="mi" data-cat="hand"><div><span class="nm">이달의 시그니처 아트</span><span class="ds">홍대2호점 시그니처 디자인</span></div><span class="pr">98,000원</span></div>
 
+      <div class="grplbl" data-grp="foot">FOOT · 발</div>
       <div class="mi star" data-cat="foot"><div><span class="nm">첫방문 발케어 + 젤컬러<span class="pill ev">첫방문</span></span><span class="ds">케어와 컬러를 함께</span></div><span class="pr">39,000원</span></div>
       <div class="mi" data-cat="foot"><div><span class="nm">발 젤 원컬러</span></div><span class="pr">50,000원</span></div>
       <div class="mi" data-cat="foot"><div><span class="nm">발 자석젤</span></div><span class="pr">60,000원</span></div>
       <div class="mi" data-cat="foot"><div><span class="nm">발 프렌치 · 그라데이션 · 파우더 · 치크</span></div><span class="pr">70,000원</span></div>
       <div class="mi" data-cat="foot"><div><span class="nm">패디아트</span><span class="ds">60,000 / 70,000 두 단계</span></div><span class="pr">60,000원<small>부터</small></span></div>
 
+      <div class="grplbl" data-grp="care">CARE · 케어와 연장</div>
       <div class="mi" data-cat="care"><div><span class="nm">네일 케어</span><span class="ds">큐티클·드릴 케어</span></div><span class="pr">15,000원</span></div>
       <div class="mi" data-cat="care"><div><span class="nm">남성 손케어</span><span class="ds">약 60분</span></div><span class="pr">20,000원</span></div>
       <div class="mi star" data-cat="care"><div><span class="nm">전체연장 + 케어 + 젤네일<span class="pill ev">연장 이벤트</span></span><span class="ds">물어뜯는 손톱 교정, 짧은 손톱 연장</span></div><span class="pr">79,000원</span></div>
 
+      <div class="grplbl" data-grp="off">OFF · 제거</div>
       <div class="mi" data-cat="off"><div><span class="nm">젤 제거</span><span class="ds">드릴케어 오프</span></div><span class="pr">10,000원</span></div>
       <div class="mi" data-cat="off"><div><span class="nm">타샵 제거</span><span class="ds">다른 샵에서 시술한 젤 제거</span></div><span class="pr">15,000원</span></div>
       <div class="mi" data-cat="off"><div><span class="nm">연장 제거 (추가)</span><span class="ds">연장 시술분 제거 시 추가</span></div><span class="pr">10,000원</span></div>
@@ -667,6 +670,7 @@
   /* 메뉴 탭 */
   var chips = document.querySelectorAll('#chips .chip');
   var items = document.querySelectorAll('#menuList .mi');
+  var labels = document.querySelectorAll('#menuList .grplbl');
   Array.prototype.forEach.call(chips, function(chip){
     chip.addEventListener('click', function(){
       Array.prototype.forEach.call(chips, function(c){ c.classList.remove('on'); });
@@ -675,6 +679,10 @@
       Array.prototype.forEach.call(items, function(it){
         var show = (cat === 'all' || it.getAttribute('data-cat') === cat);
         it.classList.toggle('hide', !show);
+      });
+      Array.prototype.forEach.call(labels, function(lb){
+        var show = (cat === 'all' || lb.getAttribute('data-grp') === cat);
+        lb.classList.toggle('hide', !show);
       });
     });
   });
