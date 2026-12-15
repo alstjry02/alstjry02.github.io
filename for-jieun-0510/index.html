@@ -748,8 +748,10 @@
       prog.style.display = "none";
       progLabel.style.display = "none";
     }
-    document.getElementById("muteBtn").style.opacity = n === 0 ? "0" : "1";
-    document.getElementById("muteBtn").style.pointerEvents = n === 0 ? "none" : "auto";
+    var mb = document.getElementById("muteBtn");
+    mb.style.opacity = n === 0 ? "0" : "1";
+    mb.style.pointerEvents = n === 0 ? "none" : "auto";
+    mb.style.visibility = n === 0 ? "hidden" : "visible";
   }
 
   function go(n){
@@ -785,8 +787,8 @@
     if (!reduceMotion && !shimmerTimer){
       shimmerTimer = setInterval(function(){
         if (current !== 5 && current !== 6) return;
-        burst(window.innerWidth * (0.18 + Math.random() * 0.64),
-              window.innerHeight * (0.18 + Math.random() * 0.5), "small");
+        burst(window.innerWidth * (0.34 + Math.random() * 0.32),
+              window.innerHeight * (0.26 + Math.random() * 0.32), "small");
       }, 4200);
     }
   }
