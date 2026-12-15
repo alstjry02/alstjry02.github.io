@@ -728,6 +728,7 @@
   var advanceTimer = null;
 
   var topbar = document.getElementById("topbar");
+  var shimmerTimer = null;
   var prog = document.getElementById("prog");
   var progLabel = document.getElementById("progLabel");
   var dots = Array.prototype.slice.call(prog.querySelectorAll("i"));
@@ -781,6 +782,13 @@
     }, 260);
     setTimeout(function(){ burst(w * 0.28, h * 0.32, "small"); }, 900);
     setTimeout(function(){ burst(w * 0.72, h * 0.34, "small"); }, 1250);
+    if (!reduceMotion && !shimmerTimer){
+      shimmerTimer = setInterval(function(){
+        if (current !== 5 && current !== 6) return;
+        burst(window.innerWidth * (0.18 + Math.random() * 0.64),
+              window.innerHeight * (0.18 + Math.random() * 0.5), "small");
+      }, 4200);
+    }
   }
 
   function enterCard(){
@@ -865,6 +873,7 @@
   document.getElementById("againBtn").addEventListener("click", function(){
     document.body.classList.remove("is-ending");
     glow.classList.remove("on");
+    if (shimmerTimer){ clearInterval(shimmerTimer); shimmerTimer = null; }
     answered = false;
     busy = false;
     stages.forEach(function(s){
