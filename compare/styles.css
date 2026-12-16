@@ -802,7 +802,6 @@ table.compare tbody tr:hover th { background: #fdfcf8; }
 
 @media (min-width: 960px) {
   .picks { grid-template-columns: repeat(3, 1fr); }
-  .picks--four { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 1000px) {
