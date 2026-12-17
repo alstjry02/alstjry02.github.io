@@ -14,7 +14,7 @@
   }
 
   var ADMIN_EMAIL = "alstjry02@gmail.com";
-  var state = { id: null, role: null, name: null, company: null, email: null, status: null, gender: null };
+  var state = { id: null, role: null, name: null, company: null, email: null, status: null, gender: null, phone: null, birth: null, biz: null, created: null, loginId: null };
 
   /* ---------------- helpers ---------------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -122,9 +122,12 @@
     }
     var co = $("#authCompany");
     if (co) { co.textContent = state.company || ""; co.hidden = !state.company; }
+    var meBtn = $("#meOpen");
+    if (meBtn) { meBtn.hidden = !logged; }
     var adb = $("#adminOpen");
     if (adb) { adb.hidden = !isAdmin; }
     if (!isAdmin) { closeAdmin(); }
+    if (!logged) { closeMe(); }
     setLocked(!logged);
     if (logged && state.role && state.role !== "admin") {
       var btn = $('.sw-btn[data-view="' + (state.role === "farm" ? "farm" : "seller") + '"]');
@@ -134,7 +137,7 @@
 
   function applyUser(user, profile) {
     if (!user) {
-      state = { id: null, role: null, name: null, company: null, email: null, status: null, gender: null };
+      state = { id: null, role: null, name: null, company: null, email: null, status: null, gender: null, phone: null, birth: null, biz: null, created: null, loginId: null };
       paint();
       return;
     }
@@ -147,9 +150,14 @@
       email: email,
       role: role,
       name: (profile && profile.full_name) || meta.full_name || "",
-      company: (profile && profile.company_name) || meta.company_name || "",
+      company: profile && "company_name" in profile ? profile.company_name : (meta.company_name || ""),
       status: (profile && profile.status) || "active",
-      gender: (profile && profile.gender) || meta.gender || null
+      gender: profile && "gender" in profile ? profile.gender : (meta.gender || null),
+      phone: (profile && profile.phone) || meta.phone || "",
+      birth: (profile && profile.birth_date) || meta.birth_date || "",
+      biz: (profile && profile.biz_number) || meta.biz_number || "",
+      created: (profile && profile.created_at) || user.created_at || null,
+      loginId: (profile && profile.login_id) || email
     };
     paint();
   }
@@ -157,7 +165,9 @@
   async function loadProfile(user) {
     if (!user || !sb) { return null; }
     try {
-      var res = await sb.from("autofresh_profiles").select("role,full_name,company_name,status,gender").eq("id", user.id).maybeSingle();
+      var res = await sb.from("autofresh_profiles")
+        .select("role,full_name,company_name,status,gender,phone,birth_date,biz_number,login_id,created_at")
+        .eq("id", user.id).maybeSingle();
       return res.error ? null : res.data;
     } catch (e) { return null; }
   }
@@ -639,6 +649,163 @@
     if (!am || am.hidden) { document.body.classList.remove("auth-modal-open"); }
   }
 
+  /* ---------------- 마이페이지 · 내 정보 / 비밀번호 ---------------- */
+  var meModal = null, meBusy = false;
+  var ME_ROLE = { admin: "👑 마스터 관리자", farm: "🚜 농가 회원", seller: "🛒 셀러 회원" };
+
+  function meMsg(el, text, kind) {
+    if (!el) { return; }
+    el.textContent = text || "";
+    el.className = "auth-msg" + (text ? " show " + (kind || "") : "");
+  }
+  function meTxt(id, v) {
+    var el = document.getElementById(id);
+    if (el) { el.textContent = (v == null || v === "") ? "—" : v; }
+  }
+
+  function renderMe() {
+    meTxt("meRole", ME_ROLE[state.role] || "회원");
+    meTxt("meEmail", state.loginId || state.email);
+    meTxt("meName", state.name);
+    var age = ageOf(state.birth);
+    meTxt("meBirth", state.birth
+      ? fmtBirth(state.birth) + (age == null ? "" : " (만 " + age + "세)")
+      : "—");
+    meTxt("meBiz", state.biz ? fmtBiz(state.biz) : "—");
+    meTxt("meJoined", state.created ? fmtDate(state.created) : "—");
+    var susp = state.status === "suspended";
+    meTxt("meStatus", susp ? "이용 정지" : "정상 이용 중");
+    var stEl = document.getElementById("meStatus");
+    if (stEl) { stEl.className = susp ? "is-susp" : "is-active"; }
+
+    var ph = $("#mePhone"); if (ph) { ph.value = state.phone || ""; ph.classList.remove("is-bad"); }
+    var cp = $("#meCompany"); if (cp) { cp.value = state.company || ""; }
+    var gd = $("#meGender"); if (gd) { gd.value = state.gender || ""; gd.classList.remove("is-bad"); }
+    var p1 = $("#mePw1"); if (p1) { p1.value = ""; p1.classList.remove("is-bad"); }
+    var p2 = $("#mePw2"); if (p2) { p2.value = ""; p2.classList.remove("is-bad"); }
+    meMsg($("#meMsg"), "");
+    meMsg($("#mePwMsg"), "");
+  }
+
+  function openMe() {
+    if (!meModal) { return; }
+    if (!state.id) { toast("로그인 후 이용할 수 있습니다.", "err"); return; }
+    renderMe();
+    meModal.hidden = false;
+    document.body.classList.add("auth-modal-open");
+  }
+  function closeMe() {
+    if (!meModal || meModal.hidden) { return; }
+    meModal.hidden = true;
+    var am = document.getElementById("authModal");
+    var ad = document.getElementById("adminModal");
+    if ((!am || am.hidden) && (!ad || ad.hidden)) { document.body.classList.remove("auth-modal-open"); }
+  }
+
+  function saveError(err) {
+    var m = (err && err.message) || "";
+    if (/PHONE_FORBIDDEN|phone_fmt|violates check constraint/i.test(m)) { return "휴대폰 번호 형식이 올바르지 않습니다. 010-0000-0000 으로 입력해 주세요."; }
+    if (/NAME_FORBIDDEN|BIRTH_FORBIDDEN|BIZ_FORBIDDEN|LOGIN_ID_FORBIDDEN|ROLE_FORBIDDEN|STATUS_FORBIDDEN/i.test(m)) { return m; }
+    if (/row-level security|permission denied/i.test(m)) { return "본인 정보만 수정할 수 있습니다. 로그인 상태를 확인해 주세요."; }
+    return "저장에 실패했습니다: " + m;
+  }
+
+  async function saveMe(ev) {
+    ev.preventDefault();
+    if (meBusy || !sb || !state.id) { return; }
+    var phoneEl = $("#mePhone"), compEl = $("#meCompany"), genderEl = $("#meGender");
+    var phone = phoneEl ? String(phoneEl.value || "").trim() : "";
+    var company = compEl ? String(compEl.value || "").trim() : "";
+    var gender = genderEl ? genderEl.value : "";
+
+    if (!validPhone(phone)) {
+      if (phoneEl) { phoneEl.classList.add("is-bad"); phoneEl.focus(); }
+      meMsg($("#meMsg"), MSG.phone, "err");
+      return;
+    }
+    if (phoneEl) { phoneEl.classList.remove("is-bad"); }
+    if (gender !== "" && gender !== "M" && gender !== "F") {
+      meMsg($("#meMsg"), MSG.gender, "err");
+      return;
+    }
+    meBusy = true;
+    var btn = $("#meSave");
+    if (btn) { btn.disabled = true; }
+    meMsg($("#meMsg"), "저장 중입니다…", "info");
+    try {
+      var res = await sb.from("autofresh_profiles")
+        .update({ phone: phone, company_name: company || null, gender: gender || null })
+        .eq("id", state.id)
+        .select("phone,company_name,gender");
+      if (res.error) {
+        meMsg($("#meMsg"), saveError(res.error), "err");
+      } else if (!res.data || !res.data.length) {
+        meMsg($("#meMsg"), "저장되지 않았습니다. 본인 계정으로 로그인되어 있는지 확인해 주세요.", "err");
+      } else {
+        var row = res.data[0];
+        state.phone = row.phone || phone;
+        state.company = row.company_name || "";
+        state.gender = row.gender || null;
+        paint();
+        renderMe();
+        meMsg($("#meMsg"), "내 정보를 저장했습니다.", "ok");
+        toast("내 정보를 저장했습니다.", "ok");
+      }
+    } catch (e) {
+      meMsg($("#meMsg"), saveError(e), "err");
+    }
+    if (btn) { btn.disabled = false; }
+    meBusy = false;
+  }
+
+  function pwError(err) {
+    var m = (err && err.message) || "";
+    if (/should be different|different from the old/i.test(m)) { return "지금 쓰시는 비밀번호와 다른 비밀번호를 입력해 주세요."; }
+    if (/at least|Password should be|weak/i.test(m)) { return "비밀번호가 너무 쉽거나 짧습니다. 8자 이상으로 다시 입력해 주세요."; }
+    if (/rate limit|too many/i.test(m)) { return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."; }
+    if (/Auth session missing|not authenticated|JWT/i.test(m)) { return "로그인 세션이 만료되었습니다. 다시 로그인해 주세요."; }
+    return "비밀번호 변경에 실패했습니다: " + m;
+  }
+
+  async function savePassword(ev) {
+    ev.preventDefault();
+    if (meBusy || !sb) { return; }
+    var p1El = $("#mePw1"), p2El = $("#mePw2");
+    var p1 = p1El ? p1El.value : "";
+    var p2 = p2El ? p2El.value : "";
+    if (!p1 || p1.length < 8) {
+      if (p1El) { p1El.classList.add("is-bad"); p1El.focus(); }
+      meMsg($("#mePwMsg"), MSG.pass, "err");
+      return;
+    }
+    if (p2 !== p1) {
+      if (p2El) { p2El.classList.add("is-bad"); p2El.focus(); }
+      meMsg($("#mePwMsg"), MSG.pass2, "err");
+      return;
+    }
+    if (p1El) { p1El.classList.remove("is-bad"); }
+    if (p2El) { p2El.classList.remove("is-bad"); }
+    meBusy = true;
+    var btn = $("#mePwSave");
+    if (btn) { btn.disabled = true; }
+    meMsg($("#mePwMsg"), "변경 중입니다…", "info");
+    try {
+      var res = await sb.auth.updateUser({ password: p1 });
+      if (res.error) {
+        meMsg($("#mePwMsg"), pwError(res.error), "err");
+      } else {
+        if (p1El) { p1El.value = ""; }
+        if (p2El) { p2El.value = ""; }
+        meMsg($("#mePwMsg"), "비밀번호를 변경했습니다. 다음 로그인부터 새 비밀번호를 쓰시면 됩니다.", "ok");
+        toast("비밀번호를 변경했습니다.", "ok");
+      }
+    } catch (e) {
+      meMsg($("#mePwMsg"), pwError(e), "err");
+    }
+    if (btn) { btn.disabled = false; }
+    meBusy = false;
+  }
+
   /* ---------------- input masks ---------------- */
   function maskPhone(el) {
     el.addEventListener("input", function () {
@@ -659,6 +826,7 @@
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     modal = $("#authModal");
+    meModal = $("#meModal");
     buildGates();
 
     document.addEventListener("click", function (ev) {
@@ -675,19 +843,37 @@
       var r = ev.target.closest ? ev.target.closest("[data-role-tab]") : null;
       if (r) { ev.preventDefault(); setRole(r.getAttribute("data-role-tab")); return; }
       if (ev.target.closest && ev.target.closest("[data-auth-close]")) { closeAuth(); return; }
+      if (ev.target.closest && ev.target.closest("[data-me-close]")) { closeMe(); return; }
       if (ev.target === modal) { closeAuth(); }
+      if (meModal && ev.target === meModal) { closeMe(); }
     });
 
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape") { return; }
       var am = document.getElementById("adminModal");
       if (am && !am.hidden) { closeAdmin(); return; }
+      if (meModal && !meModal.hidden) { closeMe(); return; }
       if (modal && !modal.hidden) { closeAuth(); }
     });
 
     var suForm = $("#suForm"); if (suForm) { suForm.addEventListener("submit", doSignup); }
     var liForm = $("#liForm"); if (liForm) { liForm.addEventListener("submit", doLogin); }
     var outBtn = $("#authLogout"); if (outBtn) { outBtn.addEventListener("click", doLogout); }
+
+    /* 마이페이지 */
+    var meOpenBtn = $("#meOpen");
+    if (meOpenBtn) { meOpenBtn.addEventListener("click", function (ev) { ev.preventDefault(); openMe(); }); }
+    var meForm = $("#meForm"); if (meForm) { meForm.addEventListener("submit", saveMe); }
+    var mePwForm = $("#mePwForm"); if (mePwForm) { mePwForm.addEventListener("submit", savePassword); }
+    var mePhone = $("#mePhone");
+    if (mePhone) {
+      maskPhone(mePhone);
+      mePhone.addEventListener("input", function () { mePhone.classList.remove("is-bad"); });
+    }
+    var mePw1 = $("#mePw1");
+    if (mePw1) { mePw1.addEventListener("input", function () { mePw1.classList.remove("is-bad"); }); }
+    var mePw2 = $("#mePw2");
+    if (mePw2) { mePw2.addEventListener("input", function () { mePw2.classList.remove("is-bad"); }); }
 
     /* 마스터 관리자 패널 */
     var adOpen = $("#adminOpen");

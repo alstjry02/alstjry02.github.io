@@ -287,6 +287,8 @@ td.row-del button:hover{border-color:#F0BDBD;color:var(--danger);background:#FFF
 [data-auth="in"]{display:flex;align-items:center;gap:7px}
 .auth-who{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
 .auth-who small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
+.who-col{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.who-col small{display:block;max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:700;color:#5E7A6D}
 .role-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap}
 .role-badge.is-farm{background:#E8F6EC;color:#0B7A46;border:1px solid #C7E9D3}
 .role-badge.is-seller{background:#EEF3FF;color:#2B4EA2;border:1px solid #D3DFFF}
@@ -389,6 +391,31 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
 .admin-empty{font-size:13px;color:var(--muted);text-align:center;padding:26px 10px;margin:0}
 .admin-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
 
+/* ================= 마이페이지 ================= */
+.auth-bar .btn.me-btn{background:#F1F7F4;color:var(--brand-d);border:1px solid #CFE6DA}
+.auth-bar .btn.me-btn:hover{background:#E4F2EA}
+.auth-bar .btn.me-btn .ico{font-size:13px}
+.me-modal{position:fixed;inset:0;z-index:125;background:rgba(8,20,15,.56);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.me-sheet{background:#fff;width:100%;max-width:560px;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.32);margin:auto;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 28px)}
+.me-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:#fff}
+.me-head b{font-size:16.5px;letter-spacing:-.03em}
+.me-head span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.me-body{padding:14px 18px 20px;overflow:auto}
+.me-sec{margin:0 0 15px;padding:0 0 15px;border-bottom:1px dashed var(--line)}
+.me-sec:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.me-sec h4{margin:0 0 10px;font-size:13.5px;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.me-sec h4 em{font-style:normal;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#EEF3F0;color:#5E7A6D;border:1px solid #E1EBE5}
+.me-sec h4 em.is-edit{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+.me-list{margin:0;padding:0;display:grid;gap:1px;background:#EEF3F0;border:1px solid #EEF3F0;border-radius:14px;overflow:hidden}
+.me-list>div{display:grid;grid-template-columns:132px 1fr;gap:10px;background:#fff;padding:10px 13px;align-items:center}
+.me-list dt{font-size:12px;font-weight:800;color:var(--muted);margin:0}
+.me-list dd{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);word-break:break-all}
+.me-list dd.is-active{color:#0B7A46}
+.me-list dd.is-susp{color:#B4362A}
+.me-fine{font-size:11.5px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.me-fine a{color:var(--brand-d);font-weight:800}
+.me-submit{width:100%;margin-top:10px}
+
 @media (max-width:640px){
   .hdr-in{height:auto;min-height:56px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;row-gap:6px}
   .brand-txt small{display:none}
@@ -397,7 +424,9 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
   .auth-bar{gap:4px;flex:0 1 auto;min-width:0;justify-content:flex-end}
   .auth-bar .btn{padding:7px 9px;font-size:12px;border-radius:9px}
   .auth-bar .hdr-farm-btn{display:none}
-  .auth-who{font-size:12px}
+  #authBar [data-auth="in"]{flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:100%}
+  .auth-who{font-size:12px;max-width:100%}
+  .role-badge{font-size:10px;padding:3px 7px}
   .admin-sheet{max-height:calc(100vh - 16px)}
   .admin-head{flex-wrap:wrap}
   .admin-head-acts{width:100%;justify-content:flex-end}
@@ -411,6 +440,13 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
   .frm{grid-template-columns:1fr}
   .auth-modal{padding:0}
   .auth-sheet{border-radius:0;min-height:100%}
+  .me-modal{padding:0}
+  .me-sheet{border-radius:0;min-height:100%;max-height:none}
+  .me-body{padding:13px 14px 20px}
+  .me-list>div{grid-template-columns:104px 1fr;padding:9px 11px}
+  .me-list dt{font-size:11.5px}
+  .me-list dd{font-size:13px}
+  .who-col small{max-width:96px;font-size:10px}
 }
 </style>
 </head>
@@ -435,8 +471,9 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
         <button type="button" class="btn primary sm" data-open-auth="seller">🛒 셀러 회원가입</button>
       </div>
       <div data-auth="in" hidden>
-        <span class="auth-who"><b id="authName">회원</b><span class="role-badge is-seller" id="authRole">셀러 회원</span></span>
+        <span class="auth-who"><span class="who-col"><b id="authName">회원</b><small id="authCompany" hidden></small></span><span class="role-badge is-seller" id="authRole">셀러 회원</span></span>
         <button type="button" class="btn dark sm admin-btn" id="adminOpen" hidden>📊 회원 관리</button>
+        <button type="button" class="btn me-btn sm" id="meOpen" aria-label="마이페이지"><span class="ico" aria-hidden="true">👤</span><span class="lbl">마이페이지</span></button>
         <button type="button" class="btn ghost sm" id="authLogout">로그아웃</button>
       </div>
     </div>
@@ -1220,6 +1257,77 @@ table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #
         <p class="admin-empty" id="adminEmpty" hidden>조건에 맞는 회원이 없습니다.</p>
       </div>
       <p class="admin-fine" id="adminFine">불러오는 중…</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 마이페이지 · 내 정보 / 비밀번호 ================= -->
+<div class="me-modal" id="meModal" role="dialog" aria-modal="true" aria-labelledby="meTitle" hidden>
+  <div class="me-sheet">
+    <div class="me-head">
+      <div>
+        <b id="meTitle">👤 마이페이지</b>
+        <span>내 정보 확인·수정 · 비밀번호 변경</span>
+      </div>
+      <button type="button" class="auth-x" data-me-close aria-label="닫기">✕</button>
+    </div>
+    <div class="me-body">
+      <div class="me-sec">
+        <h4>가입 정보 <em>읽기 전용</em></h4>
+        <dl class="me-list">
+          <div><dt>가입 전형</dt><dd id="meRole">—</dd></div>
+          <div><dt>이메일 (로그인 ID)</dt><dd id="meEmail">—</dd></div>
+          <div><dt>이름</dt><dd id="meName">—</dd></div>
+          <div><dt>생년월일</dt><dd id="meBirth">—</dd></div>
+          <div><dt>사업자등록번호</dt><dd id="meBiz">—</dd></div>
+          <div><dt>가입일</dt><dd id="meJoined">—</dd></div>
+          <div><dt>계정 상태</dt><dd id="meStatus">—</dd></div>
+        </dl>
+        <p class="me-fine">사업자등록번호·명의(이름)·생년월일·이메일 변경은 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a> 으로 문의해 주세요. (보안을 위해 회원이 직접 바꿀 수 없습니다.)</p>
+      </div>
+
+      <form class="me-sec" id="meForm" novalidate>
+        <h4>내 정보 수정 <em class="is-edit">저장 가능</em></h4>
+        <div class="frm">
+          <div class="full">
+            <label for="mePhone">휴대폰 번호</label>
+            <input type="tel" id="mePhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
+            <div class="hint">숫자만 입력해도 010-0000-0000 형식으로 자동 정리됩니다.</div>
+          </div>
+          <div class="full">
+            <label for="meCompany">상호명 (농장명 / 스토어명)</label>
+            <input type="text" id="meCompany" autocomplete="organization" placeholder="예: 햇살농원 / 오토프레시 스토어">
+            <div class="hint">비워 두셔도 됩니다. 저장 즉시 헤더에 반영됩니다.</div>
+          </div>
+          <div>
+            <label for="meGender">성별</label>
+            <select id="meGender">
+              <option value="">선택 안 함</option>
+              <option value="M">남성</option>
+              <option value="F">여성</option>
+            </select>
+          </div>
+        </div>
+        <div class="auth-msg" id="meMsg" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn primary me-submit" id="meSave">저장하기</button>
+      </form>
+
+      <form class="me-sec" id="mePwForm" novalidate>
+        <h4>비밀번호 변경</h4>
+        <div class="frm">
+          <div class="full">
+            <label for="mePw1">새 비밀번호</label>
+            <input type="password" id="mePw1" autocomplete="new-password" placeholder="8자 이상">
+          </div>
+          <div class="full">
+            <label for="mePw2">새 비밀번호 확인</label>
+            <input type="password" id="mePw2" autocomplete="new-password" placeholder="한 번 더 입력">
+          </div>
+        </div>
+        <div class="auth-msg" id="mePwMsg" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn dark me-submit" id="mePwSave">비밀번호 변경</button>
+        <p class="auth-fine">변경하면 다음 로그인부터 새 비밀번호를 쓰셔야 합니다. 비밀번호는 암호화되어 저장되며 운영자도 볼 수 없습니다. 잊으셨다면 <a href="mailto:alstjry02@gmail.com">alstjry02@gmail.com</a> 으로 알려주세요.</p>
+      </form>
     </div>
   </div>
 </div>
