@@ -338,8 +338,12 @@ body.auth-pending .gate-body,body.gate-locked .gate-body{display:none}
 .auth-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin:12px 0 0}
 body.auth-modal-open{overflow:hidden}
 @media (max-width:640px){
-  .auth-bar{gap:4px}
+  .hdr-in{height:auto;min-height:56px;flex-wrap:wrap;padding:7px 0;row-gap:6px}
+  .brand-txt small{display:none}
+  .brand-txt b{font-size:15px}
+  .auth-bar{gap:5px;flex:1 1 auto;justify-content:flex-end}
   .auth-bar .btn{padding:8px 10px;font-size:12.5px}
+  .auth-bar .hdr-farm-btn{display:none}
   .auth-who{font-size:12px}
   .frm{grid-template-columns:1fr}
   .auth-modal{padding:0}
@@ -364,7 +368,7 @@ body.auth-modal-open{overflow:hidden}
     <div class="auth-bar" id="authBar">
       <div data-auth="out" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <button type="button" class="btn ghost sm" data-open-auth="login">🔐 로그인</button>
-        <button type="button" class="btn ghost sm" data-open-auth="farm">🚜 농가 회원가입</button>
+        <button type="button" class="btn ghost sm hdr-farm-btn" data-open-auth="farm">🚜 농가 회원가입</button>
         <button type="button" class="btn primary sm" data-open-auth="seller">🛒 셀러 회원가입</button>
       </div>
       <div data-auth="in" hidden>
