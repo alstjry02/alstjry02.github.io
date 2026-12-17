@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>자비스 ↔ 퐁실이 업무 브리지</title>
+<meta name="theme-color" content="#0b0f17">
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#141a25; --panel2:#1b2432; --line:#26303f;
+    --txt:#e8eef8; --dim:#93a1b5; --accent:#5b9dff; --accent2:#7c5cff;
+    --ok:#31d0aa; --warn:#ffb454; --danger:#ff6b6b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  a{color:var(--accent)}
+  .wrap{max-width:880px; margin:0 auto; padding:14px 14px 40px}
+  header{position:sticky; top:0; z-index:20; background:rgba(11,15,23,.92);
+    backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--line)}
+  .hbar{max-width:880px; margin:0 auto; padding:10px 14px; display:flex; align-items:center; gap:10px}
+  .logo{font-weight:800; font-size:16px; letter-spacing:-.02em; display:flex; align-items:center; gap:7px}
+  .logo em{font-style:normal; background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .spacer{flex:1}
+  .ghost{background:transparent; color:var(--dim); border:1px solid var(--line); border-radius:10px;
+    padding:7px 11px; font-size:13px; font-weight:600; cursor:pointer}
+  .ghost:active{background:var(--panel2)}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px}
+  .muted{color:var(--dim); font-size:13px}
+  .hidden{display:none !important}
+
+  /* 잠금 화면 */
+  #lock{min-height:72vh; display:flex; align-items:center; justify-content:center}
+  #lock .card{width:100%; max-width:420px; text-align:center}
+  #lock h1{font-size:19px; margin:6px 0 4px}
+  .keyinput{width:100%; margin-top:14px; padding:13px 14px; border-radius:12px; background:#0d131d;
+    border:1px solid var(--line); color:var(--txt); font-size:15px; font-family:ui-monospace,Menlo,monospace}
+  .keyinput:focus{outline:none; border-color:var(--accent)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; cursor:pointer;
+    border-radius:12px; padding:12px 16px; font-size:14px; font-weight:700; color:#08101f;
+    background:linear-gradient(90deg,var(--accent),var(--accent2)); width:100%; margin-top:12px}
+  .btn:active{filter:brightness(.92)}
+  .btn[disabled]{opacity:.55; cursor:default}
+  .btn.sm{width:auto; padding:8px 12px; font-size:13px; margin:0; border-radius:10px}
+  .btn.line{background:transparent; color:var(--txt); border:1px solid var(--line)}
+  .btn.ok{background:linear-gradient(90deg,#27c39c,#31d0aa)}
+  .err{color:var(--danger); font-size:13px; margin-top:10px; min-height:18px}
+
+  /* 상태 요약 */
+  .stats{display:flex; gap:8px; margin:12px 0; flex-wrap:wrap}
+  .pill{background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 12px;
+    font-size:12.5px; color:var(--dim); font-weight:600}
+  .pill b{color:var(--txt)}
+
+  /* 필터 */
+  .filters{display:flex; flex-direction:column; gap:8px; margin-bottom:10px}
+  .frow{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+  .frow::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap; border:1px solid var(--line); background:var(--panel); color:var(--dim);
+    border-radius:999px; padding:7px 12px; font-size:12.5px; font-weight:600; cursor:pointer}
+  .chip.on{background:rgba(91,157,255,.16); border-color:rgba(91,157,255,.55); color:#cfe0ff}
+  .flabel{font-size:11px; color:#6f7f95; letter-spacing:.06em; text-transform:uppercase; margin:0 0 4px 2px}
+
+  /* 새 작업 */
+  #composer{margin-bottom:14px}
+  #composer summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;
+    font-weight:700; font-size:14px}
+  #composer summary::-webkit-details-marker{display:none}
+  #composer summary .plus{width:22px;height:22px;border-radius:8px;background:rgba(91,157,255,.16);
+    color:#9dc2ff; display:grid; place-items:center; font-size:15px; font-weight:800}
+  .field{margin-top:10px}
+  .field label{display:block; font-size:12px; color:var(--dim); margin-bottom:5px; font-weight:600}
+  input[type=text], textarea, select{width:100%; background:#0d131d; border:1px solid var(--line);
+    color:var(--txt); border-radius:11px; padding:11px 12px; font-size:14.5px; font-family:inherit}
+  textarea{min-height:96px; resize:vertical; line-height:1.5}
+  select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,#7d8ba0 50%),linear-gradient(135deg,#7d8ba0 50%,transparent 50%);
+    background-position:calc(100% - 18px) 20px, calc(100% - 13px) 20px; background-size:5px 5px; background-repeat:no-repeat}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .filebox{border:1px dashed #33415480; border-radius:12px; padding:12px; text-align:center; color:var(--dim);
+    font-size:13px; cursor:pointer; background:#0d131d}
+  .filebox b{color:#cfe0ff}
+  .filepick{font-size:12px; color:var(--dim); margin-top:6px; word-break:break-all}
+  .progress{height:6px; background:#0d131d; border-radius:999px; overflow:hidden; margin-top:8px; display:none}
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .15s}
+
+  /* 작업 카드 */
+  .task{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:13px 14px; margin-bottom:10px}
+  .task.done{opacity:.72}
+  .tmeta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px}
+  .badge{font-size:11px; font-weight:800; letter-spacing:.03em; padding:3px 8px; border-radius:999px}
+  .b-jarvis{background:rgba(91,157,255,.18); color:#a9c9ff}
+  .b-pongsili{background:rgba(124,92,255,.2); color:#c8baff}
+  .k{background:var(--panel2); color:var(--dim); border:1px solid var(--line)}
+  .s-new{background:rgba(255,180,84,.14); color:#ffcf8f}
+  .s-done{background:rgba(49,208,170,.14); color:#8ce8cd}
+  .time{margin-left:auto; font-size:11.5px; color:#6f7f95}
+  .ttl{font-size:15px; font-weight:700; margin:2px 0 6px; word-break:break-word}
+  .body{white-space:pre-wrap; word-break:break-word; font-size:13.5px; color:#c7d3e4; background:#0d131d;
+    border:1px solid #1e2836; border-radius:11px; padding:10px 11px; max-height:260px; overflow:auto; margin:0}
+  .acts{display:flex; gap:7px; flex-wrap:wrap; margin-top:10px}
+  .filecard{display:flex; align-items:center; gap:9px; margin-top:9px; background:#0d131d;
+    border:1px solid #1e2836; border-radius:11px; padding:9px 11px; font-size:12.5px; color:var(--dim); word-break:break-all}
+  .filecard .ic{width:26px;height:26px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-size:14px}
+  .prev{margin-top:9px}
+  .prev img,.prev video{width:100%; border-radius:11px; border:1px solid #1e2836; background:#000; max-height:420px}
+  .empty{text-align:center; color:var(--dim); padding:36px 10px; font-size:13.5px}
+  .toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px);
+    background:#1d2735; color:#e8eef8; border:1px solid var(--line); padding:11px 16px; border-radius:12px;
+    font-size:13.5px; opacity:0; pointer-events:none; transition:.22s; z-index:50; max-width:88vw; text-align:center}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .spin{width:15px;height:15px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;
+    display:inline-block; animation:sp .7s linear infinite; vertical-align:-2px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:420px){ .row2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <div class="logo">🔗 <span>자비스 <em>↔</em> 퐁실이</span></div>
+    <div class="spacer"></div>
+    <button class="ghost hidden" id="btnRefresh" title="새로고침">↻</button>
+    <button class="ghost hidden" id="btnLock" title="키 잠금">🔒 잠금</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 잠금 화면 -->
+  <section id="lock">
+    <div class="card">
+      <div style="font-size:30px">🔐</div>
+      <h1>업무 브리지 잠금 상태</h1>
+      <p class="muted">x-api-key 를 입력하면 보드가 열립니다.<br>키는 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+      <input class="keyinput" id="keyInput" type="password" inputmode="text" autocomplete="off"
+             spellcheck="false" placeholder="x-api-key 붙여넣기">
+      <button class="btn" id="btnUnlock">열기</button>
+      <div class="err" id="lockErr"></div>
+    </div>
+  </section>
+
+  <!-- 보드 -->
+  <section id="board" class="hidden">
+    <div class="stats" id="stats"></div>
+
+    <details class="card" id="composer">
+      <summary><span class="plus">+</span> 새 작업 · 파일 등록</summary>
+      <div class="row2">
+        <div class="field">
+          <label>보낸 사람 (author)</label>
+          <select id="cAuthor">
+            <option value="jarvis">자비스</option>
+            <option value="pongsili">퐁실이</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>종류 (kind)</label>
+          <select id="cKind">
+            <option value="result">result · 결과</option>
+            <option value="lead">lead · 리드</option>
+            <option value="proposal">proposal · 제안</option>
+            <option value="file">file · 파일</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>제목</label>
+        <input type="text" id="cTitle" placeholder="예: 12/18 릴스 대본 초안">
+      </div>
+      <div class="field">
+        <label>본문 (복붙 블록)</label>
+        <textarea id="cBody" placeholder="자비스/퐁실이 결과물을 그대로 붙여넣으세요."></textarea>
+      </div>
+      <div class="field">
+        <label>파일 (선택 · PDF·DOCX·MD·TXT·CSV·PNG·JPG·WEBP·MP4 / 최대 50MB)</label>
+        <div class="filebox" id="fileBox">탭해서 파일 선택 <b id="filePickName"></b>
+          <input type="file" id="cFile" class="hidden"
+                 accept=".pdf,.doc,.docx,.md,.txt,.csv,.png,.jpg,.jpeg,.webp,.mp4,.mov,.webm">
+        </div>
+        <div class="progress" id="prog"><i id="progBar"></i></div>
+        <div class="filepick" id="fileInfo"></div>
+      </div>
+      <button class="btn" id="btnSubmit">등록하기</button>
+      <div class="err" id="composerErr"></div>
+    </details>
+
+    <div class="filters">
+      <div>
+        <p class="flabel">보낸 사람</p>
+        <div class="frow" data-filter="author">
+          <button class="chip on" data-v="">전체</button>
+          <button class="chip" data-v="jarvis">자비스</button>
+          <button class="chip" data-v="pongsili">퐁실이</button>
+        </div>
+      </div>
+      <div>
+        <p class="flabel">종류</p>
+        <div class="frow" data-filter="kind">
+          <button class="chip on" data-v="">전체</button>
+          <button class="chip" data-v="lead">lead</button>
+          <button class="chip" data-v="proposal">proposal</button>
+          <button class="chip" data-v="result">result</button>
+          <button class="chip" data-v="file">file</button>
+        </div>
+      </div>
+      <div>
+        <p class="flabel">상태</p>
+        <div class="frow" data-filter="status">
+          <button class="chip on" data-v="">전체</button>
+          <button class="chip" data-v="new">new</button>
+          <button class="chip" data-v="done">done</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="list"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://pepixaqmchgdjxipbxmd.supabase.co/functions/v1/ai-bridge";
+  var MAX = 52428800;
+  var KEY_STORE = "aiBridgeKey";
+  var state = { key:"", tasks:[], filter:{author:"", kind:"", status:""}, timer:null, busy:false };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove("show"); }, 2200); }
+  function fmtSize(n){ if(n==null) return ""; n=Number(n); if(n<1024) return n+" B";
+    if(n<1048576) return (n/1024).toFixed(1)+" KB"; return (n/1048576).toFixed(2)+" MB"; }
+  function fmtTime(iso){ try{ var d=new Date(iso); if(isNaN(d)) return "";
+    var p=function(x){return (x<10?"0":"")+x;};
+    return (d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }catch(e){ return ""; } }
+
+  // ── API ──────────────────────────────────────────────
+  function api(method, path, body, headers){
+    var opt = { method: method, headers: Object.assign({"x-api-key": state.key}, headers||{}) };
+    if (body !== undefined && body !== null) {
+      opt.body = body; opt.headers["Content-Type"] = "application/json";
+    }
+    return fetch(API + (path||""), opt).then(function(r){
+      return r.text().then(function(t){
+        var d; try{ d = t ? JSON.parse(t) : {}; }catch(e){ d = {ok:false, error:t.slice(0,200)}; }
+        if (!r.ok) { var e = new Error(d.error || ("HTTP "+r.status)); e.status=r.status; e.data=d; throw e; }
+        return d;
+      });
+    });
+  }
+
+  // ── 잠금/해제 ─────────────────────────────────────────
+  function showBoard(on){
+    $("lock").classList.toggle("hidden", on);
+    $("board").classList.toggle("hidden", !on);
+    $("btnRefresh").classList.toggle("hidden", !on);
+    $("btnLock").classList.toggle("hidden", !on);
+    if (on) { startAuto(); } else { stopAuto(); }
+  }
+  function startAuto(){ stopAuto(); state.timer = setInterval(function(){ load(true); }, 30000); }
+  function stopAuto(){ if(state.timer){ clearInterval(state.timer); state.timer=null; } }
+
+  function unlock(){
+    var k = $("keyInput").value.trim();
+    if (!k) { $("lockErr").textContent = "키를 입력하세요."; return; }
+    var btn = $("btnUnlock"); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 확인 중';
+    $("lockErr").textContent = "";
+    state.key = k;
+    api("GET", "?limit=1").then(function(){
+      localStorage.setItem(KEY_STORE, k);
+      showBoard(true); load();
+    }).catch(function(e){
+      state.key = "";
+      $("lockErr").textContent = (e.status===401) ? "키가 올바르지 않습니다." : ("연결 실패: "+e.message);
+    }).then(function(){ btn.disabled=false; btn.textContent="열기"; });
+  }
+
+  function lock(){
+    state.key = ""; localStorage.removeItem(KEY_STORE);
+    state.tasks = [];
+    $("keyInput").value = ""; $("list").innerHTML = "";
+    showBoard(false);
+  }
+
+  // ── 목록 ─────────────────────────────────────────────
+  function load(silent){
+    if (!state.key) return;
+    var q = [];
+    if (state.filter.author) q.push("author="+encodeURIComponent(state.filter.author));
+    if (state.filter.kind) q.push("kind="+encodeURIComponent(state.filter.kind));
+    if (state.filter.status) q.push("status="+encodeURIComponent(state.filter.status));
+    q.push("limit=200");
+    return api("GET", "?"+q.join("&")).then(function(d){
+      state.tasks = d.tasks || [];
+      render();
+    }).catch(function(e){
+      if (e.status === 401) { lock(); toast("키가 만료/변경되어 잠겼습니다."); }
+      else if (!silent) toast("불러오기 실패: " + e.message);
+    });
+  }
+
+  function render(){
+    var t = state.tasks;
+    var nNew = t.filter(function(x){return x.status==="new";}).length;
+    var nDone = t.length - nNew;
+    $("stats").innerHTML =
+      '<span class="pill">전체 <b>'+t.length+'</b></span>' +
+      '<span class="pill">대기 <b>'+nNew+'</b></span>' +
+      '<span class="pill">완료 <b>'+nDone+'</b></span>';
+
+    if (!t.length) {
+      $("list").innerHTML = '<div class="empty">아직 작업이 없습니다.<br>위의 <b>+ 새 작업</b>에서 첫 블록을 등록하세요.</div>';
+      return;
+    }
+    var html = t.map(function(x){ return card(x); }).join("");
+    $("list").innerHTML = html;
+  }
+
+  function kindLabel(k){ return {"lead":"lead","proposal":"proposal","result":"result","file":"file"}[k] || k; }
+
+  function card(x){
+    var isFile = !!x.file_path || !!x.file_name;
+    var mime = (x.mime_type||"").toLowerCase();
+    var isVid = mime.indexOf("video/")===0 || /\.(mp4|mov|webm)$/i.test(x.file_name||"");
+    var isImg = mime.indexOf("image/")===0;
+    var ic = isVid ? "🎬" : isImg ? "🖼️" : /pdf$/i.test(x.file_name||"") ? "📕" : "📄";
+    var b = [];
+    b.push('<article class="task '+(x.status==="done"?"done":"")+'" data-id="'+esc(x.id)+'">');
+    b.push('<div class="tmeta">');
+    b.push('<span class="badge '+(x.author==="jarvis"?"b-jarvis":"b-pongsili")+'">'+(x.author==="jarvis"?"자비스":"퐁실이")+'</span>');
+    b.push('<span class="badge k">'+esc(kindLabel(x.kind))+'</span>');
+    b.push('<span class="badge '+(x.status==="new"?"s-new":"s-done")+'">'+esc(x.status)+'</span>');
+    b.push('<span class="time">'+esc(fmtTime(x.created_at))+'</span>');
+    b.push('</div>');
+    b.push('<h3 class="ttl">'+esc(x.title)+'</h3>');
+    if (x.body) b.push('<pre class="body">'+esc(x.body)+'</pre>');
+    if (isFile) {
+      b.push('<div class="filecard"><span class="ic">'+ic+'</span><span>'+esc(x.file_name||"file")+
+        ' <span style="color:#6f7f95">· '+fmtSize(x.file_size)+'</span></span></div>');
+    }
+    b.push('<div class="acts">');
+    if (x.body) b.push('<button class="btn sm line" data-act="copy">📋 복사</button>');
+    if (isFile) {
+      b.push('<button class="btn sm line" data-act="download">⬇ 다운로드</button>');
+      if (isVid || isImg) b.push('<button class="btn sm line" data-act="preview">'+(isVid?"▶ 미리보기":"👁 미리보기")+'</button>');
+    }
+    b.push('<button class="btn sm '+(x.status==="new"?"ok":"line")+'" data-act="toggle">'+
+      (x.status==="new"?"✓ 완료 처리":"↩ 대기로")+'</button>');
+    b.push('</div>');
+    b.push('<div class="prev hidden"></div>');
+    b.push('</article>');
+    return b.join("");
+  }
+
+  function taskById(id){ for (var i=0;i<state.tasks.length;i++) if (state.tasks[i].id===id) return state.tasks[i]; return null; }
+
+  function signed(id){
+    return api("GET", "/download?id="+encodeURIComponent(id)+"&mode=json").then(function(d){
+      if (!d.download_url) throw new Error("no download url");
+      return d.download_url;
+    });
+  }
+
+  $("list").addEventListener("click", function(ev){
+    var btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    var art = btn.closest(".task"); if (!art) return;
+    var id = art.getAttribute("data-id");
+    var t = taskById(id); if (!t) return;
+    var act = btn.getAttribute("data-act");
+
+    if (act === "copy") {
+      var txt = t.body || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){ toast("본문을 복사했습니다."); },
+          function(){ fallbackCopy(txt); });
+      } else fallbackCopy(txt);
+    }
+
+    if (act === "download") {
+      btn.disabled = true;
+      signed(id).then(function(url){
+        var a = document.createElement("a");
+        a.href = url; a.rel = "noopener"; a.target = "_blank";
+        a.download = t.file_name || "download";
+        document.body.appendChild(a); a.click(); a.remove();
+        toast("다운로드를 시작합니다.");
+      }).catch(function(e){ toast("다운로드 실패: "+e.message); })
+        .then(function(){ btn.disabled = false; });
+    }
+
+    if (act === "preview") {
+      var box = art.querySelector(".prev");
+      if (!box.classList.contains("hidden")) { box.classList.add("hidden"); box.innerHTML=""; return; }
+      box.classList.remove("hidden"); box.innerHTML = '<div class="muted">불러오는 중…</div>';
+      signed(id).then(function(url){
+        var mime = (t.mime_type||"").toLowerCase();
+        var isVid = mime.indexOf("video/")===0 || /\.(mp4|mov|webm)$/i.test(t.file_name||"");
+        box.innerHTML = isVid
+          ? '<video controls playsinline preload="metadata" src="'+esc(url)+'"></video>'
+          : '<img src="'+esc(url)+'" alt="">';
+      }).catch(function(e){ box.innerHTML = '<div class="muted">미리보기 실패: '+esc(e.message)+'</div>'; });
+    }
+
+    if (act === "toggle") {
+      var next = t.status === "new" ? "done" : "new";
+      btn.disabled = true;
+      api("PATCH", "", JSON.stringify({ id: id, status: next })).then(function(d){
+        t.status = (d.task && d.task.status) || next;
+        render(); toast(next==="done" ? "완료로 표시했습니다." : "대기로 되돌렸습니다.");
+      }).catch(function(e){ toast("변경 실패: "+e.message); btn.disabled=false; });
+    }
+  });
+
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("본문을 복사했습니다."); }
+    catch(e){ toast("복사 실패 — 길게 눌러 직접 복사하세요."); }
+    ta.remove();
+  }
+
+  // ── 필터 ─────────────────────────────────────────────
+  document.querySelectorAll(".frow").forEach(function(row){
+    row.addEventListener("click", function(ev){
+      var chip = ev.target.closest(".chip"); if (!chip) return;
+      row.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("on"); });
+      chip.classList.add("on");
+      state.filter[row.getAttribute("data-filter")] = chip.getAttribute("data-v");
+      load();
+    });
+  });
+
+  // ── 새 작업/업로드 ────────────────────────────────────
+  var picked = null;
+  $("fileBox").addEventListener("click", function(){ $("cFile").click(); });
+  $("cFile").addEventListener("change", function(e){
+    picked = e.target.files && e.target.files[0] ? e.target.files[0] : null;
+    $("filePickName").textContent = picked ? ("— " + picked.name) : "";
+    $("fileInfo").textContent = picked
+      ? (fmtSize(picked.size) + " · " + (picked.type || "형식 미상") + (picked.size > MAX ? " · ⚠️ 50MB 초과" : ""))
+      : "";
+    if (picked && $("cKind").value !== "file") { /* 종류는 사용자가 고른 값 유지 */ }
+    if (picked && !$("cTitle").value.trim()) $("cTitle").value = picked.name.replace(/\.[^.]+$/, "");
+  });
+
+  function setProg(pct){
+    var p = $("prog");
+    if (pct == null) { p.style.display = "none"; $("progBar").style.width = "0%"; return; }
+    p.style.display = "block"; $("progBar").style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+
+  function uploadWithProgress(url, file, mime){
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      xhr.open("PUT", url, true);
+      xhr.setRequestHeader("content-type", mime || file.type || "application/octet-stream");
+      xhr.setRequestHeader("x-upsert", "true");
+      xhr.upload.onprogress = function(e){ if (e.lengthComputable) setProg((e.loaded/e.total)*100); };
+      xhr.onload = function(){ (xhr.status >= 200 && xhr.status < 300) ? resolve(xhr.responseText) : reject(new Error("업로드 실패 HTTP "+xhr.status+" "+xhr.responseText.slice(0,160))); };
+      xhr.onerror = function(){ reject(new Error("업로드 네트워크 오류")); };
+      xhr.send(file);
+    });
+  }
+
+  function submit(){
+    var btn = $("btnSubmit"), err = $("composerErr");
+    var author = $("cAuthor").value, kind = $("cKind").value;
+    var title = $("cTitle").value.trim(), body = $("cBody").value;
+    err.textContent = "";
+    if (!title) { err.textContent = "제목을 입력하세요."; return; }
+    if (picked && picked.size > MAX) { err.textContent = "파일이 50MB 를 넘습니다. (현재 " + fmtSize(picked.size) + ")"; return; }
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 등록 중';
+
+    var done = function(msg){
+      toast(msg);
+      $("cTitle").value = ""; $("cBody").value = ""; picked = null;
+      $("cFile").value = ""; $("filePickName").textContent = ""; $("fileInfo").textContent = "";
+      setProg(null); load(); 
+
+    };
+    var fail = function(e){ err.textContent = "실패: " + e.message; };
+
+    if (!picked) {
+      api("POST", "", JSON.stringify({ author:author, kind:kind, title:title, body:body }))
+        .then(function(){ done("등록했습니다."); }).catch(fail)
+        .then(function(){ btn.disabled=false; btn.textContent="등록하기"; });
+      return;
+    }
+
+    var mime = picked.type || "";
+    api("POST", "/signed-upload", JSON.stringify({
+      file_name: picked.name,
+      mime_type: mime || "application/octet-stream",
+      file_size: picked.size
+    })).then(function(s){
+      setProg(0);
+      return uploadWithProgress(s.upload_url, picked, s.mime_type || mime).then(function(){
+        return api("POST", "", JSON.stringify({
+          author:author, kind:kind, title:title, body:body,
+          file_path: s.file_path, file_name: picked.name,
+          mime_type: s.mime_type || mime || "application/octet-stream",
+          file_size: picked.size
+        }));
+      });
+    }).then(function(){ done("파일과 함께 등록했습니다."); })
+      .catch(fail)
+      .then(function(){ btn.disabled=false; btn.textContent="등록하기"; });
+  }
+
+  // ── 이벤트 연결 ──────────────────────────────────────
+  $("btnUnlock").addEventListener("click", unlock);
+  $("keyInput").addEventListener("keydown", function(e){ if (e.key === "Enter") unlock(); });
+  $("btnLock").addEventListener("click", lock);
+  $("btnRefresh").addEventListener("click", function(){ load(); toast("새로고침"); });
+  $("btnSubmit").addEventListener("click", submit);
+
+  // 저장된 키로 자동 열기
+  var saved = localStorage.getItem(KEY_STORE);
+  if (saved) { $("keyInput").value = saved; state.key = saved;
+    api("GET", "?limit=1").then(function(){ showBoard(true); load(); })
+      .catch(function(){ state.key = ""; showBoard(false); $("lockErr").textContent = "저장된 키가 만료되었습니다. 다시 입력하세요."; });
+  }
+})();
+</script>
+</body>
+</html>
