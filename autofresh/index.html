@@ -337,6 +337,58 @@ body.auth-pending .gate-body,body.gate-locked .gate-body{display:none}
 .auth-submit{width:100%;margin-top:12px}
 .auth-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin:12px 0 0}
 body.auth-modal-open{overflow:hidden}
+/* ================= 마스터 관리자 ================= */
+.role-badge.is-admin{background:linear-gradient(135deg,#FFF6DC,#FFE7A6);color:#7A4E00;border:1px solid #F0D488}
+.auth-bar .btn.admin-btn{background:#16241D;color:#FFE7A6;border:1px solid #16241D}
+.auth-bar .btn.admin-btn:hover{background:#22362C}
+.frm select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14.5px;background:#fff;color:var(--ink);font-family:inherit;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7A8C83 50%),linear-gradient(135deg,#7A8C83 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.frm select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,167,104,.14)}
+.frm select.is-bad{border-color:#E0574A;background-color:#FFF7F6}
+.master-note{font-size:12px;color:#6B4B00;background:#FFF9E9;border:1px solid #F2DFA6;border-radius:12px;padding:10px 12px;margin:0 0 12px;line-height:1.6}
+.master-note b{color:#7A4E00}
+.master-hint{display:none;font-size:12px;font-weight:700;color:#7A4E00;background:#FFF6DC;border:1px solid #F0D488;border-radius:10px;padding:8px 10px;margin-top:6px}
+.master-hint.on{display:block}
+
+.admin-modal{position:fixed;inset:0;z-index:130;background:rgba(8,20,15,.58);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto}
+.admin-sheet{background:#F7FAF8;width:100%;max-width:1100px;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.32);margin:auto;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 28px)}
+.admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.admin-head b{font-size:16.5px;letter-spacing:-.03em}
+.admin-head span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.admin-head-acts{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.admin-head-acts .btn{padding:8px 11px;font-size:12.5px;white-space:nowrap}
+.admin-body{padding:14px 18px 20px;overflow:auto}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat span{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.stat b{font-size:23px;letter-spacing:-.03em;line-height:1.1}
+.stat.is-farm{border-color:#C7E9D3;background:linear-gradient(180deg,#F3FBF6,#fff)}
+.stat.is-seller{border-color:#D3DFFF;background:linear-gradient(180deg,#F4F7FF,#fff)}
+.admin-tools{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 11px;align-items:center}
+.admin-search{flex:1 1 230px;min-width:180px;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink)}
+.admin-search:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,167,104,.14)}
+.seg{display:flex;gap:3px;background:#E9F0EC;border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;white-space:nowrap}
+.seg button.is-on{background:#fff;color:var(--brand-d);box-shadow:0 2px 7px rgba(15,31,25,.12)}
+.admin-table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto;max-height:58vh}
+table.members{width:100%;border-collapse:collapse;font-size:12.5px;min-width:940px}
+table.members thead th{position:sticky;top:0;z-index:1;background:#F2F8F5;text-align:left;font-size:11.5px;font-weight:800;color:var(--muted);padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.members td{padding:10px 9px;border-bottom:1px solid #EEF3F0;color:var(--ink-2);vertical-align:middle;white-space:nowrap}
+table.members tr:last-child td{border-bottom:0}
+table.members tbody tr:hover{background:#FAFDFB}
+table.members .nm{font-weight:800;color:var(--ink)}
+table.members .mono{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+table.members .badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+table.members .badge.b-farm{background:#E8F6EC;color:#0B7A46;border:1px solid #C7E9D3}
+table.members .badge.b-seller{background:#EEF3FF;color:#2B4EA2;border:1px solid #D3DFFF}
+table.members .badge.b-admin{background:linear-gradient(135deg,#FFF6DC,#FFE7A6);color:#7A4E00;border:1px solid #F0D488}
+table.members .badge.b-active{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+table.members .badge.b-susp{background:#FFF1EF;color:#B4362A;border:1px solid #F5CFC9}
+table.members .btn.xs{padding:6px 10px;font-size:11.5px;border-radius:9px;font-weight:800}
+table.members .btn.xs.suspend{background:#FFF1EF;color:#B4362A;border:1px solid #F5CFC9}
+table.members .btn.xs.resume{background:#EFFAF3;color:#0B7A46;border:1px solid #C7E9D3}
+.admin-empty{font-size:13px;color:var(--muted);text-align:center;padding:26px 10px;margin:0}
+.admin-fine{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+
 @media (max-width:640px){
   .hdr-in{height:auto;min-height:56px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;row-gap:6px}
   .brand-txt small{display:none}
@@ -346,6 +398,16 @@ body.auth-modal-open{overflow:hidden}
   .auth-bar .btn{padding:7px 9px;font-size:12px;border-radius:9px}
   .auth-bar .hdr-farm-btn{display:none}
   .auth-who{font-size:12px}
+  .admin-sheet{max-height:calc(100vh - 16px)}
+  .admin-head{flex-wrap:wrap}
+  .admin-head-acts{width:100%;justify-content:flex-end}
+  .admin-stats{gap:6px}
+  .stat{padding:10px 10px}
+  .stat b{font-size:19px}
+  .stat span{font-size:10.5px}
+  .admin-tools{gap:6px}
+  .admin-search{flex:1 1 100%}
+  .seg button{padding:7px 9px;font-size:12px}
   .frm{grid-template-columns:1fr}
   .auth-modal{padding:0}
   .auth-sheet{border-radius:0;min-height:100%}
@@ -374,6 +436,7 @@ body.auth-modal-open{overflow:hidden}
       </div>
       <div data-auth="in" hidden>
         <span class="auth-who"><b id="authName">회원</b><span class="role-badge is-seller" id="authRole">셀러 회원</span></span>
+        <button type="button" class="btn dark sm admin-btn" id="adminOpen" hidden>📊 회원 관리</button>
         <button type="button" class="btn ghost sm" id="authLogout">로그아웃</button>
       </div>
     </div>
@@ -1036,6 +1099,7 @@ body.auth-modal-open{overflow:hidden}
         <button type="button" role="tab" data-role-tab="seller" aria-selected="true" class="is-on">🛒 셀러 전형</button>
       </div>
       <p id="roleHint"></p>
+      <p class="master-note" id="masterNote">👑 <b>운영자(마스터) 계정</b> — <b>alstjry02@gmail.com</b> 으로 회원가입하시면 전형(농가·셀러) 선택과 관계없이 <b>자동으로 마스터 관리자</b>가 되어 <b>[📊 회원 관리]</b> 메뉴에서 전체 회원 정보를 열람·관리하실 수 있습니다. 비밀번호는 직접 정하시면 됩니다.</p>
 
       <form id="suForm" novalidate>
         <div class="frm">
@@ -1043,6 +1107,7 @@ body.auth-modal-open{overflow:hidden}
             <label for="suEmail">아이디 (이메일)</label>
             <input type="email" id="suEmail" name="email" autocomplete="username" inputmode="email" placeholder="name@example.com" required>
             <div class="hint">로그인 아이디로 쓰입니다. 실제 받으실 수 있는 이메일을 적어 주세요.</div>
+            <div class="master-hint" id="masterHint">👑 마스터 계정으로 인식되었습니다. 가입하면 농가·셀러 전형과 관계없이 관리자 권한이 자동 부여됩니다.</div>
           </div>
           <div>
             <label for="suPass">비밀번호</label>
@@ -1060,6 +1125,15 @@ body.auth-modal-open{overflow:hidden}
             <label for="suBirth">생년월일</label>
             <input type="text" id="suBirth" inputmode="numeric" maxlength="8" placeholder="19900101" required>
             <div class="hint">8자리 (YYYYMMDD)</div>
+          </div>
+          <div>
+            <label for="suGender">성별</label>
+            <select id="suGender" required>
+              <option value="">선택해 주세요</option>
+              <option value="M">남성</option>
+              <option value="F">여성</option>
+            </select>
+            <div class="hint">회원 관리용 · 만 나이 자동 계산</div>
           </div>
           <div>
             <label for="suPhone">휴대폰번호</label>
@@ -1087,10 +1161,65 @@ body.auth-modal-open{overflow:hidden}
 
         <p class="auth-fine">
           · 통신사 <b>PASS 본인인증은 제공하지 않습니다.</b> 휴대폰번호·사업자등록번호는 <b>형식(체크섬) 검증</b>만 하며, 실제 사업자 상태·연락처 일치 여부는 확인하지 않습니다. 필요 시 국세청 홈택스에서 직접 조회하실 수 있습니다.<br>
-          · 아이디·이름·생년월일·휴대폰·사업자번호는 회원 관리를 위해 <b>Supabase</b>에 저장됩니다. 비밀번호는 암호화되어 저장되고 운영자도 볼 수 없습니다.<br>
+          · 아이디·이름·성별·생년월일·휴대폰·사업자번호는 회원 관리를 위해 <b>Supabase</b>에 저장됩니다. 전체 회원 정보는 <b>마스터 관리자(alstjry02@gmail.com)만</b> 열람할 수 있으며, 다른 회원은 본인 정보 외에는 조회할 수 없습니다. 비밀번호는 암호화되어 저장되고 운영자도 볼 수 없습니다.<br>
           · 도구에 입력하신 발주·송장 데이터는 서버로 보내지 않습니다.
         </p>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 마스터 관리자 · 회원 관리 ================= -->
+<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+  <div class="admin-sheet">
+    <div class="admin-head">
+      <div>
+        <b id="adminTitle">👑 마스터 관리자 · 회원 관리</b>
+        <span>전체 회원 열람은 alstjry02@gmail.com 마스터 계정만 가능합니다 · 일반 회원은 본인 정보만 조회됩니다(DB RLS)</span>
+      </div>
+      <div class="admin-head-acts">
+        <button type="button" class="btn ghost sm" id="adminCsv">📥 회원 목록 CSV</button>
+        <button type="button" class="btn ghost sm" id="adminRefresh">🔄 새로고침</button>
+        <button type="button" class="auth-x" data-admin-close aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-stats" id="adminStats">
+        <div class="stat"><span>전체 회원</span><b id="stAll">0</b></div>
+        <div class="stat is-farm"><span>농가 회원</span><b id="stFarm">0</b></div>
+        <div class="stat is-seller"><span>셀러 회원</span><b id="stSeller">0</b></div>
+      </div>
+      <div class="admin-tools">
+        <input type="search" id="adminQ" class="admin-search" placeholder="검색: 이름·상호·사업자번호·이메일·연락처·나이" aria-label="회원 검색">
+        <div class="seg" id="adminRoleSeg" role="tablist" aria-label="전형 필터">
+          <button type="button" role="tab" data-role-f="all" class="is-on" aria-selected="true">전체</button>
+          <button type="button" role="tab" data-role-f="farm" aria-selected="false">🚜 농가</button>
+          <button type="button" role="tab" data-role-f="seller" aria-selected="false">🛒 셀러</button>
+        </div>
+        <div class="seg" id="adminGenderSeg" role="tablist" aria-label="성별 필터">
+          <button type="button" role="tab" data-gender-f="all" class="is-on" aria-selected="true">성별전체</button>
+          <button type="button" role="tab" data-gender-f="M" aria-selected="false">남성</button>
+          <button type="button" role="tab" data-gender-f="F" aria-selected="false">여성</button>
+        </div>
+        <div class="seg" id="adminStatusSeg" role="tablist" aria-label="상태 필터">
+          <button type="button" role="tab" data-status-f="all" class="is-on" aria-selected="true">상태전체</button>
+          <button type="button" role="tab" data-status-f="active" aria-selected="false">활성</button>
+          <button type="button" role="tab" data-status-f="suspended" aria-selected="false">정지</button>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="members">
+          <thead>
+            <tr>
+              <th>가입일</th><th>전형</th><th>성별</th><th>나이</th><th>이름</th><th>상호명</th>
+              <th>이메일</th><th>연락처</th><th>사업자번호</th><th>상태</th>
+            </tr>
+          </thead>
+          <tbody id="adminRows"></tbody>
+        </table>
+        <p class="admin-empty" id="adminEmpty" hidden>조건에 맞는 회원이 없습니다.</p>
+      </div>
+      <p class="admin-fine" id="adminFine">불러오는 중…</p>
     </div>
   </div>
 </div>

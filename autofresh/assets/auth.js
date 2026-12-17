@@ -13,7 +13,8 @@
     });
   }
 
-  var state = { role: null, name: null, company: null, email: null };
+  var ADMIN_EMAIL = "alstjry02@gmail.com";
+  var state = { id: null, role: null, name: null, company: null, email: null, status: null, gender: null };
 
   /* ---------------- helpers ---------------- */
   function $(s, r) { return (r || document).querySelector(s); }
@@ -38,6 +39,7 @@
     phone: "휴대폰번호는 010-0000-0000 형식으로 입력해 주세요.",
     biz: "사업자등록번호 10자리 숫자를 입력해 주세요.",
     bizsum: "사업자등록번호가 올바르지 않습니다. 국세청 홈택스에서 번호를 다시 확인해 주세요.",
+    gender: "성별을 선택해 주세요.",
     agree: "이용약관과 개인정보 수집·이용에 동의해 주세요."
   };
 
@@ -102,19 +104,29 @@
   /* ---------------- auth UI ---------------- */
   function paint() {
     var logged = !!state.email;
+    var isAdmin = state.role === "admin";
     $$('[data-auth="out"]').forEach(function (el) { el.hidden = logged; });
     $$('[data-auth="in"]').forEach(function (el) { el.hidden = !logged; });
     var nm = $("#authName");
     if (nm) { nm.textContent = state.name || (state.email || "").split("@")[0]; }
     var badge = $("#authRole");
     if (badge) {
-      badge.textContent = state.role === "farm" ? "농가 회원" : state.role === "seller" ? "셀러 회원" : "회원";
-      badge.className = "role-badge " + (state.role === "farm" ? "is-farm" : "is-seller");
+      var RB = {
+        admin: { t: "👑 마스터 관리자", c: "is-admin" },
+        farm: { t: "농가 회원", c: "is-farm" },
+        seller: { t: "셀러 회원", c: "is-seller" }
+      };
+      var rb = RB[state.role] || { t: "회원", c: "is-seller" };
+      badge.textContent = rb.t;
+      badge.className = "role-badge " + rb.c;
     }
     var co = $("#authCompany");
     if (co) { co.textContent = state.company || ""; co.hidden = !state.company; }
+    var adb = $("#adminOpen");
+    if (adb) { adb.hidden = !isAdmin; }
+    if (!isAdmin) { closeAdmin(); }
     setLocked(!logged);
-    if (logged && state.role) {
+    if (logged && state.role && state.role !== "admin") {
       var btn = $('.sw-btn[data-view="' + (state.role === "farm" ? "farm" : "seller") + '"]');
       if (btn && !btn.classList.contains("is-on")) { btn.click(); }
     }
@@ -122,16 +134,22 @@
 
   function applyUser(user, profile) {
     if (!user) {
-      state = { role: null, name: null, company: null, email: null };
+      state = { id: null, role: null, name: null, company: null, email: null, status: null, gender: null };
       paint();
       return;
     }
     var meta = user.user_metadata || {};
+    var email = user.email || "";
+    var role = (profile && profile.role) || meta.role || null;
+    if (isAdminEmail(email)) { role = "admin"; }
     state = {
-      email: user.email || "",
-      role: (profile && profile.role) || meta.role || null,
+      id: user.id,
+      email: email,
+      role: role,
       name: (profile && profile.full_name) || meta.full_name || "",
-      company: (profile && profile.company_name) || meta.company_name || ""
+      company: (profile && profile.company_name) || meta.company_name || "",
+      status: (profile && profile.status) || "active",
+      gender: (profile && profile.gender) || meta.gender || null
     };
     paint();
   }
@@ -139,9 +157,19 @@
   async function loadProfile(user) {
     if (!user || !sb) { return null; }
     try {
-      var res = await sb.from("autofresh_profiles").select("role,full_name,company_name").eq("id", user.id).maybeSingle();
+      var res = await sb.from("autofresh_profiles").select("role,full_name,company_name,status,gender").eq("id", user.id).maybeSingle();
       return res.error ? null : res.data;
     } catch (e) { return null; }
+  }
+
+  /* 정지된 계정은 세션을 끊고 잠금 상태로 되돌립니다 */
+  async function blockIfSuspended(profile) {
+    if (profile && profile.status === "suspended") {
+      try { await sb.auth.signOut(); } catch (e) {}
+      applyUser(null);
+      return true;
+    }
+    return false;
   }
 
   async function restore() {
@@ -155,6 +183,10 @@
       var user = res && res.data ? res.data.session && res.data.session.user : null;
       if (user) {
         var prof = await loadProfile(user);
+        if (await blockIfSuspended(prof)) {
+          toast("이용이 정지된 계정입니다. 관리자(" + ADMIN_EMAIL + ")에게 문의해 주세요.", "err");
+          return;
+        }
         applyUser(user, prof);
       } else {
         applyUser(null);
@@ -232,6 +264,8 @@
     var phone = ($("#suPhone") || {}).value || "";
     var biz = ($("#suBiz") || {}).value || "";
     var company = ($("#suCompany") || {}).value || "";
+    var genderEl = $("#suGender");
+    var gender = genderEl ? genderEl.value : "";
     var agree = $("#suAgree");
 
     var checks = [
@@ -240,6 +274,7 @@
       [$("#suPass2"), pass2 !== pass || !pass2, MSG.pass2],
       [$("#suName"), !name.trim(), MSG.name],
       [$("#suBirth"), !validBirth(birth), MSG.birth],
+      [genderEl, gender !== "M" && gender !== "F", MSG.gender],
       [$("#suPhone"), !validPhone(phone), MSG.phone],
       [$("#suBiz"), !validBiz(biz), validBiz(biz) === false && digits(biz).length === 10 ? MSG.bizsum : MSG.biz]
     ];
@@ -256,7 +291,7 @@
     return {
       email: email.trim(), password: pass, name: name.trim(),
       birth: digits(birth), phone: phone.trim(), biz: digits(biz),
-      company: company.trim(), role: role
+      company: company.trim(), role: role, gender: gender
     };
   }
 
@@ -274,7 +309,8 @@
         options: {
           data: {
             role: f.role, full_name: f.name, birth_date: f.birth,
-            phone: f.phone, biz_number: f.biz, company_name: f.company
+            phone: f.phone, biz_number: f.biz, company_name: f.company,
+            gender: f.gender
           }
         }
       });
@@ -293,19 +329,26 @@
         var ins = await sb.from("autofresh_profiles").upsert({
           id: user.id, role: f.role, login_id: f.email, full_name: f.name,
           birth_date: f.birth, phone: f.phone, biz_number: f.biz,
-          company_name: f.company || null
+          company_name: f.company || null, gender: f.gender
         }, { onConflict: "id" });
         if (ins.error) {
           console.warn("profile save failed", ins.error.message);
         }
         var prof = await loadProfile(user);
+        var finalRole = (prof && prof.role) || (isAdminEmail(f.email) ? "admin" : f.role);
         applyUser(user, prof || {
-          role: f.role, full_name: f.name, company_name: f.company || null
+          role: finalRole, full_name: f.name, company_name: f.company || null,
+          status: "active", gender: f.gender
         });
       }
       closeAuth();
       resetSignupForm();
-      toast((f.role === "farm" ? "농가" : "셀러") + " 회원가입이 완료되었습니다. 모든 실무 도구가 열렸습니다.", "ok");
+      if (isAdminEmail(f.email)) {
+        toast("👑 마스터 관리자로 가입되었습니다. 전체 회원 관리가 열렸습니다.", "ok");
+        setTimeout(function () { openAdmin(); }, 450);
+      } else {
+        toast((f.role === "farm" ? "농가" : "셀러") + " 회원가입이 완료되었습니다. 모든 실무 도구가 열렸습니다.", "ok");
+      }
     } catch (e) {
       setMsg("가입 중 문제가 발생했습니다: " + (e && e.message ? e.message : e), "err");
     }
@@ -315,6 +358,8 @@
   function signupError(err) {
     var m = (err && err.message) || "";
     if (/already registered|already exists|User already/i.test(m)) { return "이미 가입된 아이디(이메일)입니다. 로그인해 주세요."; }
+    if (/ADMIN_ROLE_FORBIDDEN|ROLE_FORBIDDEN/i.test(m)) { return "관리자 권한은 마스터 계정(alstjry02@gmail.com)만 가질 수 있습니다."; }
+    if (/STATUS_FORBIDDEN/i.test(m)) { return "이용이 정지된 계정입니다. 관리자(alstjry02@gmail.com)에게 문의해 주세요."; }
     if (/Password should be/i.test(m)) { return "비밀번호가 너무 짧습니다. 8자 이상으로 입력해 주세요."; }
     if (/rate limit|too many/i.test(m)) { return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."; }
     if (/invalid.*email|Unable to validate email/i.test(m)) { return "이메일 형식이 올바르지 않습니다."; }
@@ -342,9 +387,18 @@
       if (res.error) { setMsg(loginError(res.error), "err"); busy = false; return; }
       var user = res.data.user;
       var prof = await loadProfile(user);
+      if (await blockIfSuspended(prof)) {
+        setMsg("이용이 정지된 계정입니다. 관리자(" + ADMIN_EMAIL + ")에게 문의해 주세요.", "err");
+        busy = false;
+        return;
+      }
       applyUser(user, prof);
       closeAuth();
-      toast((prof && prof.full_name ? prof.full_name + "님, " : "") + "로그인되었습니다. 모든 도구가 열렸습니다.", "ok");
+      if (isAdminEmail(user.email)) {
+        toast((prof && prof.full_name ? prof.full_name + "님, " : "") + "👑 마스터 관리자로 로그인되었습니다.", "ok");
+      } else {
+        toast((prof && prof.full_name ? prof.full_name + "님, " : "") + "로그인되었습니다. 모든 도구가 열렸습니다.", "ok");
+      }
     } catch (e) {
       setMsg("로그인 중 문제가 발생했습니다: " + (e && e.message ? e.message : e), "err");
     }
@@ -355,6 +409,8 @@
     if (!sb) { return; }
     await sb.auth.signOut();
     applyUser(null);
+    ADMIN_STATE.rows = [];
+    ADMIN_STATE.loaded = false;
     toast("로그아웃되었습니다.");
   }
 
@@ -362,8 +418,225 @@
     ["suPass", "suPass2", "suName", "suBirth", "suPhone", "suBiz", "suCompany"].forEach(function (id) {
       var el = document.getElementById(id); if (el) { el.value = ""; }
     });
+    var g = $("#suGender"); if (g) { g.value = ""; }
+    var mh = $("#masterHint"); if (mh) { mh.classList.remove("on"); }
     var a = $("#suAgree"); if (a) { a.checked = false; }
     var em = $("#suEmail"); if (em) { em.value = ""; }
+  }
+
+  /* ---------------- 마스터 관리자 · 회원 관리 ---------------- */
+  var ADMIN_STATE = { rows: [], q: "", role: "all", gender: "all", status: "all", busy: false, loaded: false, at: null };
+
+  function isAdminEmail(email) {
+    return String(email || "").trim().toLowerCase() === ADMIN_EMAIL;
+  }
+  function escHtml(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ageOf(birth) {
+    var d = digits(birth);
+    if (d.length !== 8) { return null; }
+    var y = +d.slice(0, 4), m = +d.slice(4, 6), da = +d.slice(6, 8);
+    if (y < 1900 || m < 1 || m > 12 || da < 1 || da > 31) { return null; }
+    var now = new Date();
+    var age = now.getFullYear() - y;
+    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < da)) { age--; }
+    return (age >= 0 && age < 130) ? age : null;
+  }
+  function fmtBirth(birth) {
+    var d = digits(birth);
+    return d.length === 8 ? d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6, 8) : (birth || "");
+  }
+  function fmtBiz(biz) {
+    var d = digits(biz);
+    return d.length === 10 ? d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5) : (biz || "");
+  }
+  function fmtDate(ts, withTime) {
+    if (!ts) { return "—"; }
+    var t = new Date(ts);
+    if (isNaN(t.getTime())) { return "—"; }
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var s = t.getFullYear() + "." + p(t.getMonth() + 1) + "." + p(t.getDate());
+    if (withTime) { s += " " + p(t.getHours()) + ":" + p(t.getMinutes()); }
+    return s;
+  }
+  function genderLabel(g) { return g === "M" ? "남성" : g === "F" ? "여성" : "미입력"; }
+  function roleBadge(role) {
+    if (role === "admin") { return '<span class="badge b-admin">👑 관리자</span>'; }
+    if (role === "farm") { return '<span class="badge b-farm">🚜 농가</span>'; }
+    return '<span class="badge b-seller">🛒 셀러</span>';
+  }
+
+  function adminList() {
+    var q = String(ADMIN_STATE.q || "").trim().toLowerCase();
+    return ADMIN_STATE.rows.filter(function (r) {
+      var role = r.role || "seller";
+      if (ADMIN_STATE.role !== "all" && role !== ADMIN_STATE.role) { return false; }
+      if (ADMIN_STATE.gender !== "all" && (r.gender || "") !== ADMIN_STATE.gender) { return false; }
+      if (ADMIN_STATE.status !== "all" && (r.status || "active") !== ADMIN_STATE.status) { return false; }
+      if (!q) { return true; }
+      var age = ageOf(r.birth_date);
+      var hay = [
+        r.full_name, r.company_name, r.login_id, r.phone, digits(r.phone),
+        r.biz_number, digits(r.biz_number),
+        age == null ? "" : String(age), age == null ? "" : age + "세",
+        fmtBirth(r.birth_date), genderLabel(r.gender)
+      ].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderAdmin() {
+    var all = ADMIN_STATE.rows;
+    var farm = 0, seller = 0, noGender = 0;
+    all.forEach(function (r) {
+      if (r.role === "farm") { farm++; } else if (r.role === "seller") { seller++; }
+      if (!r.gender) { noGender++; }
+    });
+    var setTxt = function (id, v) { var el = document.getElementById(id); if (el) { el.textContent = v; } };
+    setTxt("stAll", all.length);
+    setTxt("stFarm", farm);
+    setTxt("stSeller", seller);
+
+    var list = adminList();
+    var body = document.getElementById("adminRows");
+    if (body) {
+      body.innerHTML = list.map(function (r) {
+        var age = ageOf(r.birth_date);
+        var st = r.status || "active";
+        var self = state.id && r.id === state.id;
+        var stBadge = st === "suspended"
+          ? '<span class="badge b-susp">정지</span>'
+          : '<span class="badge b-active">활성</span>';
+        var act = self ? '' : '<button type="button" class="btn xs ' + (st === "suspended" ? "resume" : "suspend") +
+          '" data-toggle-status="' + escHtml(r.id) + '" data-cur="' + st + '">' +
+          (st === "suspended" ? "정지 해제" : "정지") + '</button>';
+        return '<tr>' +
+          '<td class="mono">' + escHtml(fmtDate(r.created_at)) + '</td>' +
+          '<td>' + roleBadge(r.role) + '</td>' +
+          '<td>' + escHtml(genderLabel(r.gender)) + '</td>' +
+          '<td class="mono">' + (age == null ? "—" : age + "세") + '</td>' +
+          '<td class="nm">' + escHtml(r.full_name || "—") + '</td>' +
+          '<td>' + escHtml(r.company_name || "—") + '</td>' +
+          '<td>' + escHtml(r.login_id || "—") + '</td>' +
+          '<td class="mono">' + escHtml(r.phone || "—") + '</td>' +
+          '<td class="mono">' + escHtml(fmtBiz(r.biz_number)) + '</td>' +
+          '<td>' + stBadge + (act ? " " + act : "") + '</td>' +
+          '</tr>';
+      }).join("");
+    }
+    var empty = document.getElementById("adminEmpty");
+    if (empty) { empty.hidden = list.length > 0; }
+    var fine = document.getElementById("adminFine");
+    if (fine) {
+      fine.textContent = "표시 " + list.length + "명 / 전체 " + all.length + "명" +
+        (ADMIN_STATE.at ? " · 조회 " + fmtDate(ADMIN_STATE.at, true) : "") +
+        " · 성별 미입력 " + noGender + "명(성별 항목 추가 전 가입 계정)";
+    }
+  }
+
+  async function loadMembers() {
+    if (!sb || ADMIN_STATE.busy) { return; }
+    ADMIN_STATE.busy = true;
+    var fine = document.getElementById("adminFine");
+    if (fine) { fine.textContent = "회원 목록을 불러오는 중…"; }
+    try {
+      var res = await sb.from("autofresh_profiles")
+        .select("id,role,full_name,company_name,login_id,phone,biz_number,birth_date,gender,status,created_at")
+        .order("created_at", { ascending: false });
+      ADMIN_STATE.busy = false;
+      if (res.error) {
+        if (fine) { fine.textContent = "회원 목록을 불러오지 못했습니다: " + res.error.message; }
+        toast("회원 목록 조회 실패: " + res.error.message, "err");
+        return;
+      }
+      ADMIN_STATE.rows = res.data || [];
+      ADMIN_STATE.loaded = true;
+      ADMIN_STATE.at = new Date().toISOString();
+      renderAdmin();
+    } catch (e) {
+      ADMIN_STATE.busy = false;
+      if (fine) { fine.textContent = "회원 목록을 불러오지 못했습니다."; }
+    }
+  }
+
+  async function toggleMember(id, cur) {
+    if (!sb || !id) { return; }
+    var row = null;
+    ADMIN_STATE.rows.forEach(function (r) { if (r.id === id) { row = r; } });
+    var next = cur === "suspended" ? "active" : "suspended";
+    var who = row ? (row.full_name || row.login_id || "회원") : "회원";
+    if (next === "suspended" && !window.confirm(who + " 님의 이용을 정지할까요?\n정지된 계정은 로그인할 수 없습니다.")) { return; }
+    var res = await sb.from("autofresh_profiles").update({ status: next }).eq("id", id).select("id,status");
+    if (res.error) { toast("상태 변경 실패: " + res.error.message, "err"); return; }
+    if (!res.data || !res.data.length) {
+      toast("상태가 변경되지 않았습니다. 마스터 관리자 권한을 확인해 주세요.", "err");
+      return;
+    }
+    ADMIN_STATE.rows.forEach(function (r) { if (r.id === id) { r.status = next; } });
+    renderAdmin();
+    toast(who + " 님을 " + (next === "suspended" ? "정지했습니다." : "다시 활성화했습니다."), "ok");
+  }
+
+  function csvCell(v) {
+    return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  }
+  function downloadCsv() {
+    var list = adminList();
+    var head = ["가입일", "전형", "성별", "나이", "이름", "상호명", "이메일", "휴대폰", "사업자번호", "생년월일", "상태"];
+    var lines = [head.map(csvCell).join(",")];
+    list.forEach(function (r) {
+      var age = ageOf(r.birth_date);
+      lines.push([
+        fmtDate(r.created_at),
+        r.role === "admin" ? "관리자" : r.role === "farm" ? "농가" : "셀러",
+        genderLabel(r.gender),
+        age == null ? "" : age + "세",
+        r.full_name || "", r.company_name || "", r.login_id || "",
+        r.phone || "", fmtBiz(r.biz_number), fmtBirth(r.birth_date),
+        (r.status || "active") === "suspended" ? "정지" : "활성"
+      ].map(csvCell).join(","));
+    });
+    var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    a.href = url;
+    a.download = "autofresh-members-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) { a.parentNode.removeChild(a); } URL.revokeObjectURL(url); }, 800);
+    toast(list.length + "명 회원 목록을 CSV로 내려받았습니다.", "ok");
+  }
+
+  function markSeg(sel, attr, val) {
+    $$(sel + " button").forEach(function (b) {
+      var on = b.getAttribute(attr) === val;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function openAdmin() {
+    var m = document.getElementById("adminModal");
+    if (!m) { return; }
+    if (state.role !== "admin") {
+      toast("전체 회원 관리는 마스터 관리자 계정(" + ADMIN_EMAIL + ")만 열 수 있습니다.", "err");
+      return;
+    }
+    m.hidden = false;
+    document.body.classList.add("auth-modal-open");
+    loadMembers();
+  }
+  function closeAdmin() {
+    var m = document.getElementById("adminModal");
+    if (!m || m.hidden) { return; }
+    m.hidden = true;
+    var am = document.getElementById("authModal");
+    if (!am || am.hidden) { document.body.classList.remove("auth-modal-open"); }
   }
 
   /* ---------------- input masks ---------------- */
@@ -406,12 +679,65 @@
     });
 
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && modal && !modal.hidden) { closeAuth(); }
+      if (ev.key !== "Escape") { return; }
+      var am = document.getElementById("adminModal");
+      if (am && !am.hidden) { closeAdmin(); return; }
+      if (modal && !modal.hidden) { closeAuth(); }
     });
 
     var suForm = $("#suForm"); if (suForm) { suForm.addEventListener("submit", doSignup); }
     var liForm = $("#liForm"); if (liForm) { liForm.addEventListener("submit", doLogin); }
     var outBtn = $("#authLogout"); if (outBtn) { outBtn.addEventListener("click", doLogout); }
+
+    /* 마스터 관리자 패널 */
+    var adOpen = $("#adminOpen");
+    if (adOpen) { adOpen.addEventListener("click", function (ev) { ev.preventDefault(); openAdmin(); }); }
+    var adCsv = $("#adminCsv");
+    if (adCsv) { adCsv.addEventListener("click", function (ev) { ev.preventDefault(); downloadCsv(); }); }
+    var adRef = $("#adminRefresh");
+    if (adRef) { adRef.addEventListener("click", function (ev) { ev.preventDefault(); loadMembers(); }); }
+    var adQ = $("#adminQ");
+    if (adQ) {
+      adQ.addEventListener("input", function () {
+        ADMIN_STATE.q = adQ.value;
+        renderAdmin();
+      });
+    }
+    document.addEventListener("click", function (ev) {
+      var seg = ev.target.closest ? ev.target.closest("[data-role-f],[data-gender-f],[data-status-f]") : null;
+      if (seg) {
+        ev.preventDefault();
+        if (seg.hasAttribute("data-role-f")) {
+          ADMIN_STATE.role = seg.getAttribute("data-role-f");
+          markSeg("#adminRoleSeg", "data-role-f", ADMIN_STATE.role);
+        } else if (seg.hasAttribute("data-gender-f")) {
+          ADMIN_STATE.gender = seg.getAttribute("data-gender-f");
+          markSeg("#adminGenderSeg", "data-gender-f", ADMIN_STATE.gender);
+        } else {
+          ADMIN_STATE.status = seg.getAttribute("data-status-f");
+          markSeg("#adminStatusSeg", "data-status-f", ADMIN_STATE.status);
+        }
+        renderAdmin();
+        return;
+      }
+      var tog = ev.target.closest ? ev.target.closest("[data-toggle-status]") : null;
+      if (tog) {
+        ev.preventDefault();
+        toggleMember(tog.getAttribute("data-toggle-status"), tog.getAttribute("data-cur"));
+        return;
+      }
+      if (ev.target.closest && ev.target.closest("[data-admin-close]")) { closeAdmin(); return; }
+      var am = document.getElementById("adminModal");
+      if (am && !am.hidden && ev.target === am) { closeAdmin(); }
+    });
+
+    var suE = $("#suEmail");
+    if (suE) {
+      suE.addEventListener("input", function () {
+        var h = $("#masterHint");
+        if (h) { h.classList.toggle("on", isAdminEmail(suE.value)); }
+      });
+    }
 
     var ph = $("#suPhone"); if (ph) { maskPhone(ph); }
     var bz = $("#suBiz"); if (bz) { maskBiz(bz); }
