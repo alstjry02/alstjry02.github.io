@@ -150,8 +150,7 @@
       setLocked(true);
       toast("로그인 모듈을 불러오지 못했습니다. 새로고침해 주세요.", "err");
       return;
-    }
-    try {
+    }    try {
       var res = await sb.auth.getSession();
       var user = res && res.data ? res.data.session && res.data.session.user : null;
       if (user) {
