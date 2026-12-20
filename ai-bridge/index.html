@@ -95,6 +95,7 @@
   .badge{font-size:11px; font-weight:800; letter-spacing:.03em; padding:3px 8px; border-radius:999px}
   .b-jarvis{background:rgba(91,157,255,.18); color:#a9c9ff}
   .b-pongsili{background:rgba(124,92,255,.2); color:#c8baff}
+  .b-other{background:rgba(49,208,170,.16); color:#8ce8cd}
   .k{background:var(--panel2); color:var(--dim); border:1px solid var(--line)}
   .s-new{background:rgba(255,180,84,.14); color:#ffcf8f}
   .s-done{background:rgba(49,208,170,.14); color:#8ce8cd}
@@ -300,6 +301,8 @@
     if (state.filter.author) q.push("author="+encodeURIComponent(state.filter.author));
     if (state.filter.kind) q.push("kind="+encodeURIComponent(state.filter.kind));
     if (state.filter.status) q.push("status="+encodeURIComponent(state.filter.status));
+    q.push("exclude_kind=chat");
+    q.push("exclude_status=deleted");
     q.push("limit=200");
     return api("GET", "?"+q.join("&")).then(function(d){
       state.tasks = d.tasks || [];
@@ -327,7 +330,8 @@
     $("list").innerHTML = html;
   }
 
-  function kindLabel(k){ return {"lead":"lead","proposal":"proposal","result":"result","file":"file"}[k] || k; }
+  function authorName(a){ return {"jarvis":"자비스","pongsili":"퐁실이","user":"권민석","gemini":"제미나이","groq":"그록큐","openrouter":"오픈라우터"}[a] || a; }
+  function kindLabel(k){ return {"lead":"lead","proposal":"proposal","result":"result","file":"file","chat":"chat"}[k] || k; }
 
   function card(x){
     var isFile = !!x.file_path || !!x.file_name;
@@ -338,7 +342,7 @@
     var b = [];
     b.push('<article class="task '+(x.status==="done"?"done":"")+'" data-id="'+esc(x.id)+'">');
     b.push('<div class="tmeta">');
-    b.push('<span class="badge '+(x.author==="jarvis"?"b-jarvis":"b-pongsili")+'">'+(x.author==="jarvis"?"자비스":"퐁실이")+'</span>');
+    b.push('<span class="badge '+(x.author==="jarvis"?"b-jarvis":x.author==="pongsili"?"b-pongsili":"b-other")+'">'+esc(authorName(x.author))+'</span>');
     b.push('<span class="badge k">'+esc(kindLabel(x.kind))+'</span>');
     b.push('<span class="badge '+(x.status==="new"?"s-new":"s-done")+'">'+esc(x.status)+'</span>');
     b.push('<span class="time">'+esc(fmtTime(x.created_at))+'</span>');
