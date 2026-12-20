@@ -154,6 +154,14 @@ fieldset.invalid .consent-box{border-color:#f04438}
 .consent-item label small{display:block;font-weight:500;color:var(--sub);font-size:12px;margin-top:3px;line-height:1.5}
 .btn-text{flex:none;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:12px;font-weight:800;border-radius:9px;padding:6px 10px;cursor:pointer;min-height:40px;white-space:nowrap}
 .consent-note{font-size:11.5px;color:#8690a3;line-height:1.5;margin:8px 0 0}
+/* demolition-only optional grant checklist */
+.grant-opt{margin-top:10px;border:1.5px solid #cfe0ff;border-radius:14px;padding:2px 12px;background:#f5f9ff}
+.grant-opt[hidden]{display:none}
+.grant-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
+.grant-item input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
+.grant-item label{font-size:13.5px;font-weight:800;line-height:1.45;flex:1;min-width:0;cursor:pointer}
+.grant-item label small{display:block;font-weight:500;color:var(--sub);font-size:12px;margin-top:3px;line-height:1.5}
+.grant-item label .opt-tag{display:inline-block;font-size:11px;font-weight:800;color:#1d4ed8;background:#dbe7ff;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border-radius:16px;border:0;font-size:17px;font-weight:800;letter-spacing:-.3px;cursor:pointer;transition:.15s;text-align:center;padding:0 14px}
@@ -407,6 +415,15 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
               </span>
             </label>
           </div>
+          <!-- 상가 철거 선택 시에만 표시 -->
+          <div class="grant-opt" id="grantOpt" hidden>
+            <div class="grant-item">
+              <input type="checkbox" id="grantOptCheck">
+              <label for="grantOptCheck"><span class="opt-tag">선택</span>폐업 점포철거비 지원금 대상 여부·필요 서류 안내 함께 받기 (무료)
+                <small>희망리턴패키지(원스톱폐업지원) 등 폐업 점포철거비 지원금의 대상 요건과 필요 서류 체크리스트를 무료로 안내드립니다. 유료 신청 대행은 하지 않습니다.</small>
+              </label>
+            </div>
+          </div>
           <p class="err-msg">서비스 종류를 선택해 주세요.</p>
         </fieldset>
 
@@ -499,7 +516,7 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
         <a class="btn btn-outline" style="margin-top:10px;text-decoration:none" href="https://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카톡으로 바로 상담하기 →</a>
       </form>
 
-      <p class="disclaimer">본 채널은 직접 시공·판매·세무대리 업체가 아니며, 지역 제휴 파트너사의 무료 비교견적 안내만 담당합니다. 실제 계약·시공·용역·세무대리와 그 책임은 해당 파트너사에 있습니다. 통신판매·결제는 본 페이지에서 이루어지지 않습니다.</p>
+      <p class="disclaimer">본 채널은 직접 시공·판매·세무대리 업체가 아니며, 지역 제휴 파트너사의 무료 비교견적 안내만 담당합니다. 실제 계약·시공·용역·세무대리와 그 책임은 해당 파트너사에 있습니다. 통신판매·결제는 본 페이지에서 이루어지지 않습니다.<br>폐업 점포철거비 지원금 안내와 관련하여 본 채널은 유료 지원금 신청 대행(행정사법 대상)을 하지 않으며, 대상 요건·필요 서류 체크리스트 안내 및 적격 세금계산서 발행 가능 철거업체 매칭만 무료로 제공합니다.</p>
     </div>
   </section>
 
@@ -528,6 +545,10 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
         <details>
           <summary>상가 철거 원상복구는 어디까지 포함인가요?</summary>
           <p>임대차 계약서의 원상복구 특약(철거 범위, 바닥·벽체·시설물 복구, 폐기물 처리 등)을 확인해 전달해 주시면 견적에 반영됩니다. 특약 내용을 요청사항에 적어 주세요.</p>
+        </details>
+        <details>
+          <summary>폐업 점포철거비 지원금(희망리턴패키지 등) 안내도 받을 수 있나요?</summary>
+          <p>네. 서비스 종류에서 '상가 철거·원상복구'를 선택하시면 <b>폐업 점포철거비 지원금 대상 여부·필요 서류 안내 함께 받기(무료)</b>를 선택할 수 있습니다. 임대차계약서, 폐업사실증명원(또는 폐업 예정 확인), 철거 견적서·전자세금계산서·이체확인증, 시공 전·후 사진 등 일반적으로 준비하는 서류를 체크리스트로 안내해 드리고, 전자세금계산서 발행이 가능한 지역 철거 파트너사를 연결해 드립니다. 실제 지원 대상·금액·신청 기간은 공단 공고와 심사 결과에 따라 달라지므로 신청 전 최신 공고를 확인해 주세요. 본 채널은 유료 지원금 신청 대행(행정사법 대상)을 하지 않으며, 대상 요건·필요 서류 체크리스트 안내 및 적격 세금계산서 발행 가능 철거업체 매칭만 무료로 제공합니다.</p>
         </details>
         <details>
           <summary>세무·기장 상담도 세무사가 직접 하나요?</summary>
@@ -679,6 +700,7 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
   var KAKAO_URL = 'https://pf.kakao.com/_LfxixmX/chat';
   var API_URL = 'https://pepixaqmchgdjxipbxmd.supabase.co/functions/v1/quote-submit';
   var CONSENT_VERSION = '2026-12-21-v1';
+  var GRANT_NOTE = '[점포철거비 지원금 서류 안내 희망]';
 
   var CATS = {
     '철거': {
@@ -715,6 +737,8 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
 
   var form = document.getElementById('quoteForm');
   var fsService = document.getElementById('fsService');
+  var grantOpt = document.getElementById('grantOpt');
+  var grantOptCheck = document.getElementById('grantOptCheck');
   var fsRegion = document.getElementById('fsRegion');
   var fsDetail = document.getElementById('fsDetail');
   var fsDate = document.getElementById('fsDate');
@@ -770,6 +794,9 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
   }
 
   function applyCategory(cat) {
+    var isDemolition = cat === '철거';
+    grantOpt.hidden = !isDemolition;
+    if (!isDemolition) grantOptCheck.checked = false;
     var c = CATS[cat];
     if (!c) {
       detailTitle.textContent = '상세 조건';
@@ -904,6 +931,10 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
 
   function buildPayload() {
     var sg = sigungu.value.trim();
+    var notes = (memo.value || '').trim();
+    if (getService() === '철거' && grantOptCheck.checked) {
+      notes = (notes ? notes + ' ' : '') + GRANT_NOTE;
+    }
     return {
       category: getService(),
       region: (sido.value + ' ' + sg).trim(),
@@ -911,7 +942,7 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
       hope_date: dateEl.value || null,
       customer_name: nameEl.value.trim(),
       customer_phone: formatPhone(phoneEl.value),
-      notes: (memo.value || '').trim(),
+      notes: notes,
       consent_privacy: consentPrivacy.checked === true,
       consent_third_party: consentThird.checked === true,
       consent_version: CONSENT_VERSION,
@@ -928,6 +959,9 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
       ['희망 날짜', payload.hope_date || '협의 가능'],
       ['신청자', payload.customer_name]
     ];
+    if (payload.category === '철거' && (payload.notes || '').indexOf(GRANT_NOTE) !== -1) {
+      rows.push(['지원금 서류 안내', '무료 신청 (점포철거비)']);
+    }
     resultSummary.innerHTML = '';
     rows.forEach(function (r) {
       var li = document.createElement('li');
@@ -1032,7 +1066,7 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
   // expose a small hook for automated checks
   window.__quote = {
     validate: validate, buildPayload: buildPayload, applyCategory: applyCategory,
-    CONSENT_VERSION: CONSENT_VERSION, API_URL: API_URL, KAKAO_URL: KAKAO_URL
+    CONSENT_VERSION: CONSENT_VERSION, GRANT_NOTE: GRANT_NOTE, API_URL: API_URL, KAKAO_URL: KAKAO_URL
   };
 })();
 </script>
