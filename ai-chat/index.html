@@ -718,7 +718,7 @@
     return count;
   }
   function memberState(id){
-    if (id === "user") return { kind: "adminst", label: "관리자" };
+    if (id === "user") return { kind: "active", label: "접속 중" };
     if (state.busy[id]) return { kind: "working", label: "작업 중..." };
     if (id === "jarvis" || id === "pongsili"){
       var p = pendingFor(id);
@@ -1192,10 +1192,14 @@
     if (wrap.scrollHeight - wrap.scrollTop - wrap.clientHeight < 60) $("jumpLatest").classList.add("hidden");
   });
 
-  // 모바일 가상 키보드: visualViewport 높이에 맞춰 앱 높이 보정
+  // 모바일 가상 키보드: visualViewport 높이에 맞춰 앱 높이 보정 + 모바일 placeholder 간결화
+  var PH_FULL = "메시지를 입력하세요... (@로 AI 호출, Enter 전송, Shift+Enter 줄바꿈)";
+  var PH_SHORT = "메시지를 입력하세요... (@로 AI 호출)";
   function fitHeight(){
     var h = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
     document.documentElement.style.setProperty("--app-h", h + "px");
+    var inp = $("msgInput");
+    if (inp) inp.placeholder = (window.innerWidth <= 640) ? PH_SHORT : PH_FULL;
   }
   window.addEventListener("resize", fitHeight);
   if (window.visualViewport){
