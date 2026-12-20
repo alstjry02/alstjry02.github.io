@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>전국 상가 철거·원상복구 · 입주청소 무료 비교견적 | 오토툴즈랩</title>
-<meta name="description" content="전국 상가 철거·원상복구, 이사·입주청소 무료 비교견적. 광고비·수수료 0원으로 내 지역 검증 파트너 2~3곳의 견적을 카톡으로 한 번에 받아 비교하세요.">
+<title>전국 철거·청소·포장이사·인테리어·세무 무료 비교견적 | 오토툴즈랩</title>
+<meta name="description" content="상가 철거·원상복구, 입주·이사청소, 포장이사·사무실이사, 부분 인테리어·도배장판, 세무·기장까지. 광고비·수수료 0원으로 내 지역 검증 파트너 2~3곳의 견적을 한 번에 받아 비교하세요.">
 <meta name="theme-color" content="#0f1e3d">
 <link rel="canonical" href="https://alstjry02.github.io/quote/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:type" content="website">
-<meta property="og:title" content="전국 상가 철거·원상복구 · 입주청소 무료 비교견적">
-<meta property="og:description" content="내 지역 검증 파트너 2~3곳의 견적을 카톡으로 한 번에. 광고비·수수료 0원.">
+<meta property="og:title" content="전국 5직군 무료 비교견적 — 철거·청소·포장이사·인테리어·세무기장">
+<meta property="og:description" content="내 지역 검증 파트너 2~3곳의 견적을 한 번에. 광고비·수수료 0원.">
 <meta property="og:url" content="https://alstjry02.github.io/quote/">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1e3d'/%3E%3Cpath d='M12 44h40M16 44V26l10-8v14l12-16 10 10v18' stroke='%23fee500' stroke-width='4.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -32,11 +32,13 @@ body{
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding-bottom:calc(84px + env(safe-area-inset-bottom));
 }
+body.modal-open{overflow:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 18px}
 h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
+section[id],#quote{scroll-margin-top:64px}
 
 /* ---------- top bar ---------- */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -53,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .wrap{position:relative;z-index:1}
 .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px}
 .badge i{width:7px;height:7px;border-radius:50%;background:#ffd43b;display:inline-block}
-.hero h1{margin:16px 0 0;font-size:clamp(28px,8.4vw,36px);line-height:1.22;font-weight:800;letter-spacing:-1px}
+.hero h1{margin:16px 0 0;font-size:clamp(27px,8vw,35px);line-height:1.22;font-weight:800;letter-spacing:-1px}
 .hero h1 em{font-style:normal;color:#ffe14d}
 .hero .lead{margin-top:12px;color:#c9d6ee;font-size:15.5px;line-height:1.6}
 .hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
@@ -70,6 +72,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero-card li{display:flex;gap:9px;font-size:14.5px;color:#2b3445;line-height:1.5}
 .hero-card li span{min-width:0}
 .hero-card li svg{flex:none;width:19px;height:19px;margin-top:2px}
+
+/* ---------- category strip ---------- */
+.cat-strip{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.cat-pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #e6ebf3;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#334}
 
 /* ---------- sections ---------- */
 section{padding-top:34px}
@@ -100,19 +106,22 @@ section{padding-top:34px}
 /* quote form */
 .form-sec{padding-top:36px}
 .form-card{margin-top:16px;background:var(--card);border-radius:22px;border:1px solid #e8ecf3;box-shadow:var(--shadow);padding:18px 16px 20px}
-fieldset{border:0;margin:0;padding:0 0 18px}
+fieldset{border:0;margin:0;padding:0 0 20px}
 fieldset:last-of-type{padding-bottom:4px}
-.f-label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:9px}
+.f-label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:9px;padding:0}
 .f-label .n{width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}
 .f-label .req{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:2px 6px;border-radius:6px}
 .f-label .opt{font-size:11px;font-weight:700;color:#8690a3;background:#f0f2f6;padding:2px 6px;border-radius:6px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.seg label{position:relative;display:block;border:2px solid var(--line);border-radius:15px;padding:14px 8px;text-align:center;cursor:pointer;transition:.15s;background:#fbfcfe;min-height:88px}
+.seg label{position:relative;display:block;border:2px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center;cursor:pointer;transition:.15s;background:#fbfcfe;min-height:84px}
+.seg label.wide{grid-column:1/-1;min-height:64px;padding:10px 12px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg .ic{font-size:22px;line-height:1}
-.seg b{display:block;font-size:14.5px;font-weight:800;margin-top:5px;letter-spacing:-.3px}
+.seg b{display:block;font-size:14px;font-weight:800;margin-top:5px;letter-spacing:-.3px}
 .seg small{display:block;font-size:11.5px;color:var(--sub);margin-top:1px}
-.seg input:checked + .seg-in{border-color:transparent}
+.seg label.wide .seg-in{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left}
+.seg label.wide .ic{grid-row:span 2;font-size:20px}
+.seg label.wide b{margin-top:0}
 .seg label:has(input:checked),.seg label.selected{border-color:var(--blue);background:var(--blue-soft)}
 .seg label:has(input:focus-visible){outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
 .field{width:100%;height:52px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;background:#fbfcfe;font-size:16px;outline:none;appearance:none;-webkit-appearance:none;transition:.15s}
@@ -124,28 +133,58 @@ select.field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .suffix .field{padding-right:44px}
 .suffix span{position:absolute;right:15px;top:50%;transform:translateY(-50%);color:var(--sub);font-weight:700;font-size:15px;pointer-events:none}
 .chips{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
-.chip{height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:700;color:#334;cursor:pointer}
+.chip{height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:#334;cursor:pointer}
 .chip:active{background:var(--blue-soft);border-color:var(--blue)}
-textarea.field{height:104px;padding:12px 14px;resize:none;line-height:1.55}
+textarea.field{height:96px;padding:12px 14px;resize:none;line-height:1.55}
 .hint{font-size:12px;color:#8690a3;margin-top:7px;line-height:1.45}
 .err-msg{color:#d92d20;font-size:13px;font-weight:700;margin-top:8px;display:none}
 fieldset.invalid .field,fieldset.invalid .seg label{border-color:#f04438}
 fieldset.invalid .err-msg{display:block}
+fieldset.invalid .consent-box{border-color:#f04438}
 .field.invalid{border-color:#f04438;background:#fff6f5}
+.field[readonly]{color:#5b6475;background:#f3f5f8}
+.dual{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+
+/* consent */
+.consent-box{border:1.5px solid var(--line);border-radius:14px;padding:4px 12px;background:#fbfcfe}
+.consent-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0}
+.consent-item + .consent-item{border-top:1px solid var(--line)}
+.consent-item input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
+.consent-item label{font-size:13.5px;font-weight:800;line-height:1.45;flex:1;min-width:0;cursor:pointer}
+.consent-item label small{display:block;font-weight:500;color:var(--sub);font-size:12px;margin-top:3px;line-height:1.5}
+.btn-text{flex:none;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:12px;font-weight:800;border-radius:9px;padding:6px 10px;cursor:pointer;min-height:40px;white-space:nowrap}
+.consent-note{font-size:11.5px;color:#8690a3;line-height:1.5;margin:8px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border-radius:16px;border:0;font-size:17px;font-weight:800;letter-spacing:-.3px;cursor:pointer;transition:.15s;text-align:center;padding:0 14px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.25)}
+.btn-primary:active{transform:translateY(1px);filter:brightness(.96)}
+.btn-primary[disabled]{opacity:.65;cursor:default}
 .btn-kakao{background:var(--kakao);color:var(--kakao-ink);box-shadow:0 6px 16px rgba(250,220,0,.35)}
 .btn-kakao:active{transform:translateY(1px);filter:brightness(.96)}
-.btn-kakao[disabled]{opacity:.75}
-.btn-kakao svg{width:22px;height:22px;flex:none}
+.btn-kakao svg{width:21px;height:21px;flex:none}
 .btn-big{min-height:62px;font-size:18px;border-radius:18px}
-.link-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;background:none;border:0;color:var(--sub);font-size:13.5px;text-decoration:underline;padding:10px 0 0;cursor:pointer;text-align:center}
+.btn-outline{background:#fff;border:1.5px solid var(--line);color:#334;font-weight:800;font-size:14.5px;min-height:50px;border-radius:14px}
 .form-privacy{display:flex;gap:7px;font-size:12px;color:#8690a3;line-height:1.5;margin:2px 0 14px}
 .form-privacy svg{flex:none;width:15px;height:15px;margin-top:2px}
-.preview{margin-top:14px;border:1.5px dashed #c9d4e6;border-radius:14px;background:#f8faff;padding:13px 13px 12px}
-.preview-head{font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:7px}
-.preview pre{margin:0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.6;color:#1f2a3d;user-select:all;-webkit-user-select:all}
-.preview a{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:13.5px;font-weight:800;color:var(--blue)}
+.form-submit-err{display:none;margin-top:10px;background:#fff4f3;border:1px solid #f8c7c2;color:#b42318;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.5}
+.form-submit-err.show{display:block}
+.form-submit-err a{text-decoration:underline}
+
+/* result */
+.result{margin-top:16px;background:#fff;border:1.5px solid #bfe8de;border-radius:22px;box-shadow:var(--shadow);padding:20px 16px;display:none}
+.result.show{display:block}
+.result .r-ok{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:#087566;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px}
+.result h3{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-top:10px}
+.result .receipt{margin-top:12px;background:#f4f8ff;border:1.5px dashed #b9cdf5;border-radius:14px;padding:13px 14px;text-align:center}
+.result .receipt span{display:block;font-size:11.5px;font-weight:700;color:var(--sub)}
+.result .receipt b{display:block;font-size:23px;font-weight:800;letter-spacing:.3px;color:var(--navy);margin-top:2px;user-select:all;-webkit-user-select:all}
+.result .r-sum{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.result .r-sum li{display:flex;justify-content:space-between;gap:12px;font-size:13.2px;border-bottom:1px solid #f0f2f6;padding-bottom:6px}
+.result .r-sum li span{color:var(--sub);flex:none}
+.result .r-sum li b{font-weight:700;text-align:right;min-width:0}
+.result .r-actions{display:grid;gap:9px;margin-top:16px}
+.result .r-note{font-size:12px;color:#8690a3;margin-top:11px;line-height:1.5}
 .disclaimer{margin-top:16px;font-size:12px;line-height:1.6;color:#7b8496;background:#eef1f6;border-radius:12px;padding:11px 13px}
 
 /* FAQ */
@@ -160,6 +199,8 @@ details p{padding:0 15px 15px;font-size:13.8px;color:var(--sub);line-height:1.62
 /* footer */
 footer{margin-top:40px;background:#0f1e3d;color:#aebbd4;padding:26px 0 30px;font-size:12px;line-height:1.7}
 footer .notice{color:#dbe4f4;font-size:12.5px;line-height:1.62;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 13px}
+footer .f-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+footer .f-links button,footer .f-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 11px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#dbe4f4;font-size:12px;font-weight:700;cursor:pointer}
 footer .biz{margin-top:14px}
 footer .biz b{color:#fff}
 footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
@@ -170,20 +211,39 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
 .sticky-cta svg{width:21px;height:21px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);z-index:50;background:#101828;color:#fff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);z-index:120;background:#101828;color:#fff;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none}
+.modal.open{display:block}
+.modal-bg{position:absolute;inset:0;background:rgba(15,30,61,.55)}
+.modal-panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;max-height:86vh;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:600px){.modal-panel{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:20px;max-height:82vh}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line);flex:none}
+.modal-head h3{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.modal-close{width:36px;height:36px;flex:none;border-radius:50%;border:0;background:#f0f2f6;font-size:17px;cursor:pointer;line-height:1}
+.modal-body{padding:14px 18px 22px;overflow-y:auto;font-size:13.3px;line-height:1.7;color:#2b3445}
+.modal-body h4{font-size:13.5px;font-weight:800;margin:14px 0 4px;color:var(--ink)}
+.modal-body h4:first-child{margin-top:0}
+.modal-body p{margin:0}
+.modal-body ol,.modal-body ul{margin:4px 0 0;padding-left:17px}
+.modal-body li{margin-bottom:4px}
+.modal-body .ver{font-size:11.5px;color:#8690a3;margin-top:12px}
+.modal-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none;background:#fff}
+.modal-foot .btn{min-height:50px;font-size:15.5px;border-radius:14px}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="#top" aria-label="철거·청소 비교견적 홈">
+    <a class="logo" href="#top" aria-label="오토툴즈랩 무료 비교견적 홈">
       <span class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 64 64" fill="none"><path d="M10 46h44M14 46V27l10-8v15l13-17 11 11v18" stroke="#fee500" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
-      <span>오토툴즈랩<small>전국 무료 비교견적</small></span>
+      <span>오토툴즈랩<small>전국 5직군 무료 비교견적</small></span>
     </a>
     <a class="top-cta" href="#quote">1분 신청</a>
   </div>
@@ -193,13 +253,13 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
   <!-- HERO -->
   <section class="hero" style="padding-top:28px">
     <div class="wrap">
-      <span class="badge"><i></i>전국 무료 비교견적 · 신청 비용 0원</span>
-      <h1>상가 철거·원상복구<br>이사·입주청소<br><em>무료 비교견적</em></h1>
-      <p class="lead">내 지역 전문 파트너 2~3곳의 견적을<br>카톡으로 한 번에 받아 비교하세요.</p>
+      <span class="badge"><i></i>전국 5직군 무료 비교견적 · 신청 비용 0원</span>
+      <h1>철거·청소·포장이사<br>인테리어·세무기장까지<br><em>무료 비교견적</em></h1>
+      <p class="lead">내 지역 전문 파트너 2~3곳의 견적을<br>한 번 신청으로 받아 비교하세요.</p>
       <div class="hero-kpis">
         <div class="kpi"><b>0원</b><span>광고비·수수료</span></div>
         <div class="kpi"><b>2~3곳</b><span>지역 파트너 비교</span></div>
-        <div class="kpi"><b>1분</b><span>카톡 신청</span></div>
+        <div class="kpi"><b>1분</b><span>온라인 신청</span></div>
       </div>
     </div>
   </section>
@@ -209,9 +269,18 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
       <h2><span class="dot"></span>이런 분들께 필요합니다</h2>
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>상가를 정리하고 <b>원상복구</b>까지 받아야 한다면</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>이사·입주 전에 <b>청소 업체 견적</b>이 여러 개 필요하다면</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>이사·입주 전에 <b>청소·포장이사 견적</b>이 여러 개 필요하다면</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>부분 인테리어·도배장판</b>을 합리적으로 비교하고 싶다면</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>세무·기장·창업·폐업 상담</b>을 받아보고 싶다면</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>어디에 연락해야 할지 <b>모르겠다면</b></span></li>
       </ul>
+      <div class="cat-strip" aria-label="지원 직군">
+        <span class="cat-pill">🏗️ 철거·원상복구</span>
+        <span class="cat-pill">🧹 입주·이사청소</span>
+        <span class="cat-pill">📦 포장이사</span>
+        <span class="cat-pill">🎨 인테리어·도배</span>
+        <span class="cat-pill">🧾 세무·기장</span>
+      </div>
     </div>
   </div>
 
@@ -220,7 +289,7 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
     <div class="wrap">
       <div class="sec-head" style="padding:0">
         <span class="sec-tag">WHY 무료 비교견적</span>
-        <h2 class="sec-title">비교하지 않고 계약하면<br>바가지 쓸 수 있습니다</h2>
+        <h2 class="sec-title">비교하지 않고 계약하면<br>바가지를 쓸 수 있습니다</h2>
         <p class="sec-desc">같은 공간, 같은 조건인데도 업체마다 견적 차이가 큽니다.<br>2~3곳의 견적을 나란히 받아보고 결정하세요.</p>
       </div>
       <div class="adv-list">
@@ -228,21 +297,21 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
           <div class="adv-num">01</div>
           <div>
             <h3>광고비·수수료 0원</h3>
-            <p>견적을 받는 고객님께는 비용이 전혀 없습니다. 소개 비용은 실제 계약이 성사됐을 때만 시공 파트너사가 부담합니다.</p>
+            <p>견적을 받는 고객님께는 비용이 전혀 없습니다. 소개 비용은 실제 계약이 성사됐을 때만 파트너사가 부담합니다.</p>
           </div>
         </div>
         <div class="adv">
           <div class="adv-num">02</div>
           <div>
-            <h3>검증된 지역 파트너 2~3곳 비교</h3>
-            <p>내 지역에서 실제 시공이 가능한 파트너사만 골라, 같은 조건으로 받은 견적을 나란히 보여드립니다.</p>
+            <h3>지역·직군 파트너 2~3곳 비교</h3>
+            <p>내 지역에서 실제 시공·용역이 가능한 파트너사만 골라, 같은 조건으로 받은 견적을 나란히 보여드립니다.</p>
           </div>
         </div>
         <div class="adv">
           <div class="adv-num">03</div>
           <div>
-            <h3>소개 고객 전용 추가 케어</h3>
-            <p>비교견적을 받은 고객님께만 공사 후 살균·정리 등 제휴 업체의 추가 케어 조건을 함께 안내드립니다.</p>
+            <h3>5개 직군 한 번에 안내</h3>
+            <p>철거·원상복구, 입주·이사청소, 포장이사, 부분 인테리어·도배장판, 세무·기장까지 필요한 직군을 골라 신청하세요.</p>
             <span class="fine">※ 추가 케어 내용·조건은 지역과 파트너사에 따라 달라질 수 있습니다.</span>
           </div>
         </div>
@@ -254,12 +323,12 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
   <section id="process">
     <div class="wrap">
       <span class="sec-tag">진행 순서</span>
-      <h2 class="sec-title">카톡으로 신청하면<br>이렇게 진행됩니다</h2>
+      <h2 class="sec-title">온라인으로 신청하면<br>이렇게 진행됩니다</h2>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div><b>견적 신청 (1분)</b><span>아래 폼을 채우고 버튼을 누르면 [견적문의] 양식이 복사되며 카톡 채널로 연결됩니다.</span></div></div>
-        <div class="step"><span class="step-n">2</span><div><b>파트너 2~3곳 견적 비교</b><span>담당자가 지역과 조건을 확인해 파트너사의 견적을 정리해 카톡으로 보내드립니다.</span></div></div>
-        <div class="step"><span class="step-n">3</span><div><b>내 선택대로 계약</b><span>마음에 드는 업체를 고르시면, 실제 계약과 시공은 해당 업체와 직접 진행합니다.</span></div></div>
-        <div class="step"><span class="step-n">4</span><div><b>소개 고객 전용 케어 안내</b><span>계약이 성사된 고객님께 제휴 업체의 살균·정리 등 추가 케어 조건을 안내해 드립니다.</span></div></div>
+        <div class="step"><span class="step-n">1</span><div><b>견적 신청 (1분)</b><span>아래 폼을 작성하고 두 가지 필수 약관에 동의한 뒤 신청하면 접수번호가 발급됩니다.</span></div></div>
+        <div class="step"><span class="step-n">2</span><div><b>담당자 확인 · 파트너 2~3곳 비교</b><span>담당자가 지역과 조건을 확인해 제휴 파트너사에 전달 전 실제 업체명을 먼저 알려드리고, 견적을 정리해 드립니다.</span></div></div>
+        <div class="step"><span class="step-n">3</span><div><b>내 선택대로 계약</b><span>마음에 드는 업체를 고르시면, 실제 계약과 시공·용역은 해당 업체와 직접 진행합니다.</span></div></div>
+        <div class="step"><span class="step-n">4</span><div><b>카톡으로 상담 이어가기</b><span>접수번호를 가지고 카카오톡 채널로 오시면 사진 전송·추가 문의를 빠르게 이어갈 수 있습니다.</span></div></div>
       </div>
     </div>
   </section>
@@ -269,15 +338,36 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
     <div class="wrap">
       <span class="sec-tag">무료 견적 신청</span>
       <h2 class="sec-title">1분 만에 무료 견적 신청</h2>
-      <p class="sec-desc">입력하신 내용은 서버에 저장되지 않고, 카톡에 붙여넣을 수 있는 <b>[견적문의]</b> 양식으로 자동 복사됩니다.</p>
+      <p class="sec-desc">입력하신 내용은 암호화된 접수 서버에 저장되며, 담당자가 확인 후 연락드립니다.</p>
 
-      <form class="form-card" id="quoteForm" novalidate>
+      <!-- 접수 완료 결과 -->
+      <div class="result" id="result" role="status" aria-live="polite">
+        <span class="r-ok">✓ 접수 완료</span>
+        <h3>무료 견적 신청이 접수되었습니다</h3>
+        <div class="receipt">
+          <span>접수번호</span>
+          <b id="receiptNo">Q-00000000-0000</b>
+        </div>
+        <ul class="r-sum" id="resultSummary"></ul>
+        <div class="r-actions">
+          <a class="btn btn-kakao btn-big" href="https://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.53 1.43 4.8 3.68 6.3-.16 1.1-.6 2.6-1.63 3.7 1.8-.2 3.5-.94 4.72-1.76.98.25 2.03.4 3.23.4 5.52 0 10-3.58 10-8.64C22 6.58 17.52 3 12 3z" fill="#3C1E1E"/></svg>
+            카톡 채널로 상담 이어가기
+          </a>
+          <button type="button" class="btn btn-outline" id="newRequest">새 신청 작성하기</button>
+        </div>
+        <p class="r-note">접수번호를 저장해 두세요. 상담·조회·삭제 요청 시 사용합니다. 입력하신 개인정보는 접수일부터 30일 보유 후 지체 없이 파기됩니다.</p>
+      </div>
+
+      <form class="form-card" id="quoteForm" novalidate autocomplete="on">
+        <input class="hp" type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <!-- 1. 서비스 종류 -->
         <fieldset id="fsService">
           <legend class="f-label"><span class="n">1</span>서비스 종류 <span class="req">필수</span></legend>
           <div class="seg" role="radiogroup" aria-label="서비스 종류">
             <label>
-              <input type="radio" name="service" value="상가 철거·원상복구">
+              <input type="radio" name="service" value="철거">
               <span class="seg-in">
                 <span class="ic" aria-hidden="true">🏗️</span>
                 <b>상가 철거·원상복구</b>
@@ -285,11 +375,35 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
               </span>
             </label>
             <label>
-              <input type="radio" name="service" value="입주·이사청소">
+              <input type="radio" name="service" value="입주청소">
               <span class="seg-in">
                 <span class="ic" aria-hidden="true">🧹</span>
-                <b>입주·이사청소</b>
+                <b>이사·입주청소</b>
                 <small>입주 전·이사 후</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="service" value="포장이사">
+              <span class="seg-in">
+                <span class="ic" aria-hidden="true">📦</span>
+                <b>포장이사·사무실이사</b>
+                <small>가정·원룸·사무실</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="service" value="인테리어·도배">
+              <span class="seg-in">
+                <span class="ic" aria-hidden="true">🎨</span>
+                <b>부분 인테리어·도배장판</b>
+                <small>도배·장판·부분 시공</small>
+              </span>
+            </label>
+            <label class="wide">
+              <input type="radio" name="service" value="세무·기장">
+              <span class="seg-in">
+                <span class="ic" aria-hidden="true">🧾</span>
+                <b>세무·기장 / 창업·폐업 상담</b>
+                <small>기장·신고·세무 상담</small>
               </span>
             </label>
           </div>
@@ -314,21 +428,16 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
           <p class="err-msg">시·도와 시·군·구를 입력해 주세요.</p>
         </fieldset>
 
-        <!-- 3. 평수 -->
-        <fieldset id="fsPyeong">
-          <legend class="f-label"><span class="n">3</span>평수 <span class="req">필수</span></legend>
-          <div class="suffix">
-            <input class="field" id="pyeong" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 25" aria-label="평수">
-            <span>평</span>
+        <!-- 3. 직군별 상세 -->
+        <fieldset id="fsDetail">
+          <legend class="f-label" id="detailLegend"><span class="n">3</span><span id="detailTitle">상세 조건</span> <span class="req">필수</span></legend>
+          <div class="suffix" id="detailSuffixWrap">
+            <input class="field" id="detail" type="text" autocomplete="off" maxlength="80" placeholder="서비스 종류를 먼저 선택해 주세요" aria-label="상세 조건">
+            <span id="detailSuffix">평</span>
           </div>
-          <div class="chips" aria-label="평수 빠른 선택">
-            <button type="button" class="chip" data-p="10">10평</button>
-            <button type="button" class="chip" data-p="20">20평</button>
-            <button type="button" class="chip" data-p="30">30평</button>
-            <button type="button" class="chip" data-p="50">50평</button>
-            <button type="button" class="chip" data-p="100">100평</button>
-          </div>
-          <p class="err-msg">평수를 숫자로 입력해 주세요.</p>
+          <div class="chips" id="detailChips" aria-label="빠른 선택"></div>
+          <p class="hint" id="detailHint">서비스 종류를 선택하면 맞춤 입력 안내가 표시됩니다.</p>
+          <p class="err-msg" id="detailErr">상세 조건을 입력해 주세요.</p>
         </fieldset>
 
         <!-- 4. 희망 날짜 -->
@@ -341,29 +450,56 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
 
         <!-- 5. 특이사항 -->
         <fieldset id="fsMemo">
-          <legend class="f-label"><span class="n">5</span>특이사항 <span class="opt">선택</span></legend>
-          <textarea class="field" id="memo" maxlength="300" placeholder="예: 2층 상가, 원상복구 특약 있음 / 이사 후 입주청소" aria-label="특이사항"></textarea>
+          <legend class="f-label"><span class="n">5</span>요청사항 <span class="opt">선택</span></legend>
+          <textarea class="field" id="memo" maxlength="300" placeholder="예: 2층 상가, 원상복구 특약 있음 / 예산 100만원 선 / 사다리차 필요" aria-label="요청사항"></textarea>
+          <p class="hint">예산, 층수, 엘리베이터 유무, 현장 상황을 적어주시면 더 정확한 견적을 받을 수 있어요.</p>
+        </fieldset>
+
+        <!-- 6. 신청자 정보 -->
+        <fieldset id="fsCustomer">
+          <legend class="f-label"><span class="n">6</span>신청자 정보 <span class="req">필수</span></legend>
+          <div class="dual">
+            <input class="field" id="name" type="text" autocomplete="name" maxlength="30" placeholder="성함" aria-label="신청자 성함">
+            <input class="field" id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" aria-label="연락처">
+          </div>
+          <p class="hint">연락 가능한 전화번호를 정확히 적어주세요. 견적 안내를 위해서만 사용합니다.</p>
+          <p class="err-msg" id="customerErr">성함과 연락처를 입력해 주세요.</p>
+        </fieldset>
+
+        <!-- 7. 약관 동의 -->
+        <fieldset id="fsConsent">
+          <legend class="f-label"><span class="n">7</span>약관 동의 <span class="req">필수</span></legend>
+          <div class="consent-box">
+            <div class="consent-item">
+              <input type="checkbox" id="consentPrivacy">
+              <label for="consentPrivacy">[필수] 개인정보 수집·이용 동의
+                <small>성함·연락처·지역·조건을 무료 비교견적 접수와 상담 목적으로 수집하며, 접수일부터 30일 보유 후 파기합니다. 동의를 거부할 권리가 있습니다.</small>
+              </label>
+              <button type="button" class="btn-text" data-modal-open="modalPrivacy">전문 보기</button>
+            </div>
+            <div class="consent-item">
+              <input type="checkbox" id="consentThird">
+              <label for="consentThird">[필수] 제3자(지역 제휴 파트너사) 개인정보 제공 동의
+                <small>해당 직군·지역 제휴 파트너사 최대 3곳에 성함·연락처·지역·조건을 제공해 무료 비교견적을 안내합니다. 매칭 시 실제 업체명을 미리 알려드리며, 상담 종료 후 지체 없이 파기합니다.</small>
+              </label>
+              <button type="button" class="btn-text" data-modal-open="modalThird">전문 보기</button>
+            </div>
+          </div>
+          <p class="consent-note">두 가지 필수 항목에 모두 동의해야 신청할 수 있습니다. 선택 항목(마케팅 정보 수신)은 받지 않습니다.</p>
+          <p class="err-msg" id="consentErr">필수 약관 두 가지에 모두 동의해 주세요.</p>
         </fieldset>
 
         <p class="form-privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span>입력 내용은 이 기기 밖으로 전송되지 않습니다. 아래 버튼을 누르면 카톡 전송용 문구로 복사된 뒤 카카오톡 채널 채팅으로 이동합니다.</span>
+          <span>입력하신 내용은 암호화된 접수 서버에 안전하게 저장되며, 동의하신 목적(무료 비교견적·상담)에만 사용됩니다. 보유기간은 접수일부터 30일입니다.</span>
         </p>
 
-        <button type="submit" class="btn btn-kakao btn-big" id="submitBtn">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.53 1.43 4.8 3.68 6.3-.16 1.1-.6 2.6-1.63 3.7 1.8-.2 3.5-.94 4.72-1.76.98.25 2.03.4 3.23.4 5.52 0 10-3.58 10-8.64C22 6.58 17.52 3 12 3z" fill="#3C1E1E"/></svg>
-          무료 견적서 카톡으로 받기
-        </button>
-        <button type="button" class="link-btn" id="copyOnly">카톡이 바로 안 열릴 때 · 복사만 하기</button>
-
-        <div class="preview" id="preview" hidden>
-          <div class="preview-head">✓ [견적문의] 문구가 복사되었습니다. 카톡 채팅창에 붙여넣어 주세요!</div>
-          <pre id="previewText"></pre>
-          <a id="kakaoDirect" href="https://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카톡 채널 채팅 직접 열기 →</a>
-        </div>
+        <button type="submit" class="btn btn-primary btn-big" id="submitBtn">무료 견적 신청하기</button>
+        <p class="form-submit-err" id="submitErr" role="alert"></p>
+        <a class="btn btn-outline" style="margin-top:10px;text-decoration:none" href="https://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카톡으로 바로 상담하기 →</a>
       </form>
 
-      <p class="disclaimer">본 채널은 직접 시공사가 아니며 지역 시공 파트너사와의 무료 비교견적 소개만 담당합니다. 실제 공사 계약·시공·하자 보수 책임은 해당 시공업체에 있습니다.</p>
+      <p class="disclaimer">본 채널은 직접 시공·판매·세무대리 업체가 아니며, 지역 제휴 파트너사의 무료 비교견적 안내만 담당합니다. 실제 계약·시공·용역·세무대리와 그 책임은 해당 파트너사에 있습니다. 통신판매·결제는 본 페이지에서 이루어지지 않습니다.</p>
     </div>
   </section>
 
@@ -375,19 +511,31 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
       <div class="faq-list">
         <details>
           <summary>정말 무료인가요?</summary>
-          <p>네. 견적을 받고 비교하는 데 고객님께서 내시는 비용은 0원입니다. 소개 비용은 실제로 계약이 성사됐을 때만 시공 파트너사가 부담합니다.</p>
+          <p>네. 견적을 받고 비교하는 데 고객님께서 내시는 비용은 0원입니다. 소개 비용은 실제로 계약이 성사됐을 때만 파트너사가 부담합니다.</p>
+        </details>
+        <details>
+          <summary>신청하면 어떻게 연락이 오나요?</summary>
+          <p>접수번호가 발급되면 담당자가 접수 내용을 확인한 뒤 남겨주신 연락처로 연락드립니다. 파트너사에 정보를 전달하기 전에 실제 업체명을 먼저 알려드리고 확인받습니다.</p>
         </details>
         <details>
           <summary>내 지역에 파트너가 없으면 어떻게 되나요?</summary>
-          <p>신청하신 지역과 조건을 확인한 뒤, 해당 지역에서 시공이 가능한 파트너사를 찾아 안내해 드립니다. 진행이 어려우면 솔직하게 말씀드립니다.</p>
-        </details>
-        <details>
-          <summary>상가 철거 원상복구는 어디까지 포함인가요?</summary>
-          <p>임대차 계약서의 원상복구 특약(철거 범위, 바닥·벽체·시설물 복구, 폐기물 처리 등)을 확인해 전달해 주시면 견적에 반영됩니다. 특약 내용을 특이사항에 적어 주세요.</p>
+          <p>신청하신 지역과 조건을 확인한 뒤, 해당 지역에서 시공·용역이 가능한 파트너사를 찾아 안내해 드립니다. 진행이 어려우면 솔직하게 말씀드립니다.</p>
         </details>
         <details>
           <summary>개인정보는 어떻게 처리되나요?</summary>
-          <p>이 페이지에서 입력한 내용은 서버에 저장되지 않습니다. 버튼을 누르면 이 기기에서 카톡 전송용 문구로만 복사되고, 이후 전달은 카카오톡 대화로만 이뤄집니다.</p>
+          <p>성함·연락처·지역·조건은 무료 비교견적 접수와 상담 목적으로만 사용하며, 접수일부터 30일 보유 후 지체 없이 파기합니다. 제3자 제공에 동의하신 경우에만 해당 직군·지역 제휴 파트너사 최대 3곳에 최소 정보를 전달하며, 매칭 시 실제 업체명을 미리 알려드립니다. 카카오톡 채널로 요청하시면 언제든 삭제·철회하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>상가 철거 원상복구는 어디까지 포함인가요?</summary>
+          <p>임대차 계약서의 원상복구 특약(철거 범위, 바닥·벽체·시설물 복구, 폐기물 처리 등)을 확인해 전달해 주시면 견적에 반영됩니다. 특약 내용을 요청사항에 적어 주세요.</p>
+        </details>
+        <details>
+          <summary>세무·기장 상담도 세무사가 직접 하나요?</summary>
+          <p>네. 세무·기장 직군은 세무사·세무법인 등 자격을 갖춘 제휴 파트너사와 연결됩니다. 상담·계약·기장 업무는 해당 세무사와 직접 진행하며, 기장료 등 비용은 상담 후 서면으로 안내받습니다.</p>
+        </details>
+        <details>
+          <summary>포장이사·인테리어도 비교견적이 되나요?</summary>
+          <p>네. 포장이사·사무실이사는 이사 규모와 평수, 부분 인테리어·도배장판은 시공 범위와 평수를 적어주시면 지역 파트너사의 견적을 비교해 드립니다.</p>
         </details>
       </div>
     </div>
@@ -396,20 +544,132 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
 
 <footer>
   <div class="wrap">
-    <p class="notice">본 채널은 직접 시공사가 아니며 지역 시공 파트너사와의 무료 비교견적 소개만 담당합니다. 실제 공사 계약·시공·하자 보수 책임은 해당 시공업체에 있습니다.</p>
+    <p class="notice">본 채널은 직접 시공·판매·세무대리 업체가 아니며, 지역 제휴 파트너사의 무료 비교견적 안내만 담당합니다. 실제 계약·시공·용역·세무대리와 하자·손해 책임은 해당 파트너사에 있습니다. 본 페이지에서는 통신판매·결제가 이루어지지 않습니다.</p>
+    <div class="f-links">
+      <button type="button" data-modal-open="modalPolicy">개인정보 처리방침</button>
+      <button type="button" data-modal-open="modalPrivacy">개인정보 수집·이용 동의</button>
+      <button type="button" data-modal-open="modalThird">제3자 제공 동의</button>
+      <a href="https://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener">카톡 채널 문의</a>
+    </div>
     <div class="biz">
       <b>오토툴즈랩</b> · 대표 권민석 · 사업자등록번호 460-02-03940<br>
-      충청북도 청주시 청원구 대성로288번길 27-21 1층
+      충청북도 청주시 청원구 대성로288번길 27-21 1층<br>
+      개인정보 보호책임자: 권민석 · 문의: 카카오톡 채널 <a href="https://pf.kakao.com/_LfxixmX/chat" target="_blank" rel="noopener" style="text-decoration:underline">@오토툴즈랩</a>
     </div>
-    <p class="copy">© 2026 오토툴즈랩. All rights reserved.</p>
+    <p class="copy">© 2026 오토툴즈랩. All rights reserved. 개인정보 처리방침 시행일 2026-12-21</p>
   </div>
 </footer>
 
 <div class="sticky-cta" aria-hidden="false">
   <a href="#quote">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.53 1.43 4.8 3.68 6.3-.16 1.1-.6 2.6-1.63 3.7 1.8-.2 3.5-.94 4.72-1.76.98.25 2.03.4 3.23.4 5.52 0 10-3.58 10-8.64C22 6.58 17.52 3 12 3z" fill="#3C1E1E"/></svg>
-    무료 견적서 카톡으로 받기
+    무료 견적 신청하기
   </a>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal" id="modalPrivacy" role="dialog" aria-modal="true" aria-labelledby="modalPrivacyTitle">
+  <div class="modal-bg" data-modal-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="modalPrivacyTitle">개인정보 수집·이용 동의 (전문)</h3>
+      <button type="button" class="modal-close" data-modal-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <h4>1. 수집하는 개인정보의 항목</h4>
+      <ul>
+        <li><b>필수:</b> 성함, 연락처(휴대폰·전화), 지역(시·도·시·군·구), 서비스 종류(직군), 상세 조건(평수·업종·규모·예산·시공 범위 등), 희망일</li>
+        <li><b>선택:</b> 요청사항(현장 상황·특이사항)</li>
+        <li><b>자동 수집:</b> 접속 IP, 브라우저 정보, 접수 시각 — 동의 사실 증적 보관 목적</li>
+      </ul>
+      <h4>2. 개인정보의 수집·이용 목적</h4>
+      <ul>
+        <li>무료 비교견적 접수 및 상담 연락</li>
+        <li>지역·직군 제휴 파트너사 매칭 및 견적 비교 안내</li>
+        <li>접수 결과 안내 및 고객 문의 응대</li>
+      </ul>
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>수집일로부터 <b>30일</b> 동안 보유하며, 기간이 지나면 지체 없이 파기합니다. 다만 정보주체가 삭제를 요청한 경우에는 즉시 파기합니다.</p>
+      <h4>4. 동의를 거부할 권리 및 불이익</h4>
+      <p>귀하는 개인정보 수집·이용에 동의하지 않을 권리가 있습니다. 동의를 거부하시는 경우 무료 비교견적 접수가 제한되며, 전화·카카오톡 채널 상담은 별도로 이용하실 수 있습니다.</p>
+      <h4>5. 파기 절차 및 방법</h4>
+      <p>전자적 파일 형태로 저장된 개인정보는 복구할 수 없는 방법으로 삭제합니다. 접수번호와 성함을 카카오톡 채널로 알려주시면 열람·정정·삭제·처리정지를 요청하실 수 있습니다.</p>
+      <h4>6. 문의처</h4>
+      <p>개인정보 보호책임자: 권민석(오토툴즈랩) · 카카오톡 채널 https://pf.kakao.com/_LfxixmX/chat</p>
+      <p class="ver">동의 버전: 2026-12-21-v1 · 시행일 2026-12-21</p>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-primary" data-modal-close>확인</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modalThird" role="dialog" aria-modal="true" aria-labelledby="modalThirdTitle">
+  <div class="modal-bg" data-modal-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="modalThirdTitle">제3자 개인정보 제공 동의 (전문)</h3>
+      <button type="button" class="modal-close" data-modal-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <h4>1. 제공받는 자</h4>
+      <p><b>해당 직군·지역의 제휴 파트너사 최대 3곳.</b> 매칭 시 실제 업체명을 사전에 알려드리고 확인받은 뒤 전달합니다.</p>
+      <h4>2. 제공 목적</h4>
+      <p>무료 비교견적 산정 및 상담 연락</p>
+      <h4>3. 제공하는 개인정보의 항목</h4>
+      <p>성함, 연락처, 지역, 서비스 종류(직군), 상세 조건(평수·업종·규모·예산·시공 범위 등), 희망일, 요청사항</p>
+      <h4>4. 제공받는 자의 보유·이용 기간</h4>
+      <p>상담 종료 후 지체 없이 파기</p>
+      <h4>5. 동의를 거부할 권리 및 불이익</h4>
+      <p>귀하는 개인정보 제3자 제공에 동의하지 않을 권리가 있습니다. 동의를 거부하시는 경우 지역 파트너사와의 무료 비교견적 연결이 제한됩니다.</p>
+      <h4>6. 동의 철회 방법</h4>
+      <p>카카오톡 채널(https://pf.kakao.com/_LfxixmX/chat)로 접수번호와 성함을 알려주시면 제공 중단 및 파기를 요청하실 수 있습니다.</p>
+      <p class="ver">동의 버전: 2026-12-21-v1 · 시행일 2026-12-21</p>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-primary" data-modal-close>확인</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modalPolicy" role="dialog" aria-modal="true" aria-labelledby="modalPolicyTitle">
+  <div class="modal-bg" data-modal-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="modalPolicyTitle">개인정보 처리방침</h3>
+      <button type="button" class="modal-close" data-modal-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>오토툴즈랩(이하 "회사")은 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 이와 관련된 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보 처리방침을 수립·공개합니다.</p>
+      <h4>제1조 (개인정보의 처리 목적)</h4>
+      <p>무료 비교견적 접수·상담, 직군·지역별 제휴 파트너사 매칭, 접수 결과 안내, 고객 문의·철회 응대</p>
+      <h4>제2조 (처리하는 개인정보의 항목 및 보유기간)</h4>
+      <ul>
+        <li>필수: 성함, 연락처, 지역, 서비스 종류, 상세 조건, 희망일</li>
+        <li>선택: 요청사항</li>
+        <li>자동 수집: 접속 IP, 브라우저 정보, 접수·동의 시각(동의 증적)</li>
+        <li>보유기간: 수집일로부터 <b>30일</b> (이후 지체 없이 파기, 삭제 요청 시 즉시 파기)</li>
+      </ul>
+      <h4>제3조 (개인정보의 제3자 제공)</h4>
+      <p>이용자가 제3자 제공에 별도로 동의한 경우에 한하여, 해당 직군·지역 제휴 파트너사 최대 3곳에 성함·연락처·지역·상세 조건·희망일·요청사항을 제공합니다. 매칭 시 실제 업체명을 사전 고지합니다. 제공받은 파트너사는 상담 종료 후 지체 없이 파기해야 합니다.</p>
+      <h4>제4조 (처리 위탁 및 국외 이전)</h4>
+      <ul>
+        <li><b>Supabase</b> (싱가포르 · 클라우드 DB/함수): 접수 데이터 저장·처리, 이전 항목은 제2조와 같으며 보유기간 30일</li>
+        <li><b>GitHub Pages</b> (미국 · 웹 호스팅): 랜딩 페이지 제공(접수 데이터 저장 없음)</li>
+        <li><b>카카오톡 채널</b> (국내 · 상담 채널): 이용자가 직접 상담 시 전송한 내용</li>
+      </ul>
+      <p>이용자는 국외 이전에 대해 거부할 수 있으나, 거부 시 온라인 접수가 제한될 수 있습니다.</p>
+      <h4>제5조 (정보주체의 권리·의무)</h4>
+      <p>이용자는 언제든지 열람·정정·삭제·처리정지·동의 철회를 요청할 수 있으며, 카카오톡 채널로 접수번호와 성함을 알려주시면 본인 확인 후 지체 없이 처리합니다. 권리 행사로 불이익을 드리지 않습니다.</p>
+      <h4>제6조 (파기 절차 및 방법)</h4>
+      <p>보유기간이 지나거나 목적이 달성된 개인정보는 매일 자동 파기(30일 초과 데이터) 및 수동 파기 절차에 따라 복구할 수 없는 방법으로 삭제합니다.</p>
+      <h4>제7조 (안전성 확보조치)</h4>
+      <p>접수 데이터베이스는 외부 비인가 접근을 전면 차단(행 수준 보안·권한 최소화)하고, 관리자 조회는 별도 API 키 인증을 거쳐서만 가능합니다. 전송 구간은 HTTPS로 암호화합니다.</p>
+      <h4>제8조 (개인정보 보호책임자 및 문의처)</h4>
+      <p>개인정보 보호책임자: 권민석(오토툴즈랩 대표) · 카카오톡 채널 https://pf.kakao.com/_LfxixmX/chat</p>
+      <p>개인정보 침해 신고·상담: 개인정보침해신고센터(국번없이 118), 개인정보분쟁조정위원회(1833-6972)</p>
+      <h4>제9조 (광고성 정보)</h4>
+      <p>회사는 접수된 연락처를 마케팅·광고성 정보 전송에 사용하지 않습니다.</p>
+      <p class="ver">시행일: 2026-12-21 · 버전 2026-12-21-v1</p>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-primary" data-modal-close>확인</button></div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -417,22 +677,77 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
 <script>
 (function () {
   var KAKAO_URL = 'https://pf.kakao.com/_LfxixmX/chat';
+  var API_URL = 'https://pepixaqmchgdjxipbxmd.supabase.co/functions/v1/quote-submit';
+  var CONSENT_VERSION = '2026-12-21-v1';
+
+  var CATS = {
+    '철거': {
+      title: '평수 / 업종', suffix: '평', ph: '예: 25평 식당, 2층',
+      hint: '평수와 업종·층수를 함께 적으면 더 정확한 견적을 받을 수 있어요.',
+      err: '평수·업종을 입력해 주세요.',
+      chips: ['10평', '20평', '30평', '50평', '100평']
+    },
+    '입주청소': {
+      title: '평수', suffix: '평', ph: '예: 24평 아파트',
+      hint: '청소할 공간의 평수와 상태(신축·이사 후 등)를 적어주세요.',
+      err: '평수를 입력해 주세요.',
+      chips: ['10평', '20평', '24평', '32평', '50평']
+    },
+    '포장이사': {
+      title: '이사 규모 / 짐양', suffix: '', ph: '예: 투룸 원룸 → 24평 아파트, 사다리차 필요',
+      hint: '출발지·도착지 규모, 짐양, 사다리차 필요 여부를 적어주세요. 예산을 함께 적으면 조건에 맞는 견적을 받기 좋아요.',
+      err: '이사 규모·짐양을 입력해 주세요.',
+      chips: ['원룸', '투룸', '24평 아파트', '32평 아파트', '사무실']
+    },
+    '인테리어·도배': {
+      title: '시공 범위 / 평수', suffix: '', ph: '예: 거실 도배+장판 18평, 예산 100만원',
+      hint: '시공할 범위(도배 전체/부분, 장판, 타일 등)와 평수, 예산을 적어주세요.',
+      err: '시공 범위와 평수를 입력해 주세요.',
+      chips: ['도배 전체', '도배 부분', '장판', '도배+장판', '상가·사무실']
+    },
+    '세무·기장': {
+      title: '업태 / 매출 규모', suffix: '', ph: '예: 온라인 쇼핑몰, 월 매출 1,000만원',
+      hint: '사업 형태(개인·법인·프리랜서), 업종, 대략적인 매출 규모를 적어주면 상담에 도움이 됩니다.',
+      err: '업태·매출 규모를 입력해 주세요.',
+      chips: ['개인사업자', '법인', '프리랜서', '창업 준비', '폐업 상담']
+    }
+  };
+
   var form = document.getElementById('quoteForm');
   var fsService = document.getElementById('fsService');
   var fsRegion = document.getElementById('fsRegion');
-  var fsPyeong = document.getElementById('fsPyeong');
+  var fsDetail = document.getElementById('fsDetail');
   var fsDate = document.getElementById('fsDate');
+  var fsCustomer = document.getElementById('fsCustomer');
+  var fsConsent = document.getElementById('fsConsent');
   var sido = document.getElementById('sido');
   var sigungu = document.getElementById('sigungu');
-  var pyeong = document.getElementById('pyeong');
+  var detail = document.getElementById('detail');
+  var detailLegend = document.getElementById('detailLegend');
+  var detailTitle = document.getElementById('detailTitle');
+  var detailSuffixWrap = document.getElementById('detailSuffixWrap');
+  var detailSuffix = document.getElementById('detailSuffix');
+  var detailChips = document.getElementById('detailChips');
+  var detailHint = document.getElementById('detailHint');
+  var detailErr = document.getElementById('detailErr');
   var dateEl = document.getElementById('date');
   var memo = document.getElementById('memo');
-  var preview = document.getElementById('preview');
-  var previewText = document.getElementById('previewText');
+  var nameEl = document.getElementById('name');
+  var phoneEl = document.getElementById('phone');
+  var customerErr = document.getElementById('customerErr');
+  var consentPrivacy = document.getElementById('consentPrivacy');
+  var consentThird = document.getElementById('consentThird');
+  var consentErr = document.getElementById('consentErr');
+  var hpWebsite = document.getElementById('hpWebsite');
   var submitBtn = document.getElementById('submitBtn');
-  var copyOnly = document.getElementById('copyOnly');
+  var submitErr = document.getElementById('submitErr');
+  var resultEl = document.getElementById('result');
+  var receiptNoEl = document.getElementById('receiptNo');
+  var resultSummary = document.getElementById('resultSummary');
+  var newRequestBtn = document.getElementById('newRequest');
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
+  var submitting = false;
 
   // today as min date (local)
   (function () {
@@ -446,68 +761,140 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
   }
-
-  // quick pyeong chips
-  document.querySelectorAll('.chip').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      pyeong.value = btn.getAttribute('data-p');
-      fsPyeong.classList.remove('invalid');
-      pyeong.classList.remove('invalid');
-    });
-  });
-
-  // live clearing of invalid state
-  [sido, sigungu].forEach(function (el) {
-    el.addEventListener('input', function () {
-      if (sido.value || sigungu.value.trim()) { fsRegion.classList.remove('invalid'); }
-    });
-  });
-  pyeong.addEventListener('input', function () { fsPyeong.classList.remove('invalid'); pyeong.classList.remove('invalid'); });
-  dateEl.addEventListener('input', function () { fsDate.classList.remove('invalid'); dateEl.classList.remove('invalid'); });
-  form.querySelectorAll('input[name="service"]').forEach(function (r) {
-    r.addEventListener('change', function () {
-      fsService.classList.remove('invalid');
-      form.querySelectorAll('.seg label').forEach(function (l) { l.classList.remove('selected'); });
-      var lab = r.closest('label'); if (lab) lab.classList.add('selected');
-    });
-  });
 
   function getService() {
     var el = form.querySelector('input[name="service"]:checked');
     return el ? el.value : '';
   }
 
+  function applyCategory(cat) {
+    var c = CATS[cat];
+    if (!c) {
+      detailTitle.textContent = '상세 조건';
+      detail.disabled = false;
+      detail.value = '';
+      detail.placeholder = '서비스 종류를 먼저 선택해 주세요';
+      detailSuffixWrap.style.display = '';
+      detailSuffix.style.display = 'none';
+      detailChips.innerHTML = '';
+      detailHint.textContent = '서비스 종류를 선택하면 맞춤 입력 안내가 표시됩니다.';
+      detailErr.textContent = '상세 조건을 입력해 주세요.';
+      return;
+    }
+    detail.disabled = false;
+    detailTitle.textContent = c.title;
+    detail.placeholder = c.ph;
+    detailErr.textContent = c.err;
+    detailHint.textContent = c.hint;
+    detailSuffixWrap.style.display = '';
+    detailSuffix.style.display = c.suffix ? '' : 'none';
+    detailSuffix.textContent = c.suffix || '';
+    detail.setAttribute('aria-label', c.title);
+    detailChips.innerHTML = '';
+    c.chips.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = v;
+      b.addEventListener('click', function () {
+        detail.value = v;
+        fsDetail.classList.remove('invalid');
+        detail.classList.remove('invalid');
+        detail.focus();
+      });
+      detailChips.appendChild(b);
+    });
+  }
+
+  // phone formatting
+  function formatPhone(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.length > 11) d = d.slice(0, 11);
+    if (d.startsWith('02')) {
+      if (d.length <= 2) return d;
+      if (d.length <= 6) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  phoneEl.addEventListener('input', function () {
+    var pos = phoneEl.selectionStart === phoneEl.value.length;
+    phoneEl.value = formatPhone(phoneEl.value);
+    if (pos) { try { phoneEl.setSelectionRange(phoneEl.value.length, phoneEl.value.length); } catch (e) {} }
+    fsCustomer.classList.remove('invalid');
+    phoneEl.classList.remove('invalid');
+    nameEl.classList.remove('invalid');
+  });
+  nameEl.addEventListener('input', function () {
+    fsCustomer.classList.remove('invalid');
+    nameEl.classList.remove('invalid');
+  });
+
+  // category change
+  form.querySelectorAll('input[name="service"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      fsService.classList.remove('invalid');
+      form.querySelectorAll('.seg label').forEach(function (l) { l.classList.remove('selected'); });
+      var lab = r.closest('label'); if (lab) lab.classList.add('selected');
+      applyCategory(r.value);
+      fsDetail.classList.remove('invalid');
+      detail.classList.remove('invalid');
+    });
+  });
+
+  // live clearing
+  [sido, sigungu].forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (sido.value && sigungu.value.trim()) fsRegion.classList.remove('invalid');
+    });
+    el.addEventListener('change', function () {
+      if (sido.value && sigungu.value.trim()) fsRegion.classList.remove('invalid');
+    });
+  });
+  detail.addEventListener('input', function () { fsDetail.classList.remove('invalid'); detail.classList.remove('invalid'); });
+  dateEl.addEventListener('input', function () { fsDate.classList.remove('invalid'); dateEl.classList.remove('invalid'); });
+  [consentPrivacy, consentThird].forEach(function (c) {
+    c.addEventListener('change', function () {
+      if (consentPrivacy.checked && consentThird.checked) fsConsent.classList.remove('invalid');
+    });
+  });
+
+  function isValidPhone(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    return /^0\d{8,10}$/.test(d);
+  }
+
   function validate() {
     var ok = true;
     var firstInvalid = null;
+    function mark(fs, el) {
+      fs.classList.add('invalid');
+      ok = false;
+      if (!firstInvalid) firstInvalid = el || fs.querySelector('input,select,textarea');
+    }
 
-    if (!getService()) {
-      fsService.classList.add('invalid');
-      ok = false; firstInvalid = firstInvalid || fsService.querySelector('input');
-    }
-    var sg = sigungu.value.trim();
-    if (!sido.value || !sg) {
-      fsRegion.classList.add('invalid');
-      ok = false; firstInvalid = firstInvalid || (sido.value ? sigungu : sido);
-    }
-    var pRaw = pyeong.value.replace(/[^0-9.]/g, '');
-    var pNum = parseFloat(pRaw);
-    if (!pRaw || !isFinite(pNum) || pNum <= 0) {
-      fsPyeong.classList.add('invalid');
-      pyeong.classList.add('invalid');
-      ok = false; firstInvalid = firstInvalid || pyeong;
-    }
+    if (!getService()) mark(fsService, form.querySelector('input[name="service"]'));
+    if (!sido.value || !sigungu.value.trim()) mark(fsRegion, sido.value ? sigungu : sido);
+    if (!detail.value.trim()) { detail.classList.add('invalid'); mark(fsDetail, detail); }
     if (dateEl.value) {
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var picked = new Date(dateEl.value + 'T00:00:00');
-      if (isNaN(picked.getTime()) || picked < today) {
-        fsDate.classList.add('invalid');
-        dateEl.classList.add('invalid');
-        ok = false; firstInvalid = firstInvalid || dateEl;
-      }
+      if (isNaN(picked.getTime()) || picked < today) { dateEl.classList.add('invalid'); mark(fsDate, dateEl); }
     }
+    if (!nameEl.value.trim() || !isValidPhone(phoneEl.value)) {
+      if (!nameEl.value.trim()) nameEl.classList.add('invalid');
+      if (!isValidPhone(phoneEl.value)) phoneEl.classList.add('invalid');
+      mark(fsCustomer, !nameEl.value.trim() ? nameEl : phoneEl);
+    }
+    if (!consentPrivacy.checked || !consentThird.checked) {
+      mark(fsConsent, consentPrivacy);
+    }
+
     if (!ok && firstInvalid) {
       try { firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
       try { firstInvalid.focus({ preventScroll: true }); } catch (e) {}
@@ -515,94 +902,138 @@ footer .copy{margin-top:12px;color:#7786a3;font-size:11.5px}
     return ok;
   }
 
-  function buildText() {
-    var svc = getService();
-    var region = sido.value + ' ' + sigungu.value.trim();
-    var p = pyeong.value.replace(/[^0-9.]/g, '');
-    var pyeongText = p ? (p + '평') : '';
-    var dateText = dateEl.value || '협의 가능';
-    var memoText = (memo.value || '').trim().replace(/\r/g, '');
-    var lines = [
-      '[견적문의]',
-      '• 서비스: ' + svc,
-      '• 지역: ' + region,
-      '• 평수: ' + pyeongText,
-      '• 희망 날짜: ' + dateText,
-      '• 특이사항: ' + (memoText || '없음')
+  function buildPayload() {
+    var sg = sigungu.value.trim();
+    return {
+      category: getService(),
+      region: (sido.value + ' ' + sg).trim(),
+      size_or_detail: detail.value.trim(),
+      hope_date: dateEl.value || null,
+      customer_name: nameEl.value.trim(),
+      customer_phone: formatPhone(phoneEl.value),
+      notes: (memo.value || '').trim(),
+      consent_privacy: consentPrivacy.checked === true,
+      consent_third_party: consentThird.checked === true,
+      consent_version: CONSENT_VERSION,
+      website: hpWebsite.value || ''
+    };
+  }
+
+  function showResult(res, payload) {
+    receiptNoEl.textContent = res.receipt_no;
+    var rows = [
+      ['서비스', payload.category],
+      ['지역', payload.region],
+      ['상세 조건', payload.size_or_detail],
+      ['희망 날짜', payload.hope_date || '협의 가능'],
+      ['신청자', payload.customer_name]
     ];
-    return lines.join('\n');
-  }
-
-  function legacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '0';
-    ta.style.left = '-9999px';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  function showPreview(text) {
-    previewText.textContent = text;
-    preview.hidden = false;
-  }
-
-  function submitHandler(navigate) {
-    if (!validate()) return;
-    var text = buildText();
-    showPreview(text);
-    copyText(text).then(function (copied) {
-      if (!copied && !navigator.clipboard) { toast('복사가 안 되면 아래 문구를 길게 눌러 복사해 주세요.'); }
-      if (navigate) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = '복사 완료! 카톡으로 이동 중…';
-        toast('견적 문의 내용이 복사되었어요. 카톡에 붙여넣어 주세요!');
-        setTimeout(function () {
-          window.location.href = KAKAO_URL;
-          setTimeout(function () {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.53 1.43 4.8 3.68 6.3-.16 1.1-.6 2.6-1.63 3.7 1.8-.2 3.5-.94 4.72-1.76.98.25 2.03.4 3.23.4 5.52 0 10-3.58 10-8.64C22 6.58 17.52 3 12 3z" fill="#3C1E1E"/></svg> 무료 견적서 카톡으로 받기';
-          }, 1500);
-        }, 700);
-      } else {
-        toast(copied ? '견적 문의 문구가 복사되었어요!' : '복사가 안 되면 아래 문구를 길게 눌러 복사해 주세요.');
-      }
+    resultSummary.innerHTML = '';
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      var s = document.createElement('span'); s.textContent = r[0];
+      var b = document.createElement('b'); b.textContent = r[1];
+      li.appendChild(s); li.appendChild(b);
+      resultSummary.appendChild(li);
     });
+    form.style.display = 'none';
+    resultEl.classList.add('show');
+    submitErr.classList.remove('show');
+    try { resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  function setSubmitError(msg) {
+    submitErr.innerHTML = '';
+    submitErr.appendChild(document.createTextNode(msg + ' '));
+    var a = document.createElement('a');
+    a.href = KAKAO_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = '카톡 채널로 문의하기 →';
+    submitErr.appendChild(a);
+    submitErr.classList.add('show');
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    submitHandler(true);
-  });
-  copyOnly.addEventListener('click', function () {
-    submitHandler(false);
-  });
-
-  // sticky CTA also triggers validation when form already in view
-  document.querySelectorAll('a[href="#quote"]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      // let the anchor scroll; nothing else needed
+    if (submitting) return;
+    submitErr.classList.remove('show');
+    if (!validate()) {
+      toast('입력하지 않았거나 동의하지 않은 항목을 확인해 주세요.');
+      return;
+    }
+    var payload = buildPayload();
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '접수 중…';
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    }).then(function (r) {
+      if (r.status === 201 && r.data && r.data.receipt_no) {
+        showResult(r.data, payload);
+        toast('접수 완료! 접수번호가 발급되었습니다.');
+      } else {
+        var code = r.data && r.data.error;
+        var msg = '접수에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+        if (code === 'rate_limited') msg = '짧은 시간에 여러 번 접수되었습니다. 잠시 후 다시 시도해 주세요.';
+        else if (code && code.indexOf('consent') === 0) msg = '필수 약관에 모두 동의해 주세요.';
+        setSubmitError(msg);
+      }
+    }).catch(function () {
+      setSubmitError('네트워크 오류로 접수하지 못했습니다.');
+    }).then(function () {
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '무료 견적 신청하기';
     });
   });
 
+  newRequestBtn.addEventListener('click', function () {
+    form.reset();
+    applyCategory('');
+    form.querySelectorAll('.seg label').forEach(function (l) { l.classList.remove('selected'); });
+    form.querySelectorAll('fieldset').forEach(function (f) { f.classList.remove('invalid'); });
+    form.querySelectorAll('.invalid').forEach(function (el) { el.classList.remove('invalid'); });
+    resultEl.classList.remove('show');
+    form.style.display = '';
+    try { form.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  });
+
+  // modals
+  var lastFocus = null;
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    lastFocus = document.activeElement;
+    m.classList.add('open');
+    document.body.classList.add('modal-open');
+    var closeBtn = m.querySelector('.modal-close');
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeModals() {
+    document.querySelectorAll('.modal.open').forEach(function (m) { m.classList.remove('open'); });
+    document.body.classList.remove('modal-open');
+    if (lastFocus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(btn.getAttribute('data-modal-open')); });
+  });
+  document.querySelectorAll('[data-modal-close]').forEach(function (btn) {
+    btn.addEventListener('click', closeModals);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
+
+  applyCategory('');
+
   // expose a small hook for automated checks
-  window.__quote = { buildText: buildText, validate: validate };
+  window.__quote = {
+    validate: validate, buildPayload: buildPayload, applyCategory: applyCategory,
+    CONSENT_VERSION: CONSENT_VERSION, API_URL: API_URL, KAKAO_URL: KAKAO_URL
+  };
 })();
 </script>
 </body>
