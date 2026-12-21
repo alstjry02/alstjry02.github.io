@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[예시 시안] 세븐데이즈 슈가링 예비 창업자 모집 — (주)비어프랜드 협업 제안용 SAMPLE</title>
+<meta name="description" content="(주)비어프랜드 · 세븐데이즈 슈가링(7days sugaring) 협업 제안용 예비 창업자 모집 페이지 예시 시안(SAMPLE). 신규 창업·샵인샵·상호변경 상담 접수 폼. 실제 모집 시 본사 공식 자료(정보공개서 등) 기준으로 확정합니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#221812">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221812'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F6EFE6'%3E7%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F6F1EA;
+  --paper-2:#FCF9F4;
+  --ink:#1C1612;
+  --ink-2:#4A4039;
+  --mute:#877A6F;
+  --line:#E3D8CB;
+  --line-2:#D3C4B4;
+  --accent:#A45A2A;
+  --accent-2:#C77B45;
+  --accent-soft:#F0E1D1;
+  --dark:#221812;
+  --dark-2:#2E211A;
+  --cream:#F6EFE6;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65;overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body.modal-open{overflow:hidden}
+body.modal-open .mcta{display:none !important}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,dl,dd,dt,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+section[id]{scroll-margin-top:132px}
+
+/* ---------- fixed top: sample banner + header ---------- */
+.topfix{position:sticky;top:0;z-index:60}
+.samplebar{
+  background:var(--dark);color:#EFE3D6;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:9px 18px;font-size:12.5px;line-height:1.5;
+  border-bottom:1px solid rgba(246,239,230,.14);
+}
+.sb-tag{
+  flex:none;display:inline-block;background:var(--accent-2);color:#1B120C;
+  font-weight:800;font-size:10.5px;letter-spacing:.12em;
+  padding:2px 8px;border-radius:999px;
+}
+.samplebar p{max-width:1000px;text-align:center}
+.hd{
+  background:rgba(246,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.hd-in{max-width:1160px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:baseline;gap:8px;letter-spacing:.04em;font-weight:800;font-size:17px;white-space:nowrap}
+.logo em{font-style:normal;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.hd nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.hd nav a{padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .15s,color .15s}
+.hd nav a:hover{color:var(--ink);border-color:var(--accent)}
+.hd-cta{
+  flex:none;background:var(--ink);color:var(--cream);font-size:13.5px;font-weight:700;
+  padding:9px 16px;border-radius:999px;letter-spacing:-.01em;transition:background .15s;
+}
+.hd-cta:hover{background:var(--accent)}
+
+/* ---------- layout helpers ---------- */
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.sec{padding:76px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+.sec-no{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);font-variant-numeric:tabular-nums}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.sec-title{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.28}
+.sec-lead{max-width:640px;color:var(--ink-2);font-size:16.5px;line-height:1.7}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 60px;position:relative;overflow:hidden}
+.hero::before{
+  content:"7DAYS";position:absolute;right:-30px;top:-18px;
+  font-size:clamp(120px,22vw,260px);font-weight:900;letter-spacing:-.06em;
+  color:rgba(164,90,42,.06);line-height:1;pointer-events:none;user-select:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.hero .eyebrow{margin-bottom:20px}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1.16;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero-lead{font-size:17px;line-height:1.72;color:var(--ink-2);max-width:540px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 24px;border-radius:12px;font-size:15.5px;font-weight:700;letter-spacing:-.015em;
+  border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,border-color .15s,color .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{background:var(--accent)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--paper-2)}
+.btn .arr{font-weight:500;transform:translateY(-1px)}
+.microcopy{font-size:12.5px;line-height:1.55;color:var(--mute)}
+
+/* dossier card */
+.dossier{
+  position:relative;background:var(--paper-2);border:1px solid var(--line-2);
+  border-radius:var(--radius);padding:28px 28px 24px;
+  box-shadow:16px 16px 0 var(--accent-soft);
+}
+.dossier-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.dossier-top span:first-child{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill-dark{background:var(--dark);color:var(--cream)}
+.dossier h2{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.dossier-sub{font-size:13px;color:var(--mute);margin:4px 0 20px;letter-spacing:.02em}
+.dossier dl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.dossier dl > div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dossier dt{flex:none;width:76px;color:var(--mute);font-weight:600}
+.dossier dd{font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.dossier dd.tbd{font-weight:500;color:var(--ink-2)}
+.dossier-note{margin-top:16px;font-size:12px;line-height:1.55;color:var(--mute)}
+
+/* meta strip */
+.metastrip{background:var(--dark-2);color:#D9CCBE;border-top:1px solid rgba(246,239,230,.08);border-bottom:1px solid rgba(246,239,230,.08)}
+.metastrip ul{max-width:1160px;margin:0 auto;padding:13px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;font-size:12.5px;font-weight:600;letter-spacing:.08em}
+.metastrip li{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.metastrip li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.about-copy p{font-size:16.5px;line-height:1.8;color:var(--ink-2);margin-bottom:16px}
+.about-copy p strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.note-line{margin-top:20px;font-size:12.5px;color:var(--mute);line-height:1.6;padding-left:14px;border-left:2px solid var(--line-2)}
+
+/* ---------- types ---------- */
+.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.type-card{
+  background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:26px 24px 22px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s;
+}
+.type-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.type-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.type-no{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent);font-variant-numeric:tabular-nums}
+.type-en{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
+.type-card h3{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.type-card p{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin-bottom:16px}
+.type-card ul{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.type-card li{font-size:13.5px;color:var(--ink-2);padding-left:14px;position:relative;line-height:1.55}
+.type-card li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
+.type-pick{
+  margin-top:auto;background:none;border:none;padding:0;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:13.5px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--accent);padding-bottom:2px;
+}
+.type-pick:hover{color:var(--accent)}
+
+/* ---------- cost (dark) ---------- */
+.cost{background:var(--dark);color:var(--cream);border-top:none !important;border-bottom:none !important}
+.cost .eyebrow{color:var(--accent-2)}
+.cost .eyebrow::before{background:var(--accent-2)}
+.cost h2{font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.32;margin:14px 0 18px}
+.cost-lead{max-width:660px;font-size:16px;line-height:1.75;color:#D3C5B7;margin-bottom:40px}
+.cost-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(246,239,230,.14);border:1px solid rgba(246,239,230,.14);border-radius:var(--radius);overflow:hidden}
+.cost-cell{background:var(--dark);padding:24px 22px}
+.cost-cell span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent-2);margin-bottom:10px;text-transform:uppercase}
+.cost-cell strong{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;color:var(--cream)}
+.cost-cell p{font-size:13.5px;line-height:1.6;color:#B5A696}
+.cost-foot{margin-top:22px;font-size:12.5px;line-height:1.65;color:#9C8D7E}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{padding-top:18px;border-top:1.5px solid var(--ink);position:relative}
+.step-no{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:12px}
+.step h3{font-size:18px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+.step p{font-size:14px;line-height:1.65;color:var(--ink-2)}
+
+/* ---------- apply ---------- */
+.apply{background:var(--paper-2);border-top:1px solid var(--line)}
+.apply-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.apply-intro{position:sticky;top:150px}
+.apply-intro h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:12px 0 16px}
+.apply-intro p{font-size:15.5px;line-height:1.75;color:var(--ink-2);margin-bottom:14px}
+.apply-points{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.apply-points li{display:flex;gap:10px;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.apply-points li::before{content:"—";color:var(--accent);font-weight:700;flex:none}
+.form-card{background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:32px 30px 28px;box-shadow:0 10px 30px rgba(28,22,18,.05)}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.form-head h3{font-size:19px;font-weight:800;letter-spacing:-.025em}
+.form-head span{font-size:11.5px;color:var(--mute);flex:none}
+.field{margin-bottom:18px}
+.field label, .field .flabel{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.req{color:var(--accent);margin-left:2px}
+.opt{font-size:11.5px;font-weight:500;color:var(--mute);margin-left:5px}
+.field input[type=text], .field input[type=tel], .field select, .field textarea{
+  width:100%;background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;
+  padding:13px 14px;font-size:15px;line-height:1.4;outline:none;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+  appearance:none;-webkit-appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A4039' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+}
+.field textarea{min-height:92px;resize:vertical}
+.field input::placeholder, .field textarea::placeholder{color:#B0A398}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(164,90,42,.12)}
+.field input:invalid:not(:placeholder-shown), .field select:invalid{border-color:#C85C4A}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{position:relative;display:block;margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 10px;
+  border:1px solid var(--line-2);border-radius:10px;background:var(--paper-2);
+  font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.3;transition:all .15s;
+}
+.seg input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.seg input:focus-visible + span{box-shadow:0 0 0 3px rgba(164,90,42,.25)}
+.consent{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:16px 16px 12px;margin-bottom:18px}
+.consent-row{display:flex;align-items:flex-start;gap:10px}
+.consent-row input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
+.consent-row label{font-size:13.5px;font-weight:700;line-height:1.5;cursor:pointer}
+.consent details{margin:8px 0 0 28px;font-size:12.5px;color:var(--mute);line-height:1.6}
+.consent summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+.consent details p{margin-top:8px}
+.submit-btn{width:100%;padding:17px 20px;font-size:16px}
+.form-foot{margin-top:12px;font-size:12px;line-height:1.55;color:var(--mute);text-align:center}
+
+/* ---------- footer ---------- */
+.ft{background:var(--dark);color:#D3C5B7;padding:56px 0 40px}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid rgba(246,239,230,.14)}
+.ft-brand strong{display:block;font-size:20px;font-weight:800;letter-spacing:.03em;color:var(--cream);margin-bottom:4px}
+.ft-brand span{font-size:12.5px;color:#9C8D7E}
+.ft-meta{font-size:12.5px;line-height:1.7;color:#9C8D7E;text-align:right}
+.ft-notice{
+  margin:26px 0 24px;padding:16px 18px;border-left:2px solid var(--accent-2);
+  background:rgba(246,239,230,.05);border-radius:0 10px 10px 0;
+  font-size:13px;line-height:1.7;color:#E6D9CB;
+}
+.ft-notice b{color:var(--cream);font-weight:700;margin-right:6px}
+.ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#8B7C6E}
+
+/* ---------- mobile sticky CTA ---------- */
+.mcta{display:none}
+
+/* ---------- modal ---------- */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-bg{position:absolute;inset:0;background:rgba(23,16,11,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-card{
+  position:relative;width:100%;max-width:430px;background:var(--paper-2);
+  border-radius:18px;padding:28px 26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:pop .18s ease-out;
+}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-card h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:14px 0 10px}
+.modal-card > p{font-size:15px;line-height:1.7;color:var(--ink-2)}
+.modal-sum{margin:18px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:6px}
+.modal-sum div{display:flex;gap:12px;font-size:13px}
+.modal-sum dt{flex:none;width:76px;color:var(--mute);font-weight:600}
+.modal-sum dd{font-weight:600;color:var(--ink)}
+.modal-card .btn{width:100%}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid,.about-grid,.apply-grid{grid-template-columns:1fr;gap:36px}
+  .apply-intro{position:static}
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .hd nav{display:none}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  section[id]{scroll-margin-top:122px}
+  .samplebar{padding:8px 12px;font-size:11px;line-height:1.5;gap:7px;align-items:flex-start}
+  .sb-tag{margin-top:1px;font-size:9.5px;padding:1px 6px;letter-spacing:.08em}
+  .samplebar p{text-align:left}
+  .hd-in{height:54px;padding:0 18px}
+  .logo{font-size:15.5px}
+  .logo em{display:none}
+  .hd-cta{padding:8px 14px;font-size:13px}
+  .wrap{padding:0 18px}
+  .sec{padding:52px 0}
+  .hero{padding:40px 0 44px}
+  .hero h1{font-size:clamp(32px,9.2vw,42px);margin-bottom:18px}
+  .hero-lead{font-size:15.5px;margin-bottom:24px}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{flex:1 1 auto;padding:15px 18px;font-size:15px}
+  .dossier{padding:22px 20px 18px;box-shadow:10px 10px 0 var(--accent-soft)}
+  .dossier h2{font-size:23px}
+  .metastrip ul{padding:11px 18px;font-size:11.5px;gap:8px 18px;justify-content:flex-start}
+  .sec-title{font-size:24px}
+  .sec-lead{font-size:15px}
+  .sec-head{margin-bottom:24px}
+  .about-copy p{font-size:15px}
+  .types-grid{grid-template-columns:1fr;gap:12px}
+  .type-card{padding:22px 20px 18px}
+  .cost h2{font-size:26px}
+  .cost-lead{font-size:15px;margin-bottom:28px}
+  .cost-cells{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{padding:16px 0 16px 0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:1.5px solid var(--ink)}
+  .step{display:grid;grid-template-columns:70px 1fr;column-gap:8px}
+  .step-no{grid-row:1/3;margin:2px 0 0;white-space:nowrap}
+  .step h3{margin-bottom:4px;font-size:17px}
+  .form-card{padding:22px 18px 20px;border-radius:16px}
+  .row2{grid-template-columns:1fr;gap:0}
+  .seg{grid-template-columns:1fr;}
+  .seg span{min-height:46px}
+  .ft{padding:44px 0 30px}
+  .ft-meta{text-align:left}
+  .mcta{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(252,249,244,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .mcta a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--ink);color:var(--cream);border-radius:12px;padding:15px 16px;
+    font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .mcta a span{font-weight:500}
+  .modal-card{padding:24px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="topfix">
+  <div class="samplebar" role="note" aria-label="예시 시안 안내">
+    <span class="sb-tag">SAMPLE</span>
+    <p>본 페이지는 (주)비어프랜드 협업 제안용 예시 시안(SAMPLE)입니다. 실제 모집 시 본사 공식 자료(정보공개서 등)에 맞춰 문구·이미지·조건을 수정해 사용합니다.</p>
+  </div>
+  <header class="hd">
+    <div class="hd-in">
+      <a class="logo" href="#top">7DAYS SUGARING <em>세븐데이즈 슈가링</em></a>
+      <nav aria-label="주요 메뉴">
+        <a href="#about">브랜드</a>
+        <a href="#types">창업 형태</a>
+        <a href="#cost">비용·조건</a>
+        <a href="#process">진행 절차</a>
+      </nav>
+      <a class="hd-cta" href="#apply">상담 신청</a>
+    </div>
+  </header>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Franchise 상담 · (주)비어프랜드</span>
+          <h1 id="heroTitle">슈가링 왁싱샵 창업,<br><em>세븐데이즈</em>와 함께</h1>
+          <p class="hero-lead">신규 창업부터 샵인샵, 상호변경까지. 세븐데이즈 슈가링 예비 창업자 상담을 받습니다. 희망 지역과 가용 예산, 창업 시기를 남겨 주시면 1차 확인 후 본사 담당자에게 연결해 드립니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-dark" href="#apply">상담 신청서 작성 <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="#types">창업 형태 보기</a>
+          </div>
+          <p class="microcopy">※ 본 페이지는 협업 제안용 예시 시안입니다. 실제 모집 조건은 본사 공식 자료(정보공개서 등) 기준으로 확정됩니다.</p>
+        </div>
+
+        <aside class="dossier" aria-label="브랜드 요약 카드">
+          <div class="dossier-top">
+            <span>FRANCHISE BRIEF</span>
+            <span class="pill">SAMPLE</span>
+          </div>
+          <h2>세븐데이즈 슈가링</h2>
+          <p class="dossier-sub">7days sugaring · (주)비어프랜드</p>
+          <dl>
+            <div><dt>업종</dt><dd>슈가링 왁싱샵</dd></div>
+            <div><dt>창업 형태</dt><dd>신규 창업 · 샵인샵 · 상호변경</dd></div>
+            <div><dt>상담 대상</dt><dd>예비 창업자 · 기존 왁싱·뷰티 매장 운영자</dd></div>
+            <div><dt>창업 비용</dt><dd class="tbd">본사 공식 안내서 기준 반영 예정</dd></div>
+            <div><dt>지역 조건</dt><dd class="tbd">접수된 희망 지역 기준으로 안내</dd></div>
+          </dl>
+          <p class="dossier-note">예상 매출·수익 등 검증되지 않은 수치는 표시하지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="metastrip" aria-hidden="true">
+    <ul>
+      <li>SUGARING WAXING</li>
+      <li>신규 창업</li>
+      <li>샵인샵</li>
+      <li>상호변경 · 업종전환</li>
+      <li>예비 창업자 상담 접수</li>
+    </ul>
+  </div>
+
+  <!-- 01 ABOUT -->
+  <section class="sec" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="sec-head">
+          <span class="sec-no">01 — BRAND</span>
+          <h2 class="sec-title" id="aboutTitle">세븐데이즈 슈가링은</h2>
+        </div>
+        <div class="about-copy">
+          <p><strong>세븐데이즈 슈가링(7days sugaring)</strong>은 (주)비어프랜드가 운영하는 슈가링 왁싱샵 브랜드입니다. 슈가링 방식으로 제모 관리를 하는 왁싱샵이며, 예비 창업자를 대상으로 창업 상담을 진행합니다.</p>
+          <p>새로운 자리에서 여는 <strong>신규 창업</strong>, 운영 중인 매장 안에 브랜드를 더하는 <strong>샵인샵</strong>, 운영 중인 왁싱·뷰티 매장을 전환하는 <strong>상호변경(업종전환)</strong>까지 세 가지 창업 형태를 상담할 수 있습니다.</p>
+          <div class="chips">
+            <span class="chip">슈가링 왁싱</span>
+            <span class="chip">신규 창업</span>
+            <span class="chip">샵인샵</span>
+            <span class="chip">상호변경 · 업종전환</span>
+          </div>
+          <p class="note-line">브랜드 소개 문구와 세부 운영 조건은 실제 모집 시 본사 공식 자료(정보공개서 등) 기준으로 확정·반영됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 TYPES -->
+  <section class="sec" id="types" aria-labelledby="typesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 — STARTING POINT</span>
+        <h2 class="sec-title" id="typesTitle">세 가지 창업 형태</h2>
+        <p class="sec-lead">지금 서 있는 자리에 맞는 창업 형태를 고르고, 같은 형태로 상담을 신청해 보세요. 세부 조건은 매장 상태와 본사 공식 안내서를 기준으로 안내됩니다.</p>
+      </div>
+
+      <div class="types-grid">
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">01</span><span class="type-en">NEW STORE</span></div>
+          <h3>신규 창업</h3>
+          <p>새로운 자리에서 세븐데이즈 슈가링 이름으로 매장을 엽니다. 상권과 점포 조건은 상담 과정에서 함께 확인합니다.</p>
+          <ul>
+            <li>첫 매장 창업을 준비하는 예비 창업자</li>
+            <li>왁싱샵 창업을 처음 상담해 보는 분</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="신규 창업">이 형태로 상담 신청 →</button>
+        </article>
+
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">02</span><span class="type-en">SHOP IN SHOP</span></div>
+          <h3>샵인샵</h3>
+          <p>운영 중인 매장의 공간 일부에 세븐데이즈 슈가링을 더합니다. 기존 매장 운영은 그대로 두고 브랜드를 보태는 방식입니다.</p>
+          <ul>
+            <li>왁싱·뷰티 매장을 이미 운영 중인 원장님</li>
+            <li>기존 공간을 활용해 메뉴를 넓히려는 분</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="샵인샵">이 형태로 상담 신청 →</button>
+        </article>
+
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">03</span><span class="type-en">REBRANDING</span></div>
+          <h3>상호변경 · 업종전환</h3>
+          <p>운영 중인 왁싱·뷰티 매장을 세븐데이즈 슈가링으로 전환합니다. 지금의 자리에서 간판과 운영 방식을 바꿔 새로 시작합니다.</p>
+          <ul>
+            <li>운영 중인 왁싱샵을 브랜드로 전환하려는 분</li>
+            <li>에스테틱·피부관리샵의 업종전환을 검토하는 분</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="상호변경·업종전환">이 형태로 상담 신청 →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 COST -->
+  <section class="sec cost" id="cost" aria-labelledby="costTitle">
+    <div class="wrap">
+      <span class="eyebrow">03 — COST &amp; CONDITIONS</span>
+      <h2 id="costTitle">창업 비용·지역별 개설 조건은<br>본사 공식 안내서 기준으로 반영됩니다</h2>
+      <p class="cost-lead">공정거래위원회에 등록된 정보공개서 기준의 가맹점사업자 부담금, 지역별 개설 조건, 진행 중인 프로모션 등은 본사 공식 안내서가 확정되는 대로 이 영역에 그대로 반영합니다.</p>
+      <div class="cost-cells">
+        <div class="cost-cell">
+          <span>Fee</span>
+          <strong>가맹점사업자 부담금</strong>
+          <p>가맹비·교육비·보증금 등은 정보공개서 기준으로 반영 예정</p>
+        </div>
+        <div class="cost-cell">
+          <span>Area</span>
+          <strong>지역별 개설 조건</strong>
+          <p>희망 지역 접수 후 본사 공식 안내서 기준으로 안내</p>
+        </div>
+        <div class="cost-cell">
+          <span>Revenue</span>
+          <strong>예상 매출·수익</strong>
+          <p>검증된 자료 확인 전까지 표시하지 않음</p>
+        </div>
+      </div>
+      <p class="cost-foot">※ 본 페이지는 가맹사업법상 허위·과장 광고를 하지 않기 위해 확인되지 않은 예상 월매출·순수익·수익률 수치를 일절 표시하지 않습니다. 실제 모집 시에도 본사 공식 자료와 정보공개서 기준으로 내용을 확정합니다.</p>
+    </div>
+  </section>
+
+  <!-- 04 PROCESS -->
+  <section class="sec" id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 — PROCESS</span>
+        <h2 class="sec-title" id="processTitle">상담 진행 절차</h2>
+        <p class="sec-lead">신청서를 남겨 주시면 아래 순서로 진행됩니다. 상담이 가능한 분만 본사 담당자에게 연결합니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-no">STEP 01</span>
+          <h3>상담 신청</h3>
+          <p>희망 지역·가용 예산 구간·창업 희망 시기·창업 형태를 신청서에 남겨 주세요.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">STEP 02</span>
+          <h3>사전 확인</h3>
+          <p>접수 내용을 바탕으로 1차 스크리닝 후 상담 가능 여부를 확인합니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">STEP 03</span>
+          <h3>본사 연결</h3>
+          <p>상담이 가능한 분은 본사 담당자에게 연결해 드립니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">STEP 04</span>
+          <h3>공식 안내·상담</h3>
+          <p>창업 비용과 조건은 본사 공식 자료(정보공개서 등) 기준으로 안내합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 APPLY -->
+  <section class="sec apply" id="apply" aria-labelledby="applyTitle">
+    <div class="wrap">
+      <div class="apply-grid">
+        <div class="apply-intro">
+          <span class="sec-no">05 — APPLY</span>
+          <h2 id="applyTitle">예비 창업자<br>사전 스크리닝 신청</h2>
+          <p>아래 항목은 본사 연결 전 1차 확인을 위한 내용입니다. 허위로 기재하지 말아 주시고, 아직 정해지지 않은 항목은 ‘미정’을 선택해 주세요.</p>
+          <ul class="apply-points">
+            <li>이름·연락처·희망 지역·가용 예산 구간·창업 희망 시기·창업 형태를 입력합니다.</li>
+            <li>개인정보 수집·이용 동의 후 신청서를 제출합니다.</li>
+            <li>실제 운영 시 제출 즉시 본사 담당자와 오토툴즈랩 알림으로 연결됩니다.</li>
+          </ul>
+          <p class="note-line">현재는 예시 시안 단계로, 제출 버튼을 눌러도 외부로 전송되지 않습니다.</p>
+        </div>
+
+        <form class="form-card" id="applyForm" novalidate aria-label="상담 신청서">
+          <div class="form-head">
+            <h3>상담 신청서</h3>
+            <span>SAMPLE · 전송되지 않음</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="fName">이름 <span class="req">*</span></label>
+              <input type="text" id="fName" name="name" placeholder="홍길동" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fPhone">연락처 <span class="req">*</span></label>
+              <input type="tel" id="fPhone" name="phone" placeholder="010-0000-0000" required autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fArea">희망 지역 <span class="req">*</span></label>
+            <input type="text" id="fArea" name="area" placeholder="예: 서울 마포구, 경기 수원시" required>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="fBudget">가용 예산 구간 <span class="req">*</span></label>
+              <select id="fBudget" name="budget" required>
+                <option value="" selected disabled>선택해 주세요</option>
+                <option>아직 미정</option>
+                <option>2,000만 원 미만</option>
+                <option>2,000만 ~ 3,000만 원</option>
+                <option>3,000만 ~ 4,000만 원</option>
+                <option>4,000만 ~ 5,000만 원</option>
+                <option>5,000만 원 이상</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fWhen">창업 희망 시기 <span class="req">*</span></label>
+              <select id="fWhen" name="when" required>
+                <option value="" selected disabled>선택해 주세요</option>
+                <option>3개월 이내</option>
+                <option>3~6개월</option>
+                <option>6개월~1년</option>
+                <option>1년 이상</option>
+                <option>아직 미정</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">창업 형태 <span class="req">*</span></span>
+            <div class="seg" role="radiogroup" aria-label="창업 형태">
+              <label><input type="radio" name="type" value="신규 창업" required><span>신규 창업</span></label>
+              <label><input type="radio" name="type" value="샵인샵"><span>샵인샵</span></label>
+              <label><input type="radio" name="type" value="상호변경·업종전환"><span>상호변경 · 업종전환</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fMsg">추가로 궁금한 점 <span class="opt">선택</span></label>
+            <textarea id="fMsg" name="msg" placeholder="예: 매장 면적, 오픈 준비 기간 등 궁금한 점을 자유롭게 남겨 주세요."></textarea>
+          </div>
+
+          <div class="consent">
+            <div class="consent-row">
+              <input type="checkbox" id="fConsent" name="consent" required>
+              <label for="fConsent">[필수] 개인정보 수집·이용에 동의합니다.</label>
+            </div>
+            <details>
+              <summary>수집·이용 내역 보기</summary>
+              <p>· 수집 항목: 이름, 연락처, 희망 지역, 가용 예산 구간, 창업 희망 시기, 창업 형태<br>· 수집·이용 목적: 가맹 상담 사전 스크리닝 및 본사 연결<br>· 보유 기간: 상담 목적 달성 후 지체 없이 파기<br>※ 위 내역은 예시 시안 문구이며, 실제 운영 시 본사 개인정보처리방침 기준으로 확정됩니다.</p>
+            </details>
+          </div>
+
+          <button class="btn btn-dark submit-btn" type="submit">상담 신청서 제출</button>
+          <p class="form-foot">시안 단계에서는 실제 서버로 전송되지 않으며, 제출 시 안내 팝업만 표시됩니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <strong>7DAYS SUGARING</strong>
+        <span>세븐데이즈 슈가링 · (주)비어프랜드</span>
+      </div>
+      <p class="ft-meta">협업 제안용 예시 시안 (SAMPLE)<br>본 시안 제작: 오토툴즈랩</p>
+    </div>
+    <p class="ft-notice"><b>안내</b>본 페이지는 (주)비어프랜드 협업 제안용 예시 시안(SAMPLE)입니다. 실제 모집 시 본사 공식 자료(정보공개서 등)에 맞춰 문구·이미지·조건을 수정해 사용합니다.</p>
+    <div class="ft-bottom">
+      <span>© 2026 7days sugaring · sample page</span>
+      <span>가맹사업법상 허위·과장 수익 수치 미표기</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta"><a href="#apply">상담 신청서 작성 <span>→</span></a></div>
+
+<!-- MODAL -->
+<div class="modal" id="applyModal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <span class="pill pill-dark">SAMPLE</span>
+    <h3 id="mTitle">예시 시안입니다</h3>
+    <p>예시 시안입니다. 실제 운영 시 본사 담당자·오토툴즈랩 알림으로 즉시 연결됩니다.</p>
+    <dl class="modal-sum" id="modalSum"></dl>
+    <button class="btn btn-dark" type="button" data-close>확인</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('applyForm');
+  var modal = document.getElementById('applyModal');
+  var sum = document.getElementById('modalSum');
+  var lastFocus = null;
+
+  // type cards -> select radio & scroll to form
+  document.querySelectorAll('.type-pick').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-type');
+      var radio = form.querySelector('input[name="type"][value="'+val+'"]');
+      if (radio) radio.checked = true;
+      document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){ document.getElementById('fName').focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var btn = modal.querySelector('button[data-close]');
+    if (btn) btn.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var fd = new FormData(form);
+    function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+    var rows = [
+      ['희망 지역', fd.get('area')],
+      ['가용 예산', fd.get('budget')],
+      ['창업 시기', fd.get('when')],
+      ['창업 형태', fd.get('type')]
+    ];
+    sum.innerHTML = rows.map(function(r){ return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('');
+    openModal();
+  });
+})();
+</script>
+</body>
+</html>
