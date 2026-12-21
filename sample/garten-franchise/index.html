@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[예시 시안] 가르텐비어 예비 창업자 모집 — (주)비어프랜드 협업 제안용 SAMPLE</title>
+<meta name="description" content="(주)비어프랜드 · 가르텐비어(GARTEN BEER) 예비 창업자 모집 페이지 예시 시안(SAMPLE). 독일식 생맥주 호프 프랜차이즈, 템프키퍼(TempKeeper) 1℃ 냉각 테이블, 인테리어 강요 없음, 신규 창업·업종변경·샵인샵·배달전문 및 치킨퐁237 병행 안내. 사전 스크리닝 신청 폼. 실제 운영 시 본사 공식 자료·정보공개서 기준으로 확정 적용됩니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16110C">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316110C'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23D99A3D'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F5EFE4;
+  --paper-2:#FBF8F2;
+  --ink:#18130E;
+  --ink-2:#4B4035;
+  --mute:#8A7B6B;
+  --line:#E3D7C5;
+  --line-2:#D2C1AA;
+  --accent:#A25E1C;
+  --accent-2:#D99A3D;
+  --accent-soft:#EFE1C8;
+  --dark:#16110C;
+  --dark-2:#221A12;
+  --cream:#F7F0E2;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.65;overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body.modal-open{overflow:hidden}
+body.modal-open .mcta{display:none !important}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,dl,dd,dt,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+section[id]{scroll-margin-top:132px}
+
+/* ---------- fixed top: sample banner + header ---------- */
+.topfix{position:sticky;top:0;z-index:60}
+.samplebar{
+  background:var(--dark);color:#EFE3D2;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:9px 18px;font-size:12.5px;line-height:1.5;
+  border-bottom:1px solid rgba(247,240,226,.14);
+}
+.sb-tag{
+  flex:none;display:inline-block;background:var(--accent-2);color:#1B1208;
+  font-weight:800;font-size:10.5px;letter-spacing:.12em;
+  padding:2px 8px;border-radius:999px;
+}
+.samplebar p{max-width:1000px;text-align:center}
+.hd{
+  background:rgba(245,239,228,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.hd-in{max-width:1160px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:baseline;gap:8px;letter-spacing:.04em;font-weight:800;font-size:17px;white-space:nowrap}
+.logo em{font-style:normal;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.hd nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.hd nav a{padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .15s,color .15s}
+.hd nav a:hover{color:var(--ink);border-color:var(--accent)}
+.hd-cta{
+  flex:none;background:var(--ink);color:var(--cream);font-size:13.5px;font-weight:700;
+  padding:9px 16px;border-radius:999px;letter-spacing:-.01em;transition:background .15s;
+}
+.hd-cta:hover{background:var(--accent)}
+
+/* ---------- layout helpers ---------- */
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.sec{padding:76px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+.sec-no{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);font-variant-numeric:tabular-nums}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.sec-title{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.28}
+.sec-lead{max-width:660px;color:var(--ink-2);font-size:16.5px;line-height:1.7}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 60px;position:relative;overflow:hidden}
+.hero::before{
+  content:"GARTEN";position:absolute;right:-30px;top:-18px;
+  font-size:clamp(110px,21vw,250px);font-weight:900;letter-spacing:-.06em;
+  color:rgba(162,94,28,.06);line-height:1;pointer-events:none;user-select:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+.hero .eyebrow{margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.1vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1.17;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero-lead{font-size:17px;line-height:1.72;color:var(--ink-2);max-width:560px;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 24px;border-radius:12px;font-size:15.5px;font-weight:700;letter-spacing:-.015em;
+  border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,border-color .15s,color .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.btn-dark:hover{background:var(--accent)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--paper-2)}
+.btn .arr{font-weight:500;transform:translateY(-1px)}
+.microcopy{font-size:12.5px;line-height:1.55;color:var(--mute)}
+
+/* dossier card */
+.dossier{
+  position:relative;background:var(--paper-2);border:1px solid var(--line-2);
+  border-radius:var(--radius);padding:28px 28px 24px;
+  box-shadow:16px 16px 0 var(--accent-soft);
+}
+.dossier-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.dossier-top span:first-child{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill-dark{background:var(--dark);color:var(--cream)}
+.dossier h2{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.dossier-sub{font-size:13px;color:var(--mute);margin:4px 0 20px;letter-spacing:.02em}
+.dossier dl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.dossier dl > div{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.dossier dt{flex:none;width:78px;color:var(--mute);font-weight:600}
+.dossier dd{font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.dossier dd.tbd{font-weight:500;color:var(--ink-2)}
+.dossier-note{margin-top:16px;font-size:12px;line-height:1.55;color:var(--mute)}
+
+/* meta strip */
+.metastrip{background:var(--dark-2);color:#D9CCBA;border-top:1px solid rgba(247,240,226,.08);border-bottom:1px solid rgba(247,240,226,.08)}
+.metastrip ul{max-width:1160px;margin:0 auto;padding:13px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;font-size:12.5px;font-weight:600;letter-spacing:.08em}
+.metastrip li{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.metastrip li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.about-copy p{font-size:16.5px;line-height:1.8;color:var(--ink-2);margin-bottom:16px}
+.about-copy p strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.note-line{margin-top:20px;font-size:12.5px;color:var(--mute);line-height:1.6;padding-left:14px;border-left:2px solid var(--line-2)}
+
+/* ---------- why (dark) ---------- */
+.why{background:var(--dark);color:var(--cream);border-top:none !important;border-bottom:none !important;position:relative;overflow:hidden}
+.why::before{
+  content:"1℃";position:absolute;left:-20px;bottom:-90px;
+  font-size:clamp(180px,30vw,360px);font-weight:900;letter-spacing:-.06em;
+  color:rgba(217,154,61,.05);line-height:1;pointer-events:none;user-select:none;
+}
+.why .wrap{position:relative}
+.why .eyebrow{color:var(--accent-2)}
+.why .eyebrow::before{background:var(--accent-2)}
+.why h2{font-size:clamp(26px,3.6vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:14px 0 16px}
+.why-lead{max-width:660px;font-size:16px;line-height:1.75;color:#D3C5B3;margin-bottom:40px}
+.tk-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;margin-bottom:40px}
+.tk-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent-2);text-transform:uppercase;margin-bottom:14px}
+.tk-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
+.tk-copy h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.3;margin-bottom:14px}
+.tk-copy p{font-size:15.5px;line-height:1.8;color:#D3C5B3;margin-bottom:14px}
+.tk-copy p strong{color:var(--cream);font-weight:700}
+.tk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.tk-chip{font-size:12.5px;font-weight:600;padding:6px 13px;border:1px solid rgba(247,240,226,.22);border-radius:999px;color:#EBDDC9;background:rgba(247,240,226,.04)}
+.tk-foot{font-size:12px;line-height:1.6;color:#9C8D7B}
+.tk-panel{
+  background:linear-gradient(155deg,#2A2017 0%,#1C1510 100%);
+  border:1px solid rgba(217,154,61,.34);border-radius:20px;
+  padding:30px 24px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.tk-ring{
+  width:186px;height:186px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(217,154,61,.5);
+  background:radial-gradient(circle at 50% 35%,rgba(217,154,61,.22) 0%,rgba(217,154,61,.05) 55%,rgba(217,154,61,0) 72%);
+  box-shadow:inset 0 0 0 9px rgba(217,154,61,.07),0 0 44px rgba(217,154,61,.14);
+  margin-bottom:18px;
+}
+.tk-temp{font-size:68px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
+.tk-temp small{font-size:28px;font-weight:700;color:var(--accent-2);margin-left:2px;vertical-align:top;letter-spacing:0}
+.tk-cap{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--accent-2);margin-top:8px;text-transform:uppercase}
+.tk-panel strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--cream);margin-bottom:6px}
+.tk-panel span.tk-desc{font-size:13px;line-height:1.65;color:#B3A492;max-width:280px}
+.why-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card{background:rgba(247,240,226,.045);border:1px solid rgba(247,240,226,.13);border-radius:var(--radius);padding:24px 22px}
+.why-card .wc-no{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--accent-2);margin-bottom:12px}
+.why-card h3{font-size:18.5px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px;color:var(--cream)}
+.why-card p{font-size:14px;line-height:1.7;color:#B9AA98}
+.why-card p strong{color:var(--cream);font-weight:700}
+
+/* ---------- types ---------- */
+.types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.type-card{
+  background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:26px 24px 22px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s;
+}
+.type-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.type-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.type-no{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent);font-variant-numeric:tabular-nums}
+.type-en{font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--mute)}
+.type-card h3{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.type-card p{font-size:14.5px;line-height:1.7;color:var(--ink-2);margin-bottom:16px}
+.type-card ul{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.type-card li{font-size:13.5px;color:var(--ink-2);padding-left:14px;position:relative;line-height:1.55}
+.type-card li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent-2)}
+.type-pick{
+  margin-top:auto;background:none;border:none;padding:0 0 2px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:13.5px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--accent);
+}
+.type-pick:hover{color:var(--accent)}
+
+/* chickenpong option banner */
+.option-banner{
+  margin-top:18px;background:var(--accent-soft);border:1px solid var(--line-2);border-radius:var(--radius);
+  padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:20px 32px;align-items:center;
+}
+.option-banner .ob-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#1B1208;background:var(--accent-2);padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.option-banner h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+.option-banner p{font-size:14px;line-height:1.7;color:var(--ink-2);max-width:700px}
+.option-banner .btn{white-space:nowrap}
+
+/* ---------- benefit ---------- */
+.benefit{background:var(--paper-2)}
+.benefit-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.benefit-card{
+  position:relative;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff;
+  padding:28px 26px 24px;overflow:hidden;
+}
+.benefit-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent-2)}
+.benefit-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.benefit-top strong{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.benefit-area{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em;flex:none}
+.benefit-amount{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.benefit-amount b{font-size:clamp(32px,4.4vw,46px);font-weight:900;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.benefit-amount span{font-size:17px;font-weight:800;color:var(--ink)}
+.benefit-card p{font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.benefit-tag{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.benefit-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:22px}
+.benefit-note{background:var(--paper-2);padding:20px 20px}
+.benefit-note span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:8px;text-transform:uppercase}
+.benefit-note strong{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.benefit-note p{font-size:13px;line-height:1.6;color:var(--ink-2)}
+.benefit-foot{margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--mute)}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{padding-top:18px;border-top:1.5px solid var(--ink);position:relative}
+.step-no{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:12px}
+.step h3{font-size:18px;font-weight:800;letter-spacing:-.025em;margin-bottom:8px}
+.step p{font-size:14px;line-height:1.65;color:var(--ink-2)}
+
+/* ---------- apply ---------- */
+.apply{background:var(--paper-2);border-top:1px solid var(--line)}
+.apply-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.apply-intro{position:sticky;top:150px}
+.apply-intro h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.3;margin:12px 0 16px}
+.apply-intro p{font-size:15.5px;line-height:1.75;color:var(--ink-2);margin-bottom:14px}
+.apply-points{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.apply-points li{display:flex;gap:10px;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.apply-points li::before{content:"—";color:var(--accent);font-weight:700;flex:none}
+.form-card{background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:32px 30px 28px;box-shadow:0 10px 30px rgba(24,19,14,.05)}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.form-head h3{font-size:19px;font-weight:800;letter-spacing:-.025em}
+.form-head span{font-size:11.5px;color:var(--mute);flex:none}
+.field{margin-bottom:18px}
+.field label, .field .flabel{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.req{color:var(--accent);margin-left:2px}
+.opt{font-size:11.5px;font-weight:500;color:var(--mute);margin-left:5px}
+.field input[type=text], .field input[type=tel], .field select, .field textarea{
+  width:100%;background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;
+  padding:13px 14px;font-size:15px;line-height:1.4;outline:none;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+  appearance:none;-webkit-appearance:none;
+}
+.field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234B4035' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
+}
+.field textarea{min-height:92px;resize:vertical}
+.field input::placeholder, .field textarea::placeholder{color:#B3A595}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(162,94,28,.12)}
+.field input:user-invalid, .field select:user-invalid{border-color:#C85C4A}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.seg-2{grid-template-columns:repeat(2,1fr)}
+.seg label{position:relative;display:block;margin:0;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 10px;
+  border:1px solid var(--line-2);border-radius:10px;background:var(--paper-2);
+  font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.3;transition:all .15s;
+}
+.seg input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.seg input:focus-visible + span{box-shadow:0 0 0 3px rgba(162,94,28,.25)}
+.consent{border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:16px 16px 12px;margin-bottom:18px}
+.consent-row{display:flex;align-items:flex-start;gap:10px}
+.consent-row input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
+.consent-row label{font-size:13.5px;font-weight:700;line-height:1.5;cursor:pointer}
+.consent details{margin:8px 0 0 28px;font-size:12.5px;color:var(--mute);line-height:1.6}
+.consent summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+.consent details p{margin-top:8px}
+.submit-btn{width:100%;padding:17px 20px;font-size:16px}
+.form-foot{margin-top:12px;font-size:12px;line-height:1.55;color:var(--mute);text-align:center}
+
+/* ---------- footer ---------- */
+.ft{background:var(--dark);color:#D3C5B3;padding:56px 0 40px}
+.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid rgba(247,240,226,.14)}
+.ft-brand strong{display:block;font-size:20px;font-weight:800;letter-spacing:.03em;color:var(--cream);margin-bottom:4px}
+.ft-brand span{font-size:12.5px;color:#9C8D7B}
+.ft-meta{font-size:12.5px;line-height:1.7;color:#9C8D7B;text-align:right}
+.ft-notice{
+  margin:26px 0 24px;padding:16px 18px;border-left:2px solid var(--accent-2);
+  background:rgba(247,240,226,.05);border-radius:0 10px 10px 0;
+  font-size:13px;line-height:1.7;color:#E6D9C7;
+}
+.ft-notice b{color:var(--cream);font-weight:700;margin-right:6px}
+.ft-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#8B7C6B}
+
+/* ---------- mobile sticky CTA ---------- */
+.mcta{display:none}
+
+/* ---------- modal ---------- */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-bg{position:absolute;inset:0;background:rgba(16,11,7,.64);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-card{
+  position:relative;width:100%;max-width:430px;background:var(--paper-2);
+  border-radius:18px;padding:28px 26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:pop .18s ease-out;
+}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-card h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:14px 0 10px}
+.modal-card > p{font-size:15px;line-height:1.7;color:var(--ink-2)}
+.modal-sum{margin:18px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:6px}
+.modal-sum div{display:flex;gap:12px;font-size:13px}
+.modal-sum dt{flex:none;width:84px;color:var(--mute);font-weight:600}
+.modal-sum dd{font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.modal-card .btn{width:100%}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .hero-grid,.about-grid,.apply-grid{grid-template-columns:1fr;gap:36px}
+  .apply-intro{position:static}
+  .tk-grid{grid-template-columns:1fr;gap:28px}
+  .why-cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:28px}
+  .benefit-notes{grid-template-columns:1fr}
+  .hd nav{display:none}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  section[id]{scroll-margin-top:122px}
+  .samplebar{padding:8px 12px;font-size:11px;line-height:1.5;gap:7px;align-items:flex-start}
+  .sb-tag{margin-top:1px;font-size:9.5px;padding:1px 6px;letter-spacing:.08em}
+  .samplebar p{text-align:left}
+  .hd-in{height:54px;padding:0 18px}
+  .logo{font-size:15.5px}
+  .logo em{display:none}
+  .hd-cta{padding:8px 14px;font-size:13px}
+  .wrap{padding:0 18px}
+  .sec{padding:52px 0}
+  .hero{padding:40px 0 44px}
+  .hero h1{font-size:clamp(31px,9vw,42px);margin-bottom:18px}
+  .hero-lead{font-size:15.5px;margin-bottom:24px}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{flex:1 1 auto;padding:15px 18px;font-size:15px}
+  .dossier{padding:22px 20px 18px;box-shadow:10px 10px 0 var(--accent-soft)}
+  .dossier h2{font-size:23px}
+  .metastrip ul{padding:11px 18px;font-size:11.5px;gap:8px 18px;justify-content:flex-start}
+  .sec-title{font-size:24px}
+  .sec-lead{font-size:15px}
+  .sec-head{margin-bottom:24px}
+  .about-copy p{font-size:15px}
+  .why h2{font-size:26px}
+  .why-lead{font-size:15px;margin-bottom:28px}
+  .tk-panel{padding:24px 18px 22px}
+  .tk-ring{width:160px;height:160px}
+  .tk-temp{font-size:58px}
+  .tk-copy p{font-size:15px}
+  .types-grid{grid-template-columns:1fr;gap:12px}
+  .type-card{padding:22px 20px 18px}
+  .option-banner{grid-template-columns:1fr;padding:22px 20px;gap:16px}
+  .option-banner .btn{width:100%}
+  .benefit-cards{grid-template-columns:1fr}
+  .benefit-card{padding:22px 20px 20px}
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{padding:16px 0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:1.5px solid var(--ink)}
+  .step{display:grid;grid-template-columns:70px 1fr;column-gap:8px}
+  .step-no{grid-row:1/3;margin:2px 0 0;white-space:nowrap}
+  .step h3{margin-bottom:4px;font-size:17px}
+  .form-card{padding:22px 18px 20px;border-radius:16px}
+  .row2{grid-template-columns:1fr;gap:0}
+  .seg,.seg.seg-2{grid-template-columns:1fr}
+  .seg span{min-height:46px}
+  .ft{padding:44px 0 30px}
+  .ft-meta{text-align:left}
+  .mcta{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(251,248,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .mcta a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--ink);color:var(--cream);border-radius:12px;padding:15px 16px;
+    font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .mcta a span{font-weight:500}
+  .modal-card{padding:24px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="topfix">
+  <div class="samplebar" role="note" aria-label="예시 시안 안내">
+    <span class="sb-tag">SAMPLE</span>
+    <p>본 페이지는 예비창업자 모집 이해를 돕기 위한 예시 시안(SAMPLE)이며, 실제 운영 시 본사 공식 자료·정보공개서 기준으로 확정 적용됩니다.</p>
+  </div>
+  <header class="hd">
+    <div class="hd-in">
+      <a class="logo" href="#top">GARTEN BEER <em>가르텐비어</em></a>
+      <nav aria-label="주요 메뉴">
+        <a href="#brand">브랜드</a>
+        <a href="#why">차별점</a>
+        <a href="#types">창업 형태</a>
+        <a href="#benefit">혜택</a>
+        <a href="#process">진행 절차</a>
+      </nav>
+      <a class="hd-cta" href="#apply">상담 신청</a>
+    </div>
+  </header>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Franchise 상담 · 독일식 생맥주 호프 · (주)비어프랜드</span>
+          <h1 id="heroTitle">20년 생맥주 호프,<br><em>가르텐비어</em>와 함께</h1>
+          <p class="hero-lead">20년 넘게 운영해 온 독일식 생맥주 호프 프랜차이즈 가르텐비어(GARTEN BEER)가 예비 창업자를 모집합니다. 템프키퍼 냉각 테이블, 인테리어 강요 없는 창업, 신규 창업·업종변경·샵인샵·배달전문까지 — 지금의 자리에 맞는 형태로 사전 스크리닝을 신청해 주세요.</p>
+          <div class="hero-cta">
+            <a class="btn btn-dark" href="#apply">사전 스크리닝 신청 <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="#types">창업 형태 보기</a>
+          </div>
+          <p class="microcopy">※ 본 페이지는 예비창업자 모집 이해를 돕기 위한 예시 시안(SAMPLE)이며, 실제 운영 시 본사 공식 자료·정보공개서 기준으로 확정 적용됩니다.</p>
+        </div>
+
+        <aside class="dossier" aria-label="브랜드 요약 카드">
+          <div class="dossier-top">
+            <span>FRANCHISE BRIEF</span>
+            <span class="pill">SAMPLE</span>
+          </div>
+          <h2>가르텐비어</h2>
+          <p class="dossier-sub">GARTEN BEER · (주)비어프랜드</p>
+          <dl>
+            <div><dt>업종</dt><dd>독일식 생맥주 호프</dd></div>
+            <div><dt>운영 브랜드</dt><dd>20년+ 가르텐비어 · 치킨퐁237</dd></div>
+            <div><dt>핵심 차별점</dt><dd>템프키퍼 1℃ 냉각 테이블 (신규 매장 기준)</dd></div>
+            <div><dt>창업 형태</dt><dd>신규 창업 · 업종변경 · 샵인샵 · 배달전문</dd></div>
+            <div><dt>창업 비용</dt><dd class="tbd">본사 공식 안내서·정보공개서 기준 반영 예정</dd></div>
+            <div><dt>개설 혜택</dt><dd class="tbd">지역별 1호점 혜택 · 본사 프로모션 확인 후 최종 확정</dd></div>
+          </dl>
+          <p class="dossier-note">예상 매출·월 순수익·수익률 등 검증되지 않은 수치는 표시하지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="metastrip" aria-hidden="true">
+    <ul>
+      <li>GARTEN BEER</li>
+      <li>20년+ 생맥주 호프</li>
+      <li>템프키퍼 1℃ 냉각 테이블</li>
+      <li>신규 창업 · 업종변경 · 샵인샵 · 배달전문</li>
+      <li>치킨퐁237 병행 안내</li>
+    </ul>
+  </div>
+
+  <!-- 01 BRAND -->
+  <section class="sec" id="brand" aria-labelledby="brandTitle">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="sec-head">
+          <span class="sec-no">01 — BRAND</span>
+          <h2 class="sec-title" id="brandTitle">20년 넘게 이어 온<br>독일식 생맥주 호프</h2>
+        </div>
+        <div class="about-copy">
+          <p><strong>가르텐비어(GARTEN BEER)</strong>는 ㈜비어프랜드가 운영하는 독일식 생맥주 호프 프랜차이즈입니다. 20년 넘게 운영된 브랜드로, 생맥주 호프 창업과 매장 운영의 노하우를 쌓아 왔습니다.</p>
+          <p>새로운 자리에서 여는 <strong>신규 창업</strong>, 기존 호프·주점을 리뉴얼하는 <strong>업종변경</strong>, 운영 중인 매장의 공간을 활용하는 <strong>샵인샵</strong>, 주방 중심으로 운영하는 <strong>배달전문</strong>까지 네 가지 형태로 상담할 수 있습니다. 소자본 15평 1인 창업형 <strong>치킨퐁237</strong> 병행 안내도 가능합니다.</p>
+          <div class="chips">
+            <span class="chip">독일식 생맥주 호프</span>
+            <span class="chip">20년+ 가맹사업</span>
+            <span class="chip">템프키퍼 냉각 테이블</span>
+            <span class="chip">인테리어 강요 없음</span>
+            <span class="chip">신규 · 업종변경 · 샵인샵 · 배달전문</span>
+            <span class="chip">치킨퐁237 병행 안내</span>
+          </div>
+          <p class="note-line">브랜드 소개와 세부 운영 조건은 실제 모집 시 본사 공식 자료(정보공개서 등) 기준으로 확정·반영됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WHY -->
+  <section class="sec why" id="why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <span class="eyebrow">02 — WHY GARTEN BEER</span>
+      <h2 id="whyTitle">첫 잔의 온도를,<br>마지막 한 모금까지</h2>
+      <p class="why-lead">가르텐비어의 차별점은 장비, 인테리어, 그리고 창업 형태의 유연함에서 나옵니다. 상담 전에 먼저 확인해 보세요.</p>
+
+      <div class="tk-grid">
+        <div class="tk-copy">
+          <span class="tk-tag">SIGNATURE · TEMPKEEPER</span>
+          <h3>템프키퍼(TempKeeper) 냉각 테이블</h3>
+          <p>펠티어(Peltier) 반도체 냉각 방식으로 생맥주 잔을 <strong>결로 없이 1℃로</strong> 유지합니다. 잔에 맺히는 물기 없이, <strong>마지막 한 모금까지</strong> 차가운 온도를 지켜 주는 가르텐비어의 냉각 테이블입니다.</p>
+          <div class="tk-chips">
+            <span class="tk-chip">펠티어 반도체 냉각</span>
+            <span class="tk-chip">1℃ 유지</span>
+            <span class="tk-chip">결로 없음</span>
+            <span class="tk-chip">KC 인증</span>
+            <span class="tk-chip">벤처기업 인증</span>
+          </div>
+          <p class="tk-foot">※ 신규 매장의 템프키퍼 테이블 기준입니다. 매장별 장비 구성과 도입 조건은 본사 공식 안내 기준으로 확정됩니다.</p>
+        </div>
+        <div class="tk-panel" aria-hidden="true">
+          <div class="tk-ring">
+            <span class="tk-temp">1<small>℃</small></span>
+            <span class="tk-cap">TempKeeper</span>
+          </div>
+          <strong>결로 없이, 1℃로</strong>
+          <span class="tk-desc">펠티어 반도체로 생맥주 잔의 온도를 마지막 한 모금까지 유지합니다.</span>
+        </div>
+      </div>
+
+      <div class="why-cards">
+        <article class="why-card">
+          <span class="wc-no">01 — INTERIOR</span>
+          <h3>인테리어 강요 없음</h3>
+          <p>20년 가맹사업 동안 <strong>인테리어 강요 분쟁 0건</strong>. 본사 사양을 준수하면 <strong>직접 시공</strong>이 가능합니다.</p>
+        </article>
+        <article class="why-card">
+          <span class="wc-no">02 — TRACK RECORD</span>
+          <h3>20년 운영 노하우</h3>
+          <p><strong>20년 넘게 운영된</strong> 독일식 생맥주 호프 프랜차이즈입니다. 운영사는 <strong>㈜비어프랜드</strong>입니다.</p>
+        </article>
+        <article class="why-card">
+          <span class="wc-no">03 — FLEXIBLE</span>
+          <h3>유연한 창업 형태</h3>
+          <p>일반 신규 창업, <strong>업종변경</strong>, <strong>샵인샵</strong>, <strong>배달전문</strong> 모두 상담 가능하며, 소자본 15평 1인 창업형 <strong>치킨퐁237</strong> 병행 안내도 가능합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TYPES -->
+  <section class="sec" id="types" aria-labelledby="typesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 — STARTING POINT</span>
+        <h2 class="sec-title" id="typesTitle">네 가지 창업 형태</h2>
+        <p class="sec-lead">지금 서 있는 자리에 맞는 창업 형태를 고르고, 같은 형태로 상담을 신청해 보세요. 세부 조건은 점포 상태와 본사 공식 안내서를 기준으로 안내됩니다.</p>
+      </div>
+
+      <div class="types-grid">
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">01</span><span class="type-en">NEW OPENING</span></div>
+          <h3>신규 창업</h3>
+          <p>새로운 자리에서 가르텐비어 이름으로 매장을 엽니다. 상권과 점포 조건은 상담 과정에서 함께 확인합니다.</p>
+          <ul>
+            <li>첫 호프 매장 창업을 준비하는 예비 창업자</li>
+            <li>20~30평대 생맥주 호프 매장을 검토하는 분</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="신규 창업">이 형태로 상담 신청 →</button>
+        </article>
+
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">02</span><span class="type-en">CONVERSION</span></div>
+          <h3>업종변경</h3>
+          <p>기존 호프·주점을 가르텐비어로 리뉴얼합니다. 지금의 자리와 설비를 활용해 브랜드와 메뉴를 바꿉니다.</p>
+          <ul>
+            <li>운영 중인 호프집·주점·식당을 리뉴얼하려는 사장님</li>
+            <li>새로 오픈하지 않고 기존 매장을 전환하려는 분</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="업종변경">이 형태로 상담 신청 →</button>
+        </article>
+
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">03</span><span class="type-en">SHOP IN SHOP</span></div>
+          <h3>샵인샵</h3>
+          <p>운영 중인 매장의 공간 일부에 가르텐비어를 더합니다. 기존 매장 운영은 그대로 두고 메뉴를 보탭니다.</p>
+          <ul>
+            <li>기존 음식점·주점 공간을 활용하려는 사장님</li>
+            <li>기존 매장에 생맥주 메뉴를 더하려는 분</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="샵인샵">이 형태로 상담 신청 →</button>
+        </article>
+
+        <article class="type-card">
+          <div class="type-top"><span class="type-no">04</span><span class="type-en">DELIVERY</span></div>
+          <h3>배달전문</h3>
+          <p>홀 매장 부담을 줄이고 배달 중심으로 운영하는 형태입니다. 희망 지역의 배달 상권을 함께 확인합니다.</p>
+          <ul>
+            <li>소자본으로 배달 중심 창업을 준비하는 분</li>
+            <li>주방 중심 운영을 원하는 예비 창업자</li>
+          </ul>
+          <button class="type-pick" type="button" data-type="배달전문">이 형태로 상담 신청 →</button>
+        </article>
+      </div>
+
+      <div class="option-banner">
+        <div>
+          <span class="ob-tag">OPTION · 치킨퐁237</span>
+          <h3>소자본 15평 1인 창업형, 치킨퐁237 병행 안내</h3>
+          <p>가르텐비어와 함께 운영 중인 치킨 브랜드입니다. 15평 규모·1인 운영을 기준으로 한 소자본 창업 옵션으로, 가르텐비어 상담 시 병행 안내가 가능합니다. 세부 조건은 본사 공식 안내 기준으로 확정됩니다.</p>
+        </div>
+        <button class="btn btn-dark type-pick-banner" type="button" data-type="신규 창업" data-note="치킨퐁237 병행 안내 희망">치킨퐁237 상담 신청 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 BENEFIT -->
+  <section class="sec benefit" id="benefit" aria-labelledby="benefitTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 — BENEFIT &amp; CONDITIONS</span>
+        <h2 class="sec-title" id="benefitTitle">지역별 1호점 혜택 (참고)</h2>
+        <p class="sec-lead">현재 본사에서 안내하고 있는 지역별 1호점 혜택 예시입니다. 아래 금액은 참고 예시이며, 본사 프로모션 확인 후 최종 확정됩니다.</p>
+      </div>
+
+      <div class="benefit-cards">
+        <article class="benefit-card">
+          <div class="benefit-top">
+            <strong>가르텐비어</strong>
+            <span class="benefit-area">30평 기준</span>
+          </div>
+          <div class="benefit-amount"><b>1,500</b><span>만 원 혜택</span></div>
+          <p>지역별 1호점 기준 혜택 예시입니다. 본사 프로모션 확인 후 최종 확정됩니다.</p>
+          <span class="benefit-tag">본사 프로모션 확인 후 최종 확정</span>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-top">
+            <strong>치킨퐁237</strong>
+            <span class="benefit-area">15평 기준</span>
+          </div>
+          <div class="benefit-amount"><b>1,000</b><span>만 원 혜택</span></div>
+          <p>지역별 1호점 기준 혜택 예시입니다. 본사 프로모션 확인 후 최종 확정됩니다.</p>
+          <span class="benefit-tag">본사 프로모션 확인 후 최종 확정</span>
+        </article>
+      </div>
+
+      <div class="benefit-notes">
+        <div class="benefit-note">
+          <span>Fee</span>
+          <strong>가맹점사업자 부담금</strong>
+          <p>가맹비·교육비·보증금 등은 정보공개서 기준으로 반영 예정</p>
+        </div>
+        <div class="benefit-note">
+          <span>Area</span>
+          <strong>지역별 개설 조건</strong>
+          <p>희망 지역 접수 후 본사 공식 안내서 기준으로 안내</p>
+        </div>
+        <div class="benefit-note">
+          <span>Revenue</span>
+          <strong>예상 매출·수익</strong>
+          <p>검증된 자료 확인 전까지 표시하지 않음</p>
+        </div>
+      </div>
+
+      <p class="benefit-foot">※ 지역별 1호점 혜택 등 프로모션 조건은 본사 프로모션 확인 후 최종 확정되며, 실제 모집 시 본사 공식 자료·정보공개서 기준으로 적용됩니다. 본 페이지는 가맹사업법상 허위·과장 광고를 하지 않기 위해 확인되지 않은 예상 매출·월 순수익·수익률 수치를 일절 표시하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- 05 PROCESS -->
+  <section class="sec" id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05 — PROCESS</span>
+        <h2 class="sec-title" id="processTitle">상담 진행 절차</h2>
+        <p class="sec-lead">신청서를 남겨 주시면 아래 순서로 진행됩니다. 확인 결과 상담이 가능한 분만 본사 담당자에게 연결합니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-no">STEP 01</span>
+          <h3>상담 신청</h3>
+          <p>희망 창업 형태·점포 보유 여부·희망 지역·가용 예산 구간·오픈 희망 시기를 신청서에 남겨 주세요.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">STEP 02</span>
+          <h3>사전 확인</h3>
+          <p>접수 내용을 바탕으로 1차 스크리닝 후 상담 가능 여부를 확인합니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">STEP 03</span>
+          <h3>본사 연결</h3>
+          <p>상담이 가능한 분은 본사 담당자와 오토툴즈랩 상담으로 연결해 드립니다.</p>
+        </div>
+        <div class="step">
+          <span class="step-no">STEP 04</span>
+          <h3>공식 안내·상담</h3>
+          <p>창업 비용과 조건은 본사 공식 자료(정보공개서 등) 기준으로 안내합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 APPLY -->
+  <section class="sec apply" id="apply" aria-labelledby="applyTitle">
+    <div class="wrap">
+      <div class="apply-grid">
+        <div class="apply-intro">
+          <span class="sec-no">06 — APPLY</span>
+          <h2 id="applyTitle">예비 창업자<br>사전 스크리닝 신청</h2>
+          <p>아래 항목은 본사 연결 전 1차 확인을 위한 내용입니다. 허위로 기재하지 말아 주시고, 아직 정해지지 않은 항목은 ‘미정’을 선택해 주세요.</p>
+          <ul class="apply-points">
+            <li>성함(또는 닉네임)·연락처·희망 창업 형태·점포 보유 여부·희망 지역·가용 예산 구간·오픈 희망 시기를 입력합니다.</li>
+            <li>개인정보 수집·이용 및 제3자 제공 동의 후 신청서를 제출합니다.</li>
+            <li>실제 운영 시 제출 즉시 본사 담당자·오토툴즈랩 상담으로 연결됩니다.</li>
+          </ul>
+          <p class="note-line">현재는 예시 시안 단계로, 제출 버튼을 눌러도 외부로 전송되지 않습니다.</p>
+        </div>
+
+        <form class="form-card" id="applyForm" novalidate aria-label="상담 신청서">
+          <div class="form-head">
+            <h3>상담 신청서</h3>
+            <span>SAMPLE · 전송되지 않음</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="fName">성함 (또는 닉네임) <span class="req">*</span></label>
+              <input type="text" id="fName" name="name" placeholder="홍길동 / 닉네임 가능" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fPhone">연락처 <span class="req">*</span></label>
+              <input type="tel" id="fPhone" name="phone" placeholder="010-0000-0000" required autocomplete="tel" inputmode="tel" pattern="[0-9\-]{9,13}" title="숫자와 하이픈으로 9~13자리 연락처를 입력해 주세요. 예: 010-0000-0000">
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">희망 창업 형태 <span class="req">*</span></span>
+            <div class="seg seg-2" role="radiogroup" aria-label="희망 창업 형태">
+              <label><input type="radio" name="type" value="신규 창업" required><span>신규 창업</span></label>
+              <label><input type="radio" name="type" value="업종변경"><span>업종변경</span></label>
+              <label><input type="radio" name="type" value="샵인샵"><span>샵인샵</span></label>
+              <label><input type="radio" name="type" value="배달전문"><span>배달전문</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">점포 보유 여부 <span class="req">*</span></span>
+            <div class="seg" role="radiogroup" aria-label="점포 보유 여부">
+              <label><input type="radio" name="store" value="보유 중" required><span>보유 중</span></label>
+              <label><input type="radio" name="store" value="알아보는 중"><span>알아보는 중</span></label>
+              <label><input type="radio" name="store" value="미정"><span>미정</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fArea">희망 지역 <span class="req">*</span></label>
+            <input type="text" id="fArea" name="area" placeholder="예: 서울 마포구, 경기 수원시, 충북 청주시" required>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="fBudget">가용 예산 구간 <span class="req">*</span></label>
+              <select id="fBudget" name="budget" required>
+                <option value="" selected disabled>선택해 주세요</option>
+                <option>아직 미정</option>
+                <option>1,000만 원 미만</option>
+                <option>1,000만 ~ 3,000만 원</option>
+                <option>3,000만 ~ 5,000만 원</option>
+                <option>5,000만 ~ 8,000만 원</option>
+                <option>8,000만 원 이상</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fWhen">오픈 희망 시기 <span class="req">*</span></label>
+              <select id="fWhen" name="when" required>
+                <option value="" selected disabled>선택해 주세요</option>
+                <option>1개월 이내</option>
+                <option>1~3개월</option>
+                <option>3~6개월</option>
+                <option>6개월~1년</option>
+                <option>1년 이상</option>
+                <option>아직 미정</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fMsg">추가로 궁금한 점 <span class="opt">선택</span></label>
+            <textarea id="fMsg" name="msg" placeholder="예: 매장 면적, 템프키퍼 테이블, 치킨퐁237 병행 등 궁금한 점을 자유롭게 남겨 주세요."></textarea>
+          </div>
+
+          <div class="consent">
+            <div class="consent-row">
+              <input type="checkbox" id="fConsent" name="consent" required>
+              <label for="fConsent">[필수] 개인정보 수집·이용 및 제3자 제공에 동의합니다.</label>
+            </div>
+            <details>
+              <summary>수집·이용 및 제3자 제공 내역 보기</summary>
+              <p>· 수집 항목: 성함(닉네임), 연락처, 희망 창업 형태, 점포 보유 여부, 희망 지역, 가용 예산 구간, 오픈 희망 시기<br>· 수집·이용 목적: 가맹 상담 사전 스크리닝 및 본사 연결<br>· 제3자 제공: ㈜비어프랜드 (제공 항목 동일, 제공 목적: 가르텐비어·치킨퐁237 창업 상담)<br>· 보유 기간: 상담 목적 달성 후 지체 없이 파기<br>※ 위 내역은 예시 시안 문구이며, 실제 운영 시 본사 개인정보처리방침 기준으로 확정됩니다.</p>
+            </details>
+          </div>
+
+          <button class="btn btn-dark submit-btn" type="submit">상담 신청서 제출</button>
+          <p class="form-foot">시안 단계에서는 실제 서버로 전송되지 않으며, 제출 시 안내 팝업만 표시됩니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <strong>GARTEN BEER</strong>
+        <span>가르텐비어 · (주)비어프랜드</span>
+      </div>
+      <p class="ft-meta">협업 제안용 예시 시안 (SAMPLE)<br>본 시안 제작: 오토툴즈랩</p>
+    </div>
+    <p class="ft-notice"><b>안내</b>본 페이지는 예비창업자 모집 이해를 돕기 위한 예시 시안(SAMPLE)이며, 실제 운영 시 본사 공식 자료·정보공개서 기준으로 확정 적용됩니다.</p>
+    <div class="ft-bottom">
+      <span>© 2026 GARTEN BEER · sample page</span>
+      <span>가맹사업법상 확인되지 않은 예상 매출·수익 수치 미표기</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta"><a href="#apply">사전 스크리닝 신청 <span>→</span></a></div>
+
+<!-- MODAL -->
+<div class="modal" id="applyModal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <span class="pill pill-dark">SAMPLE</span>
+    <h3 id="mTitle">예시 시안입니다</h3>
+    <p>예시 시안입니다. 실제 운영 시 본사 담당자·오토툴즈랩 상담으로 즉시 연결됩니다.</p>
+    <dl class="modal-sum" id="modalSum"></dl>
+    <button class="btn btn-dark" type="button" data-close>확인</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('applyForm');
+  var modal = document.getElementById('applyModal');
+  var sum = document.getElementById('modalSum');
+  var lastFocus = null;
+
+  // type cards -> select radio & scroll to form
+  document.querySelectorAll('.type-pick, .type-pick-banner').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-type');
+      var note = btn.getAttribute('data-note');
+      var radio = form.querySelector('input[name="type"][value="'+val+'"]');
+      if (radio) radio.checked = true;
+      if (note) {
+        var msg = document.getElementById('fMsg');
+        if (msg && !msg.value.trim()) msg.value = note;
+      }
+      document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){ document.getElementById('fName').focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var btn = modal.querySelector('button[data-close]');
+    if (btn) btn.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click', closeModal); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var fd = new FormData(form);
+    function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+    var rows = [
+      ['창업 형태', fd.get('type')],
+      ['점포 보유', fd.get('store')],
+      ['희망 지역', fd.get('area')],
+      ['가용 예산', fd.get('budget')],
+      ['오픈 시기', fd.get('when')]
+    ];
+    sum.innerHTML = rows.map(function(r){ return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('');
+    openModal();
+  });
+})();
+</script>
+</body>
+</html>
