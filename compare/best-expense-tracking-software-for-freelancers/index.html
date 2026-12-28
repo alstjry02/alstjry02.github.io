@@ -28,12 +28,15 @@
 <link rel="stylesheet" href="../styles.css">
 <style>
   /* eight-column comparison: tighter cells so all columns fit the 1056px desktop wrap */
-  table.compare--wide tbody th, table.compare--wide tbody td { padding: 16px 12px; }
+  table.compare--wide thead th { white-space: normal; }
+  table.compare--wide tbody th, table.compare--wide tbody td { padding: 16px 10px; }
   table.compare--wide .pill { white-space: normal; }
   table.compare--wide .price__note { font-size: 12px; }
+  table.compare--wide .cta--sm { padding: 8px 10px; font-size: 12.5px; }
   @media (max-width: 959px) {
     table.compare--wide tbody th { padding: 0 0 12px; }
     table.compare--wide tbody td { padding: 7px 0; }
+    table.compare--wide .cta--sm { padding: 12px 14px; font-size: 14px; }
   }
 </style>
 
