@@ -26,6 +26,16 @@
 <meta name="twitter:image" content="https://alstjry02.github.io/compare/best-expense-tracking-software-for-freelancers/og-cover.png">
 
 <link rel="stylesheet" href="../styles.css">
+<style>
+  /* eight-column comparison: tighter cells so all columns fit the 1056px desktop wrap */
+  table.compare--wide tbody th, table.compare--wide tbody td { padding: 16px 12px; }
+  table.compare--wide .pill { white-space: normal; }
+  table.compare--wide .price__note { font-size: 12px; }
+  @media (max-width: 959px) {
+    table.compare--wide tbody th { padding: 0 0 12px; }
+    table.compare--wide tbody td { padding: 7px 0; }
+  }
+</style>
 
 <script type="application/ld+json">
 {
@@ -184,7 +194,7 @@
 
       <div class="table-card">
         <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of five expense tracking tools for freelancers">
-          <table class="compare" style="min-width:1180px">
+          <table class="compare compare--wide">
             <caption>List prices in USD, verified on each vendor's own pricing and help pages on December 28, 2026. Paid prices are per month; annual billing where the vendor offers it, with the monthly rate beside it. Promotions excluded.</caption>
             <thead>
               <tr>
@@ -209,7 +219,7 @@
                 <td data-label="Best for">A solo freelancer or a three-person team that wants receipt scanning and mileage at $0</td>
                 <td data-label="Price"><span class="price">$3</span><span class="price__note">Standard per user/mo billed yearly ($36/yr; $4 monthly) &middot; Premium $5/user/mo billed yearly ($60/yr; $6 monthly) &middot; Free $0 up to 3 users &middot; Enterprise custom &middot; Active-user billing: you pay for users who create expenses or reports</span></td>
                 <td data-label="Free plan"><span class="pill pill--yes">Yes</span><span class="price__note">$0: up to 3 users; 20 AI Autoscans per user/mo; 5 GB receipt storage; expense reports; personal-card tracking; mileage via GPS; multi-currency; accounting integrations; MFA; basic audit trail; email support; Zoho Expense MCP</span></td>
-                <td data-label="Receipt OCR"><span class="pill pill--yes">Yes — 20/user/mo</span><span class="price__note">AI Autoscan in 38+ languages on every plan: 20 scans per user a month on Free, 200 with line items on Standard, 1,000 on Premium</span></td>
+                <td data-label="Receipt OCR"><span class="pill pill--yes">Yes — 20/mo</span><span class="price__note">AI Autoscan in 38+ languages on every plan: 20 scans per user a month on Free, 200 with line items on Standard, 1,000 on Premium</span></td>
                 <td data-label="Mileage"><span class="pill pill--yes">Yes — GPS</span><span class="price__note">Mileage expenses via GPS on Free; automatic mileage capture with live tracking on Premium</span></td>
                 <td data-label="Tax export"><span class="pill pill--ai">CSV + Books sync</span><span class="price__note">Native accounting integrations (Zoho Books, QuickBooks, Xero), REST API and data export; global tax compliance and multi-currency — no Schedule C report</span></td>
                 <td class="cta-cell">
@@ -225,8 +235,8 @@
                 </th>
                 <td data-label="Best for">US freelancers who want the Schedule C work and the tax return done for them</td>
                 <td data-label="Price"><span class="price">$16.58</span><span class="price__note">Standard billed yearly at $199/yr (bookkeeping + federal and up to 2 state returns) &middot; Premium $399/yr ($33.25/mo) &middot; Business $1,199/yr ($99.92/mo) &middot; Bookkeeping Only $20/mo billed monthly &middot; 14-day free trial on every plan</span></td>
-                <td data-label="Free plan"><span class="pill pill--no">No — 14-day trial</span><span class="price__note">Every plan starts with 14 days free; cancel before the trial ends and you are not charged. Bookkeeping Only is $20/mo; the cheapest plan with tax filing is Standard at $199/yr</span></td>
-                <td data-label="Receipt OCR"><span class="pill pill--yes">Yes — scan receipts</span><span class="price__note">Snap a receipt to add an expense or match it to a transaction; recurring merchant rules and itemized mixed orders</span></td>
+                <td data-label="Free plan"><span class="pill pill--no">No — trial only</span><span class="price__note">Every plan starts with 14 days free; cancel before the trial ends and you are not charged. Bookkeeping Only is $20/mo; the cheapest plan with tax filing is Standard at $199/yr</span></td>
+                <td data-label="Receipt OCR"><span class="pill pill--yes">Yes — scan</span><span class="price__note">Snap a receipt to add an expense or match it to a transaction; recurring merchant rules and itemized mixed orders</span></td>
                 <td data-label="Mileage"><span class="pill pill--yes">Yes — live in app</span><span class="price__note">Start and stop each drive in the mobile app and Keeper applies the standard mileage rate; manual entries on the web; compares standard vs actual vehicle costs at filing</span></td>
                 <td data-label="Tax export"><span class="pill pill--yes">Yes — Schedule C</span><span class="price__note">Keeper prepares your Schedule C from tracked income and deductions; federal + up to 2 state returns reviewed and signed by a tax pro; return and Schedule C downloadable after filing</span></td>
                 <td class="cta-cell">
@@ -243,8 +253,8 @@
                 <td data-label="Best for">Unlimited receipt uploads and GPS mileage on a Schedule C-ready ledger</td>
                 <td data-label="Price"><span class="price">$20</span><span class="price__note">Lite list price billed monthly ($10/mo for the first 3 months, 50% off) &middot; Simple Start $38/mo ($19/mo for the first 3 months) &middot; Free $0 &middot; 1 user on every plan; accountant logins start on Simple Start &middot; Intro offers excluded from totals</span></td>
                 <td data-label="Free plan"><span class="pill pill--yes">Yes</span><span class="price__note">$0: 1 user, 1 bank connection, 2 invoices/mo, 2 receipt uploads/mo, 5 mileage trips/mo, 1 contractor, top 3 reports (profit and loss, balance sheet, account quick report); no credit card required</span></td>
-                <td data-label="Receipt OCR"><span class="pill pill--ai">Yes — 2 uploads/mo free</span><span class="price__note">Receipt photos from the mobile app, matched to transactions; 2 uploads a month on Free, unlimited on Lite and above</span></td>
-                <td data-label="Mileage"><span class="pill pill--ai">Yes — 5 trips/mo free</span><span class="price__note">Phone GPS mileage tracking; 5 trips a month on Free, unlimited on Lite and above</span></td>
+                <td data-label="Receipt OCR"><span class="pill pill--ai">Yes — 2/mo free</span><span class="price__note">Receipt photos from the mobile app, matched to transactions; 2 uploads a month on Free, unlimited on Lite and above</span></td>
+                <td data-label="Mileage"><span class="pill pill--ai">Yes — 5/mo free</span><span class="price__note">Phone GPS mileage tracking; 5 trips a month on Free, unlimited on Lite and above</span></td>
                 <td data-label="Tax export"><span class="pill pill--yes">Yes — Schedule C</span><span class="price__note">Automated expense tracking built for Schedule C reporting, with exportable reports; Lite adds Expert Assisted Tax powered by TurboTax (pay only when you file)</span></td>
                 <td class="cta-cell">
                   <a class="cta cta--sm" href="https://quickbooks.intuit.com/solopreneur/" target="_blank" rel="sponsored nofollow noopener" data-affiliate-slot="AFFILIATE_LINK_3">Check Official Pricing <span class="cta__arrow" aria-hidden="true">&rarr;</span></a>
@@ -260,9 +270,9 @@
                 <td data-label="Best for">The $0 bookkeeping base, with Schedule C tax-line mapping already included</td>
                 <td data-label="Price"><span class="price">$15.83</span><span class="price__note">Pro billed yearly at $190/yr ($19 monthly) &middot; Starter $0 &middot; Receipts add-on on Starter $8/mo or $72/yr &middot; Pro is priced per business, not per owner &middot; Monthly promo (first 3 months at $9.50) excluded</span></td>
                 <td data-label="Free plan"><span class="pill pill--yes">Yes</span><span class="price__note">$0 Starter: unlimited invoices, estimates, bills and bookkeeping records, mobile app, dashboard; transactions entered manually — no auto bank import or receipt OCR</span></td>
-                <td data-label="Receipt OCR"><span class="pill pill--ai">Add-on — $8/mo</span><span class="price__note">Unlimited receipt scans with OCR from mobile, desktop or email, bulk upload 10 at a time; included in Pro ($190/yr) or the Receipts plan ($8/mo; $72/yr)</span></td>
+                <td data-label="Receipt OCR"><span class="pill pill--ai">Add-on $8/mo</span><span class="price__note">Unlimited receipt scans with OCR from mobile, desktop or email, bulk upload 10 at a time; included in Pro ($190/yr) or the Receipts plan ($8/mo; $72/yr)</span></td>
                 <td data-label="Mileage"><span class="pill pill--no">No — Driversnote</span><span class="price__note">No native mileage tracker; Wave points to a Driversnote integration, or you log mileage manually</span></td>
-                <td data-label="Tax export"><span class="pill pill--yes">Yes — Schedule C tax lines</span><span class="price__note">Tax line mapping and Tax Line Report for sole proprietors filing Schedule C (or T2125), plus profit and loss, balance sheet, cash flow and general ledger; PDF/CSV export; no tax filing</span></td>
+                <td data-label="Tax export"><span class="pill pill--yes">Schedule C lines</span><span class="price__note">Tax line mapping and Tax Line Report for sole proprietors filing Schedule C (or T2125), plus profit and loss, balance sheet, cash flow and general ledger; PDF/CSV export; no tax filing</span></td>
                 <td class="cta-cell">
                   <a class="cta cta--sm" href="https://www.waveapps.com/pricing" target="_blank" rel="sponsored nofollow noopener" data-affiliate-slot="AFFILIATE_LINK_4">Check Official Pricing <span class="cta__arrow" aria-hidden="true">&rarr;</span></a>
                 </td>
@@ -276,10 +286,10 @@
                 </th>
                 <td data-label="Best for">High-volume receipt scanning and GPS mileage with QuickBooks Online or Xero sync</td>
                 <td data-label="Price"><span class="price">$5</span><span class="price__note">Collect, pay-per-use, per unique member ($5/mo; no annual commitment) &middot; Control $18 per member/mo billed annually, or $36 per active member/mo pay-per-use (as low as $9 / $18 with the Expensify Card) &middot; Free Submit workspace $0</span></td>
-                <td data-label="Free plan"><span class="pill pill--ai">Yes — Submit workspace</span><span class="price__note">$0: scan receipts, code expenses with categories and tags, and submit reports to an approver (or as a PDF); approvals, payments, company cards and accounting integrations are not included</span></td>
+                <td data-label="Free plan"><span class="pill pill--ai">Yes — Submit only</span><span class="price__note">$0: scan receipts, code expenses with categories and tags, and submit reports to an approver (or as a PDF); approvals, payments, company cards and accounting integrations are not included</span></td>
                 <td data-label="Receipt OCR"><span class="pill pill--yes">Yes — SmartScan</span><span class="price__note">Scan in the app or forward receipts by email; unlimited SmartScans on Collect</span></td>
                 <td data-label="Mileage"><span class="pill pill--yes">Yes — GPS</span><span class="price__note">Automatic GPS tracking, odometer, start/stop addresses or manual entry; IRS or custom rates (the 2026 IRS rate is 72.5 cents a mile to June 30 and 76 cents from July 1)</span></td>
-                <td data-label="Tax export"><span class="pill pill--ai">QBO/Xero on Collect</span><span class="price__note">QuickBooks Online and Xero sync on Collect; no Schedule C report; the Free Submit workspace has no accounting integrations</span></td>
+                <td data-label="Tax export"><span class="pill pill--ai">QBO/Xero sync</span><span class="price__note">QuickBooks Online and Xero sync on Collect; no Schedule C report; the Free Submit workspace has no accounting integrations</span></td>
                 <td class="cta-cell">
                   <a class="cta cta--sm" href="https://www.expensify.com/pricing" target="_blank" rel="sponsored nofollow noopener" data-affiliate-slot="AFFILIATE_LINK_5">Check Official Pricing <span class="cta__arrow" aria-hidden="true">&rarr;</span></a>
                 </td>
